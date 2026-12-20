@@ -402,6 +402,66 @@
   .ip-text{font-size:clamp(13.5px,2.2vw,17px)}
   .ip-copy{width:24px;height:24px;font-size:12px;border-radius:7px}
   .ip-hint{font-size:10.5px}
+
+  /* ===== Menu główne ===== */
+  .hero > .main-nav,.hero > .panel{pointer-events:auto}
+  .main-nav{
+    position:absolute;z-index:12;left:50%;top:max(.9rem,env(safe-area-inset-top,0px));
+    transform:translateX(-50%);
+  }
+  .nav-toggle{display:none}
+  .nav-links{
+    display:flex;gap:.25rem;padding:.35rem;border-radius:999px;
+    background:rgba(12,5,28,.58);border:1px solid rgba(192,132,252,.45);
+    backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,.5);
+  }
+  .nav-links button{
+    border:0;cursor:pointer;padding:.52rem .95rem;border-radius:999px;
+    background:transparent;color:#e9d5ff;
+    font:600 14.5px system-ui,sans-serif;white-space:nowrap;
+    transition:background .25s,color .25s,transform .25s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .nav-links button:hover{background:rgba(147,51,234,.4);color:#fff;transform:translateY(-1px)}
+  .nav-links button.active{background:linear-gradient(135deg,#9333ea,#6d28d9);color:#fff;box-shadow:0 6px 18px rgba(147,51,234,.5)}
+  .panel{
+    position:absolute;z-index:14;left:50%;top:50%;
+    transform:translate(-50%,-50%);
+    width:min(92vw,480px);padding:2rem 1.8rem 1.7rem;text-align:center;
+    border-radius:24px;color:#f3efff;
+    background:linear-gradient(165deg,rgba(46,16,101,.92),rgba(12,5,28,.95));
+    border:1px solid rgba(216,180,254,.6);
+    box-shadow:0 28px 70px rgba(0,0,0,.7);backdrop-filter:blur(14px);
+    animation:panel-in .35s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .panel[hidden]{display:none}
+  @keyframes panel-in{from{opacity:0;transform:translate(-50%,-46%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  .panel-icon{font-size:44px;line-height:1.15}
+  .panel h2{margin:.5rem 0 .6rem;font:800 24px system-ui,sans-serif;color:#fff}
+  .panel p{margin:0;font:500 15.5px/1.65 system-ui,sans-serif;color:#e9d5ff;white-space:pre-line}
+  .panel-close{
+    position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;
+    border-radius:50%;border:1px solid rgba(216,180,254,.5);cursor:pointer;
+    background:rgba(255,255,255,.08);color:#fff;font-size:15px;
+    transition:background .25s,transform .25s;
+  }
+  .panel-close:hover{background:rgba(147,51,234,.55);transform:rotate(90deg)}
+  @media (max-width:760px){
+    .main-nav{left:1rem;transform:none}
+    .nav-toggle{
+      display:grid;place-items:center;width:44px;height:44px;border-radius:14px;cursor:pointer;
+      background:rgba(12,5,28,.62);border:1px solid rgba(192,132,252,.5);
+      color:#fff;font-size:20px;backdrop-filter:blur(10px);
+    }
+    .nav-links{
+      display:none;position:absolute;top:calc(100% + .55rem);left:0;
+      flex-direction:column;align-items:stretch;border-radius:20px;padding:.5rem;min-width:210px;
+      background:linear-gradient(165deg,rgba(46,16,101,.94),rgba(12,5,28,.96));
+    }
+    .main-nav.open .nav-links{display:flex;animation:panel-in2 .3s ease both}
+    @keyframes panel-in2{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+    .nav-links button{text-align:left;padding:.65rem .85rem;border-radius:13px}
+  }
   @media (max-width:680px){
     .logo{width:56px}
     .cave-light{width:380px;height:380px}
@@ -445,6 +505,22 @@
         <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="langFlag"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA2CAIAAADf3om9AAAAaElEQVR42u3UQQ2AUBBDwV2CCdzg3wNG+CSLCrh0noNJk/bMVFJbhQUMDAwMDAwMDAwMDAwMDAwMDAwMDAz8Z/usJwrc13GGLXyvLHB1Oy1gYGBgYGBgYGBgYGBgYGBgYGBgYGDgj3oBnKwKkLts2ZwAAAAASUVORK5CYII=" alt="" width="22" height="16"></span> <span id="langName">Polski</span> <span class="chev">▾</span></button>
         <div class="lang-menu" id="langMenu" role="listbox" aria-label="Język / Language"></div>
       </div>
+    </div>
+    <nav class="main-nav" id="mainNav" aria-label="Menu">
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <button type="button" data-nav="home" class="active">🏠 <span data-i18n="navHome">Start</span></button>
+        <button type="button" data-nav="about">⛏️ <span data-i18n="navAbout">O serwerze</span></button>
+        <button type="button" data-nav="rules">📜 <span data-i18n="navRules">Zasady</span></button>
+        <button type="button" data-nav="shop">🛒 <span data-i18n="navShop">Sklep</span></button>
+        <button type="button" data-nav="discord">💬 <span>Discord</span></button>
+      </div>
+    </nav>
+    <div class="panel" id="panel" role="dialog" aria-modal="false" hidden>
+      <button class="panel-close" id="panelClose" type="button" aria-label="Zamknij">✕</button>
+      <div class="panel-icon" id="panelIcon">⛏️</div>
+      <h2 id="panelTitle"></h2>
+      <p id="panelText"></p>
     </div>
     <div class="server-info">
       <div class="server-name-wrap"><div class="server-name">UNDERGROUND</div><div class="splash" id="splash">Beta 24 grudnia!</div></div>
@@ -532,12 +608,12 @@
     {code:"it", flag:"🇮🇹", name:"Italiano"}
   ];
   var STR = {
-    pl:{splash:"Beta 24 grudnia!", mode:"Survival + Ekonomia", players:"graczy online", copy:"Kliknij, aby skopiować IP", copied:"✅ Skopiowano IP serwera!", lang:"Język", selected:"Wybrany język"},
-    en:{splash:"Beta on Dec 24!", mode:"Survival + Economy", players:"players online", copy:"Click to copy the IP", copied:"✅ Server IP copied!", lang:"Language", selected:"Selected language"},
-    ru:{splash:"Бета 24 декабря!", mode:"Выживание + Экономика", players:"игроков онлайн", copy:"Нажмите, чтобы скопировать IP", copied:"✅ IP сервера скопирован!", lang:"Язык", selected:"Выбранный язык"},
-    de:{splash:"Beta am 24. Dezember!", mode:"Survival + Wirtschaft", players:"Spieler online", copy:"Klicken, um die IP zu kopieren", copied:"✅ Server-IP kopiert!", lang:"Sprache", selected:"Ausgewählte Sprache"},
-    es:{splash:"¡Beta el 24 de diciembre!", mode:"Supervivencia + Economía", players:"jugadores en línea", copy:"Haz clic para copiar la IP", copied:"✅ ¡IP del servidor copiada!", lang:"Idioma", selected:"Idioma seleccionado"},
-    it:{splash:"Beta il 24 dicembre!", mode:"Sopravvivenza + Economia", players:"giocatori online", copy:"Clicca per copiare l'IP", copied:"✅ IP del server copiato!", lang:"Lingua", selected:"Lingua selezionata"}
+    pl:{navHome:"Start", navAbout:"O serwerze", navRules:"Zasady", navShop:"Sklep", aboutT:"O serwerze", aboutX:"Survival + Ekonomia w mrocznej, fioletowej otchłani.\n🧪 Beta testy: 24–27 grudnia 2026\n🚀 Oficjalny start: 1 stycznia 2027\n📋 IP: mcunderground.pl", rulesT:"Zasady", rulesX:"Regulamin serwera pojawi się wkrótce.\nGraj fair, nie griefuj i szanuj innych graczy! ⛏️", shopT:"Sklep", shopX:"Sklep jest jeszcze w budowie 🛠️\nWróć tu po oficjalnym starcie serwera!", discordT:"Discord", discordX:"Link do Discorda pojawi się wkrótce 💬\nDo zobaczenia na beta testach!", splash:"Beta 24 grudnia!", mode:"Survival + Ekonomia", players:"graczy online", copy:"Kliknij, aby skopiować IP", copied:"✅ Skopiowano IP serwera!", lang:"Język", selected:"Wybrany język"},
+    en:{navHome:"Home", navAbout:"About", navRules:"Rules", navShop:"Shop", aboutT:"About the server", aboutX:"Survival + Economy in a dark purple abyss.\n🧪 Beta tests: 24–27 December 2026\n🚀 Official launch: 1 January 2027\n📋 IP: mcunderground.pl", rulesT:"Rules", rulesX:"Server rules coming soon.\nPlay fair, no griefing, respect other players! ⛏️", shopT:"Shop", shopX:"The shop is still under construction 🛠️\nCome back after the official launch!", discordT:"Discord", discordX:"Discord invite coming soon 💬\nSee you in the beta tests!", splash:"Beta on Dec 24!", mode:"Survival + Economy", players:"players online", copy:"Click to copy the IP", copied:"✅ Server IP copied!", lang:"Language", selected:"Selected language"},
+    ru:{navHome:"Главная", navAbout:"О сервере", navRules:"Правила", navShop:"Магазин", aboutT:"О сервере", aboutX:"Выживание + Экономика в тёмной фиолетовой бездне.\n🧪 Бета-тест: 24–27 декабря 2026\n🚀 Официальный старт: 1 января 2027\n📋 IP: mcunderground.pl", rulesT:"Правила", rulesX:"Правила сервера скоро появятся.\nИграй честно, не гриферь и уважай других! ⛏️", shopT:"Магазин", shopX:"Магазин ещё строится 🛠️\nВозвращайся после официального старта!", discordT:"Discord", discordX:"Ссылка на Discord скоро появится 💬\nДо встречи на бета-тесте!", splash:"Бета 24 декабря!", mode:"Выживание + Экономика", players:"игроков онлайн", copy:"Нажмите, чтобы скопировать IP", copied:"✅ IP сервера скопирован!", lang:"Язык", selected:"Выбранный язык"},
+    de:{navHome:"Start", navAbout:"Über uns", navRules:"Regeln", navShop:"Shop", aboutT:"Über den Server", aboutX:"Survival + Wirtschaft im dunklen lila Abgrund.\n🧪 Beta-Tests: 24.–27. Dezember 2026\n🚀 Offizieller Start: 1. Januar 2027\n📋 IP: mcunderground.pl", rulesT:"Regeln", rulesX:"Die Serverregeln kommen bald.\nSpiel fair, kein Griefing, respektiere andere! ⛏️", shopT:"Shop", shopX:"Der Shop ist noch im Bau 🛠️\nKomm nach dem offiziellen Start wieder!", discordT:"Discord", discordX:"Discord-Link kommt bald 💬\nBis zu den Beta-Tests!", splash:"Beta am 24. Dezember!", mode:"Survival + Wirtschaft", players:"Spieler online", copy:"Klicken, um die IP zu kopieren", copied:"✅ Server-IP kopiert!", lang:"Sprache", selected:"Ausgewählte Sprache"},
+    es:{navHome:"Inicio", navAbout:"Servidor", navRules:"Reglas", navShop:"Tienda", aboutT:"Sobre el servidor", aboutX:"Supervivencia + Economía en un abismo morado oscuro.\n🧪 Beta: 24–27 de diciembre de 2026\n🚀 Lanzamiento oficial: 1 de enero de 2027\n📋 IP: mcunderground.pl", rulesT:"Reglas", rulesX:"Las reglas llegarán pronto.\nJuega limpio, sin griefing y respeta a los demás ⛏️", shopT:"Tienda", shopX:"La tienda aún está en construcción 🛠️\n¡Vuelve tras el lanzamiento oficial!", discordT:"Discord", discordX:"El enlace de Discord llegará pronto 💬\n¡Nos vemos en la beta!", splash:"¡Beta el 24 de diciembre!", mode:"Supervivencia + Economía", players:"jugadores en línea", copy:"Haz clic para copiar la IP", copied:"✅ ¡IP del servidor copiada!", lang:"Idioma", selected:"Idioma seleccionado"},
+    it:{navHome:"Home", navAbout:"Server", navRules:"Regole", navShop:"Negozio", aboutT:"Il server", aboutX:"Sopravvivenza + Economia in un abisso viola oscuro.\n🧪 Beta: 24–27 dicembre 2026\n🚀 Lancio ufficiale: 1 gennaio 2027\n📋 IP: mcunderground.pl", rulesT:"Regole", rulesX:"Le regole arriveranno presto.\nGioca pulito, niente griefing, rispetta gli altri ⛏️", shopT:"Negozio", shopX:"Il negozio è ancora in costruzione 🛠️\nTorna dopo il lancio ufficiale!", discordT:"Discord", discordX:"Il link Discord arriverà presto 💬\nCi vediamo nella beta!", splash:"Beta il 24 dicembre!", mode:"Sopravvivenza + Economia", players:"giocatori online", copy:"Clicca per copiare l'IP", copied:"✅ IP del server copiato!", lang:"Lingua", selected:"Lingua selezionata"}
   };
   var lang = "pl";
   try { lang = localStorage.getItem("cave-lang") || "pl"; } catch (err) {}
@@ -563,6 +639,10 @@
     ipHint.textContent = t("copy");
     langMenu.setAttribute("aria-label", t("lang"));
     document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.dataset.i18n);
+    });
+    if (!panel.hidden && currentPanel) fillPanel(currentPanel);
   }
   function renderLangMenu() {
     langMenu.innerHTML = LANGS.map(function (l) {
@@ -587,7 +667,56 @@
   function applyLang(code, announce) {
     lang = code;
     try { localStorage.setItem("cave-lang", lang); } catch (err) {}
-    renderLangMenu();
+    /* Menu główne + panele */
+  var mainNav = document.getElementById("mainNav");
+  var navToggle = document.getElementById("navToggle");
+  var panel = document.getElementById("panel");
+  var panelIcon = document.getElementById("panelIcon");
+  var panelTitle = document.getElementById("panelTitle");
+  var panelText = document.getElementById("panelText");
+  var currentPanel = null;
+  var PANELS = {
+    about:{icon:"⛏️", title:"aboutT", text:"aboutX"},
+    rules:{icon:"📜", title:"rulesT", text:"rulesX"},
+    shop:{icon:"🛒", title:"shopT", text:"shopX"},
+    discord:{icon:"💬", title:"discordT", text:"discordX"}
+  };
+  function fillPanel(id) {
+    var p = PANELS[id]; if (!p) return;
+    panelIcon.textContent = p.icon;
+    panelTitle.textContent = t(p.title);
+    panelText.textContent = t(p.text);
+  }
+  function openPanel(id) {
+    currentPanel = id;
+    fillPanel(id);
+    panel.hidden = false;
+  }
+  function closePanel() { panel.hidden = true; currentPanel = null; }
+  document.getElementById("panelClose").addEventListener("click", closePanel);
+  panel.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+  navToggle.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+  navToggle.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = mainNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.textContent = open ? "✕" : "☰";
+  });
+  mainNav.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+  mainNav.querySelectorAll("[data-nav]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mainNav.querySelectorAll("[data-nav]").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      mainNav.classList.remove("open");
+      navToggle.textContent = "☰";
+      if (btn.dataset.nav === "home") closePanel();
+      else openPanel(btn.dataset.nav);
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closePanel(); mainNav.classList.remove("open"); }
+  });
+  renderLangMenu();
     if (announce) showLangInfo();
   }
   langBtn.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
