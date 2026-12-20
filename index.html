@@ -8,75 +8,132 @@
   * { margin:0; padding:0; box-sizing:border-box; }
 
   body {
-    min-height: 100vh;
+    min-height:100vh; overflow:hidden; position:relative;
+    background: radial-gradient(ellipse at 50% 65%, #3b1470 0%, #1a0b33 45%, #05030d 100%);
+    font-family: Arial, sans-serif;
+  }
+
+  .layer {
+    position:absolute; inset:-4%;
+    pointer-events:none;
+    will-change: transform;
+  }
+
+  /* dalekie skały */
+  .far {
     background:
-      radial-gradient(circle at 75% 15%, rgba(168,85,247,.35), transparent 45%),
-      radial-gradient(circle at 15% 85%, rgba(124,58,237,.25), transparent 45%),
-      linear-gradient(180deg, #0b0614 0%, #160a2e 55%, #05030a 100%);
-    overflow: hidden;
-    position: relative;
+      radial-gradient(ellipse 60% 45% at 20% 100%, #24104a 60%, transparent 61%),
+      radial-gradient(ellipse 55% 50% at 85% 100%, #2a1254 60%, transparent 61%),
+      radial-gradient(ellipse 40% 35% at 55% 105%, #1d0c3d 60%, transparent 61%);
   }
 
-  /* gwiazdy / cząsteczki otchłani */
-  body::before {
-    content: "";
-    position: absolute; inset: 0;
-    background-image:
-      radial-gradient(2px 2px at 12% 22%, #e9d5ff, transparent),
-      radial-gradient(1.5px 1.5px at 32% 68%, #c4b5fd, transparent),
-      radial-gradient(2px 2px at 55% 18%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 71% 44%, #e9d5ff, transparent),
-      radial-gradient(2px 2px at 86% 76%, #c4b5fd, transparent),
-      radial-gradient(1.5px 1.5px at 44% 88%, #fff, transparent),
-      radial-gradient(2px 2px at 93% 28%, #e9d5ff, transparent),
-      radial-gradient(1.5px 1.5px at 6% 58%, #c4b5fd, transparent);
-    opacity: .8;
-    animation: twinkle 4s ease-in-out infinite alternate;
+  /* stalaktyty z góry */
+  .stalactites {
+    background:
+      conic-gradient(from 180deg at 8% 0, transparent 42%, #120826 43% 57%, transparent 58%),
+      conic-gradient(from 180deg at 26% 0, transparent 44%, #180b36 45% 55%, transparent 56%),
+      conic-gradient(from 180deg at 48% 0, transparent 41%, #100722 42% 58%, transparent 59%),
+      conic-gradient(from 180deg at 70% 0, transparent 44%, #180b36 45% 55%, transparent 56%),
+      conic-gradient(from 180deg at 90% 0, transparent 42%, #120826 43% 57%, transparent 58%);
+    background-size: 100% 42vh;
+    background-repeat: no-repeat;
   }
 
-  @keyframes twinkle {
-    from { opacity: .45; }
-    to   { opacity: .95; }
+  /* świecące kryształy ametystu */
+  .crystal {
+    position:absolute; width:14px; height:44px;
+    background: linear-gradient(180deg, #e9d5ff, #a855f7 60%, #6d28d9);
+    clip-path: polygon(50% 0, 100% 28%, 78% 100%, 22% 100%, 0 28%);
+    filter: drop-shadow(0 0 14px rgba(192,132,252,.95));
+    animation: glow 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 7px rgba(192,132,252,.6)); }
+    to   { filter: drop-shadow(0 0 20px rgba(216,180,254,1)); }
   }
 
-  /* księżyc */
-  .moon {
-    position: absolute;
-    top: 7%; right: 9%;
-    width: 90px; height: 90px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #f5f3ff, #c4b5fd 70%);
-    box-shadow: 0 0 60px 18px rgba(168,85,247,.45);
+  /* podłoga jaskini */
+  .floor {
+    position:absolute; left:-4%; right:-4%; bottom:-6vh; height:30vh;
+    background:
+      radial-gradient(ellipse 70% 100% at 50% 115%, #4c1d95 0%, #1e0a42 55%, transparent 72%);
+    pointer-events:none;
   }
 
-  /* logo w lewym górnym rogu */
+  /* logo — małe, lewy górny róg */
   .logo {
-    position: absolute;
-    top: 22px; left: 22px;
-    width: clamp(140px, 22vw, 260px);
-    height: auto;
-    filter: drop-shadow(0 0 18px rgba(168,85,247,.65));
-    z-index: 10;
+    position:absolute; top:16px; left:16px; z-index:20;
+    width: clamp(84px, 13vw, 150px); height:auto;
+    filter: drop-shadow(0 0 14px rgba(168,85,247,.7));
   }
 
-  /* dolna mgła otchłani */
-  .fog {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 34vh;
-    background: linear-gradient(180deg, transparent, rgba(88,28,135,.55));
-    pointer-events: none;
-  }
+  canvas { position:absolute; inset:0; pointer-events:none; }
 </style>
 </head>
 <body>
 
+  <div class="layer far" data-depth="8"></div>
+  <div class="layer" data-depth="16" id="crystals"></div>
+  <div class="layer stalactites" data-depth="24"></div>
+  <div class="floor"></div>
+  <canvas id="dust"></canvas>
+
   <img class="logo"
        src="Logo_Minecraft_w_Fioletowej_Otchani_1%20(1).webp"
+       onerror="this.onerror=null;this.src='logo.webp'"
        alt="Logo serwera">
 
-  <div class="moon"></div>
-  <div class="fog"></div>
+<script>
+  // kryształy w losowych miejscach przy podłodze i ścianach
+  const box = document.getElementById('crystals');
+  for (let i = 0; i < 16; i++) {
+    const c = document.createElement('div');
+    c.className = 'crystal';
+    const s = 0.5 + Math.random() * 1.4;
+    c.style.transform = `scale(${s}) rotate(${-18 + Math.random() * 36}deg)`;
+    c.style.left = (Math.random() * 96) + '%';
+    c.style.bottom = (Math.random() * 26) + '%';
+    c.style.animationDelay = (Math.random() * 2) + 's';
+    box.appendChild(c);
+  }
+
+  // parallax za myszką / palcem — jak w launcherze MC
+  const layers = document.querySelectorAll('[data-depth]');
+  function move(x, y) {
+    const dx = x / innerWidth - 0.5, dy = y / innerHeight - 0.5;
+    layers.forEach(l => {
+      const d = +l.dataset.depth;
+      l.style.transform = `translate(${-dx * d}px, ${-dy * d}px)`;
+    });
+  }
+  addEventListener('mousemove', e => move(e.clientX, e.clientY));
+  addEventListener('touchmove', e => move(e.touches[0].clientX, e.touches[0].clientY), {passive:true});
+
+  // spadające drobinki kurzu / iskry
+  const cv = document.getElementById('dust'), ctx = cv.getContext('2d');
+  let W, H, parts = [];
+  function resize() {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    parts = Array.from({length: 90}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 2 + 0.4, s: Math.random() * 0.7 + 0.2,
+      sway: Math.random() * Math.PI * 2
+    }));
+  }
+  resize(); addEventListener('resize', resize);
+  (function tick(t) {
+    ctx.clearRect(0, 0, W, H);
+    parts.forEach(p => {
+      p.y += p.s; p.x += Math.sin(t / 900 + p.sway) * 0.3;
+      if (p.y > H) { p.y = -4; p.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(216,180,254,.75)';
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  })(0);
+</script>
 
 </body>
 </html>
