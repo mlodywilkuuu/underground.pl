@@ -568,17 +568,17 @@
     langMenu.innerHTML = LANGS.map(function (l) {
       return '<button type="button" role="option" data-lang="' + l.code + '"' +
         (l.code === lang ? ' class="active" aria-selected="true"' : "") +
-        '><span class="flag"><img src="https://flagcdn.com/w80/' + l.code + '.png" alt="" width="26" height="19" loading="lazy"></span><span class="lname">' + l.name + '</span>' +
+        '><span class="flag"><img src="' + FLAGS[l.code] + '" alt="" width="26" height="19" loading="lazy"></span><span class="lname">' + l.name + '</span>' +
         '<span class="check">✓</span></button>';
     }).join("");
     var cur = LANGS.filter(function (l) { return l.code === lang; })[0] || LANGS[0];
     langName.textContent = cur.name;
-    langFlag.innerHTML = '<img src="https://flagcdn.com/w80/' + cur.code + '.png" alt="" width="22" height="16">';
+    langFlag.innerHTML = '<img src="' + FLAGS[cur.code] + '" alt="" width="22" height="16">';
     renderTexts();
   }
   function showLangInfo() {
     var cur = LANGS.filter(function (l) { return l.code === lang; })[0] || LANGS[0];
-    toast.innerHTML = '<img src="https://flagcdn.com/w80/' + cur.code + '.png" alt="" width="24" height="18" style="vertical-align:-3px;border-radius:3px;margin-right:.5rem">' +
+    toast.innerHTML = '<img src="' + FLAGS[cur.code] + '" alt="" width="24" height="18" style="vertical-align:-3px;border-radius:3px;margin-right:.5rem">' +
       t("selected") + ': <b>' + cur.name + '</b>';
     toast.classList.add("show");
     clearTimeout(toastTimer);
