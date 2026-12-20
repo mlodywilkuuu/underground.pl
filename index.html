@@ -121,6 +121,55 @@
   .logo:focus-visible{outline:2px solid rgba(192,132,252,.9);outline-offset:4px;border-radius:50%}
   .logo img{width:100%;height:100%;object-fit:contain}
 
+
+  /* ===== Znajdźki ukryte w jaskini ===== */
+  .hero > .find,.hero > .hud{pointer-events:auto}
+  .find{
+    position:absolute;z-index:8;width:34px;height:34px;margin:-17px;
+    border:0;background:transparent;cursor:pointer;padding:0;
+    transform:translate3d(calc(var(--look-x) * var(--depth,-48px)),calc(var(--look-y) * var(--depth-y,-28px)),0);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .find i{
+    display:block;width:100%;height:100%;opacity:.5;
+    clip-path:polygon(50% 0,88% 32%,72% 100%,28% 100%,12% 32%);
+    background:linear-gradient(160deg,#fff8,var(--gem) 38%,var(--gem-dark));
+    filter:drop-shadow(0 0 7px var(--gem));
+    animation:find-pulse 3.2s ease-in-out infinite;
+    transition:transform .45s ease,opacity .45s ease;
+  }
+  .find:hover i,.find:focus-visible i{opacity:1;transform:scale(1.25)}
+  .find:focus-visible{outline:2px solid #e9d5ff;outline-offset:3px;border-radius:8px}
+  .find.got{pointer-events:none}
+  .find.got i{opacity:0;transform:translateY(-46px) scale(1.9) rotate(24deg);animation:none}
+  @keyframes find-pulse{0%,100%{opacity:.34}50%{opacity:.72}}
+  .hud{
+    position:absolute;z-index:10;top:max(.9rem,env(safe-area-inset-top,0px));right:1rem;
+    display:flex;gap:.35rem;padding:.5rem .65rem;border-radius:999px;
+    background:rgba(10,4,24,.45);border:1px solid rgba(192,132,252,.35);
+    backdrop-filter:blur(6px);cursor:pointer;
+  }
+  .hud span{font-size:15px;line-height:1;color:rgba(233,213,255,.28);transition:color .3s,transform .3s}
+  .hud span.on{color:#67e8f9;text-shadow:0 0 8px #22d3ee;transform:scale(1.18)}
+  .toast{
+    position:absolute;z-index:11;left:50%;bottom:max(1.4rem,env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    padding:.65rem 1.1rem;border-radius:12px;white-space:nowrap;
+    background:rgba(16,6,36,.82);border:1px solid rgba(192,132,252,.55);
+    color:#f3efff;font-weight:600;font-size:15px;
+    box-shadow:0 8px 30px rgba(0,0,0,.5);transition:opacity .35s,transform .35s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .crack{
+    position:absolute;z-index:7;width:44px;height:44px;margin:-22px;pointer-events:none;
+    background:
+      linear-gradient(45deg,transparent 46%,rgba(255,255,255,.85) 48%,transparent 51%),
+      linear-gradient(-38deg,transparent 46%,rgba(255,255,255,.6) 48%,transparent 51%),
+      linear-gradient(88deg,transparent 47%,rgba(255,255,255,.5) 49%,transparent 52%);
+    animation:crack-fade .38s ease-out forwards;
+  }
+  @keyframes crack-fade{from{opacity:.95;transform:scale(.55)}to{opacity:0;transform:scale(1.25)}}
+
   @media (max-width:680px){
     .logo{width:56px}
     .cave-light{width:380px;height:380px}
@@ -160,6 +209,16 @@
     <div class="cave-light" id="light" aria-hidden="true"></div>
     <div class="cave-vignette" aria-hidden="true"></div>
 
+
+    <!-- Znajdźki: kliknij świecące kryształy ukryte w jaskini -->
+    <button class="find" type="button" data-find="diament" data-name="Diament" aria-label="Znajdźka: diament" style="left:18%;top:74%;--depth:-56px;--depth-y:-32px;--gem:#67e8f9;--gem-dark:#0e7490"><i></i></button>
+    <button class="find" type="button" data-find="ametyst" data-name="Ametyst" aria-label="Znajdźka: ametyst" style="left:66%;top:58%;--depth:-44px;--depth-y:-26px;--gem:#c084fc;--gem-dark:#7e22ce"><i></i></button>
+    <button class="find" type="button" data-find="szmaragd" data-name="Szmaragd" aria-label="Znajdźka: szmaragd" style="left:86%;top:34%;--depth:-62px;--depth-y:-36px;--gem:#4ade80;--gem-dark:#15803d"><i></i></button>
+    <button class="find" type="button" data-find="zloto" data-name="Złoto" aria-label="Znajdźka: złoto" style="left:38%;top:86%;--depth:-50px;--depth-y:-30px;--gem:#facc15;--gem-dark:#a16207"><i></i></button>
+    <button class="find" type="button" data-find="redstone" data-name="Redstone" aria-label="Znajdźka: redstone" style="left:54%;top:22%;--depth:-38px;--depth-y:-22px;--gem:#f87171;--gem-dark:#b91c1c"><i></i></button>
+    <button class="find" type="button" data-find="lapis" data-name="Lapis lazuli" aria-label="Znajdźka: lapis lazuli" style="left:8%;top:46%;--depth:-68px;--depth-y:-40px;--gem:#60a5fa;--gem-dark:#1d4ed8"><i></i></button>
+    <div class="hud" id="hud" role="status" aria-label="Znalezione znajdźki" title="Znajdźki — kliknij dwa razy, aby zresetować"></div>
+    <div class="toast" id="toast" role="status"></div>
     <h1 class="sr-only">Serwer Minecraft — Survival + Ekonomia</h1>
     <a class="logo" href="#start" aria-label="Serwer Minecraft — strona główna">
       <img src="Logo_Minecraft_w_Fioletowej_Otchani_1%20(1).webp" onerror="this.onerror=null;this.src='logo.webp'" alt="Logo serwera Minecraft w fioletowej otchłani" draggable="false">
@@ -214,6 +273,133 @@
     if (shards.length > 240) shards.splice(0, shards.length - 240);
   }
 
+
+  /* ===== Dźwięki bloków + znajdźki ===== */
+  var audioCtx = null;
+  function audio() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay, slideTo) {
+    var ac = audio(); if (!ac) return;
+    var t = ac.currentTime + (delay || 0);
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol || 0.15, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(ac.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function noiseBurst(dur, filterFreq, vol) {
+    var ac = audio(); if (!ac) return;
+    var len = Math.floor(ac.sampleRate * dur);
+    var buf = ac.createBuffer(1, len, ac.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var src = ac.createBufferSource(); src.buffer = buf;
+    var f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = filterFreq;
+    var g = ac.createGain(); g.gain.value = vol;
+    src.connect(f).connect(g).connect(ac.destination);
+    src.start();
+  }
+  /* Stuknięcie w blok kamienia — niżej = głębszy dźwięk */
+  function blockSound(yRatio) {
+    var depth = 1 - yRatio; /* 1 = góra, 0 = dół */
+    noiseBurst(0.09, 500 + depth * 900, 0.32);
+    tone(72 + depth * 70 + Math.random() * 18, 0.14, "sine", 0.34, 0, 48 + depth * 40);
+    if (Math.random() < 0.22) { /* czasem ametyst zadzwoni */
+      var base = [1318, 1568, 1760, 2093][(Math.random() * 4) | 0];
+      tone(base, 0.7, "sine", 0.07, 0.02);
+      tone(base * 1.5, 0.5, "sine", 0.04, 0.05);
+    }
+  }
+  function findSound() {
+    [880, 1174, 1568, 2093].forEach(function (f, i) {
+      tone(f, 0.55, "triangle", 0.16, i * 0.09);
+      tone(f * 2, 0.35, "sine", 0.05, i * 0.09);
+    });
+    noiseBurst(0.25, 6000, 0.06);
+  }
+  function fanfare() {
+    [523, 659, 784, 1046, 784, 1046, 1318].forEach(function (f, i) {
+      tone(f, 0.6, "triangle", 0.18, i * 0.13);
+    });
+  }
+  function crack(x, y) {
+    var el = document.createElement("span");
+    el.className = "crack";
+    el.style.left = x + "px"; el.style.top = y + "px";
+    el.style.transform = "rotate(" + ((Math.random() * 70 - 35) | 0) + "deg)";
+    scene.appendChild(el);
+    setTimeout(function () { el.remove(); }, 420);
+  }
+
+  var findEls = Array.from(scene.querySelectorAll(".find"));
+  var hud = document.getElementById("hud");
+  var toast = document.getElementById("toast");
+  var toastTimer = 0;
+  var found = new Set();
+  try { found = new Set(JSON.parse(localStorage.getItem("cave-finds") || "[]")); } catch (err) {}
+  function saveFound() {
+    try { localStorage.setItem("cave-finds", JSON.stringify(Array.from(found))); } catch (err) {}
+  }
+  function renderHud() {
+    hud.innerHTML = findEls.map(function (el) {
+      return '<span class="' + (found.has(el.dataset.find) ? "on" : "") + '">◆</span>';
+    }).join("");
+    hud.setAttribute("aria-label", "Znalezione znajdźki: " + found.size + " z " + findEls.length);
+  }
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+  }
+  findEls.forEach(function (el) {
+    if (found.has(el.dataset.find)) el.classList.add("got");
+    el.addEventListener("pointerdown", function (e) {
+      e.stopPropagation();
+      if (found.has(el.dataset.find)) return;
+      found.add(el.dataset.find);
+      saveFound();
+      el.classList.add("got");
+      renderHud();
+      var r = el.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2);
+      burst(r.left + r.width / 2, r.top + r.height / 2);
+      if (navigator.vibrate) navigator.vibrate(35);
+      if (found.size === findEls.length) {
+        fanfare();
+        showToast("🏆 Znalazłeś wszystkie znajdźki! (" + found.size + "/" + findEls.length + ")");
+        for (var i = 0; i < 5; i++) {
+          (function (i) {
+            setTimeout(function () {
+              burst(window.innerWidth * (0.2 + 0.15 * i), window.innerHeight * 0.35);
+            }, i * 140);
+          })(i);
+        }
+      } else {
+        findSound();
+        showToast("✨ Znaleziono: " + el.dataset.name + "! (" + found.size + "/" + findEls.length + ")");
+      }
+    });
+  });
+  hud.addEventListener("dblclick", function () {
+    found.clear(); saveFound();
+    findEls.forEach(function (el) { el.classList.remove("got"); });
+    renderHud();
+    showToast("Znajdźki zresetowane — szukaj od nowa!");
+  });
+  renderHud();
+
   scene.addEventListener("pointerdown", function (e) {
     if (e.target.closest(".logo")) return;
     interact();
@@ -231,6 +417,9 @@
       lastPX = e.clientX; lastPY = e.clientY;
       velX = 0; velY = 0;
       burst(e.clientX, e.clientY);
+      crack(e.clientX, e.clientY);
+      blockSound(e.clientY / scene.clientHeight);
+      if (navigator.vibrate) navigator.vibrate(12);
     }
     scene.classList.add("dragging");
   });
