@@ -353,6 +353,15 @@
     background:rgba(255,255,255,.1);color:#d8b4fe;border:1px solid rgba(255,255,255,.14);
   }
   .lang-menu .check{margin-left:.45rem;color:#4ade80;font-weight:800}
+
+  .ip-box{padding:.62rem 1.15rem;border-radius:14px;gap:.55rem}
+  .ip-text{font-size:clamp(15px,2.6vw,20px)}
+  .ip-copy{width:28px;height:28px;font-size:14px;border-radius:8px}
+  .ip-hint{font-size:11px}
+  .toast{
+    display:flex;align-items:center;gap:.1rem;
+    white-space:nowrap;max-width:94vw;font-size:14px;padding:.55rem .95rem;
+  }
   @media (max-width:680px){
     .logo{width:56px}
     .cave-light{width:380px;height:380px}
@@ -402,7 +411,7 @@
       <div class="server-mode" id="serverMode">Survival + Ekonomia</div>
       <div class="players"><span class="dot"></span><span id="playersText">0 graczy online</span></div>
       <button class="ip-box" id="ipBox" type="button" aria-label="IP serwera — kliknij, aby skopiować">
-        <span class="ip-text">underground.pl</span>
+        <span class="ip-text">mcunderground.pl</span>
         <span class="ip-copy">📋</span>
         <span class="ip-hint" id="ipHint">Kliknij, aby skopiować IP</span>
       </button>
@@ -475,7 +484,7 @@
   }
   var LANGS = [
     {code:"pl", flag:"🇵🇱", name:"Polski"},
-    {code:"en", flag:"🇬🇧", name:"English"},
+    {code:"en", flag:"🇬🇧", name:"English", flagCode:"gb"},
     {code:"ru", flag:"🇷🇺", name:"Русский"},
     {code:"de", flag:"🇩🇪", name:"Deutsch"},
     {code:"es", flag:"🇪🇸", name:"Español"},
@@ -503,7 +512,7 @@
   var playersEl = document.getElementById("playersText");
   var ipBox = document.getElementById("ipBox");
   var ipHint = document.getElementById("ipHint");
-  var SERVER_IP = "underground.pl";
+  var SERVER_IP = "mcunderground.pl";
   var playerCount = 0; /* TODO: prawdziwa liczba graczy / API serwera */
   function renderTexts() {
     modeEl.textContent = t("mode");
