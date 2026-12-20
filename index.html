@@ -310,6 +310,49 @@
     border-radius:50%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
   }
   #langFlag{font-size:18px}
+
+  /* Ładniejszy przycisk kopiowania IP */
+  .ip-box{
+    position:relative;overflow:hidden;
+    padding:1rem 1.7rem;border-radius:18px;
+    background:linear-gradient(135deg,#7e22ce 0%,#581c87 45%,#2e1065 100%);
+    border:1px solid rgba(233,213,255,.75);
+    box-shadow:0 16px 44px rgba(88,28,135,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.35);
+  }
+  .ip-box::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);
+    transform:translateX(-120%);transition:transform .7s ease;
+  }
+  .ip-box:hover::after{transform:translateX(120%)}
+  .ip-box:active{transform:translateY(1px) scale(.99)}
+  .ip-text{text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .ip-copy{
+    display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-size:17px;
+  }
+  .ip-box.copied .ip-copy{background:rgba(74,222,128,.35);border-color:#4ade80}
+  /* Lepsze menu języków */
+  .lang-btn{padding:.55rem .95rem;font-size:14.5px}
+  #langFlag{display:inline-flex}
+  #langFlag img{border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+  .lang-menu{min-width:236px;padding:.55rem}
+  .lang-menu button{animation:lang-item-in .32s ease both}
+  .lang-menu button:nth-child(2){animation-delay:.04s}
+  .lang-menu button:nth-child(3){animation-delay:.08s}
+  .lang-menu button:nth-child(4){animation-delay:.12s}
+  .lang-menu button:nth-child(5){animation-delay:.16s}
+  .lang-menu button:nth-child(6){animation-delay:.2s}
+  @keyframes lang-item-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .lang-menu .flag{width:40px;height:32px;border-radius:9px;overflow:hidden;padding:0}
+  .lang-menu .flag img{width:100%;height:100%;object-fit:cover;display:block}
+  .lang-menu .lname{font-weight:600}
+  .lang-menu .lcode{
+    margin-left:auto;font:700 10.5px ui-monospace,monospace;letter-spacing:.08em;
+    padding:.18rem .42rem;border-radius:6px;
+    background:rgba(255,255,255,.1);color:#d8b4fe;border:1px solid rgba(255,255,255,.14);
+  }
+  .lang-menu .check{margin-left:.45rem;color:#4ade80;font-weight:800}
   @media (max-width:680px){
     .logo{width:56px}
     .cave-light{width:380px;height:380px}
@@ -350,7 +393,7 @@
     <div class="cave-vignette" aria-hidden="true"></div>
     <div class="topbar">
       <div class="lang-wrap" id="langWrap">
-        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="langFlag">🇵🇱</span> <span id="langName">Polski</span> <span class="chev">▾</span></button>
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="langFlag"><img src="https://flagcdn.com/w80/pl.png" alt="" width="22" height="16"></span> <span id="langName">Polski</span> <span class="chev">▾</span></button>
         <div class="lang-menu" id="langMenu" role="listbox" aria-label="Język / Language"></div>
       </div>
     </div>
@@ -473,22 +516,21 @@
     langMenu.innerHTML = LANGS.map(function (l) {
       return '<button type="button" role="option" data-lang="' + l.code + '"' +
         (l.code === lang ? ' class="active" aria-selected="true"' : "") +
-        '><span class="flag">' + l.flag + '</span><span class="lname">' + l.name + '</span>' +
+        '><span class="flag"><img src="https://flagcdn.com/w80/' + l.code + '.png" alt="" width="26" height="19" loading="lazy"></span><span class="lname">' + l.name + '</span><span class="lcode">' + l.code.toUpperCase() + '</span>' +
         '<span class="check">✓</span></button>';
     }).join("");
     var cur = LANGS.filter(function (l) { return l.code === lang; })[0] || LANGS[0];
     langName.textContent = cur.name;
-    langFlag.textContent = cur.flag;
+    langFlag.innerHTML = '<img src="https://flagcdn.com/w80/' + cur.code + '.png" alt="" width="22" height="16">';
     renderTexts();
   }
   function showLangInfo() {
     var cur = LANGS.filter(function (l) { return l.code === lang; })[0] || LANGS[0];
-    langInfo.innerHTML = '<span class="li-flag">' + cur.flag + '</span>' +
-      '<span class="li-name">' + cur.name + '</span>' +
-      '<span class="li-sub">' + t("selected") + '</span>';
-    langInfo.classList.remove("show");
-    void langInfo.offsetWidth;
-    langInfo.classList.add("show");
+    toast.innerHTML = '<img src="https://flagcdn.com/w80/' + cur.code + '.png" alt="" width="24" height="18" style="vertical-align:-3px;border-radius:3px;margin-right:.5rem">' +
+      t("selected") + ': <b>' + cur.name + '</b>';
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
   }
   function applyLang(code, announce) {
     lang = code;
