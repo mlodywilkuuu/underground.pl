@@ -146,14 +146,45 @@
   .find.got{pointer-events:none}
   .find.got i{opacity:0;transform:translateY(-46px) scale(1.9) rotate(24deg);animation:none}
   @keyframes find-pulse{0%,100%{opacity:.34}50%{opacity:.72}}
-  .hud{
-    position:absolute;z-index:10;top:max(.9rem,env(safe-area-inset-top,0px));right:1rem;
-    display:flex;gap:.35rem;padding:.5rem .65rem;border-radius:999px;
-    background:rgba(10,4,24,.45);border:1px solid rgba(192,132,252,.35);
-    backdrop-filter:blur(6px);cursor:pointer;
+  .topbar{
+    position:absolute;z-index:12;top:max(.9rem,env(safe-area-inset-top,0px));right:1rem;
+    display:flex;gap:.5rem;align-items:flex-start;
   }
-  .hud span{font-size:15px;line-height:1;color:rgba(233,213,255,.28);transition:color .3s,transform .3s}
-  .hud span.on{color:#67e8f9;text-shadow:0 0 8px #22d3ee;transform:scale(1.18)}
+  .hero > .topbar{pointer-events:auto}
+  .icon-btn,.lang-btn{
+    display:flex;align-items:center;gap:.45rem;
+    padding:.55rem .8rem;border-radius:999px;cursor:pointer;
+    background:rgba(12,5,28,.55);border:1px solid rgba(192,132,252,.45);
+    color:#f3efff;font:600 14px system-ui,sans-serif;
+    backdrop-filter:blur(8px);transition:background .25s,transform .25s,border-color .25s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .icon-btn:hover,.lang-btn:hover{background:rgba(88,28,135,.55);border-color:rgba(216,180,254,.8);transform:translateY(-1px)}
+  .icon-btn{font-size:17px;line-height:1;padding:.55rem .7rem}
+  .icon-btn.muted{opacity:.65}
+  .lang-wrap{position:relative}
+  .lang-btn .chev{font-size:11px;opacity:.8;transition:transform .3s}
+  .lang-wrap.open .lang-btn .chev{transform:rotate(180deg)}
+  .lang-menu{
+    position:absolute;top:calc(100% + .5rem);right:0;min-width:178px;
+    padding:.4rem;border-radius:16px;
+    background:rgba(14,6,34,.88);border:1px solid rgba(192,132,252,.45);
+    box-shadow:0 18px 44px rgba(0,0,0,.6);backdrop-filter:blur(12px);
+    opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;
+    transition:opacity .25s,transform .25s;transform-origin:top right;
+  }
+  .lang-wrap.open .lang-menu{opacity:1;transform:none;pointer-events:auto}
+  .lang-menu button{
+    display:flex;align-items:center;gap:.6rem;width:100%;
+    padding:.55rem .7rem;border:0;border-radius:10px;cursor:pointer;
+    background:transparent;color:#e9d5ff;font:500 14.5px system-ui,sans-serif;text-align:left;
+    transition:background .2s;
+  }
+  .lang-menu button:hover{background:rgba(147,51,234,.35)}
+  .lang-menu button.active{background:rgba(147,51,234,.5);color:#fff;font-weight:700}
+  .lang-menu .flag{font-size:17px}
+  .lang-menu .check{margin-left:auto;opacity:0}
+  .lang-menu button.active .check{opacity:1}
   .toast{
     position:absolute;z-index:11;left:50%;bottom:max(1.4rem,env(safe-area-inset-bottom,0px));
     transform:translate(-50%,16px);opacity:0;pointer-events:none;
@@ -235,7 +266,13 @@
     <canvas class="cave-dust" id="dust" aria-hidden="true"></canvas>
     <div class="cave-light" id="light" aria-hidden="true"></div>
     <div class="cave-vignette" aria-hidden="true"></div>
-    <div class="hud" id="hud" role="status" aria-label="Znalezione znajdźki" title="Znajdźki — kliknij dwa razy, aby zresetować"></div>
+    <div class="topbar">
+      <button class="icon-btn" id="muteBtn" type="button" aria-label="Wycisz dźwięki" title="Wycisz dźwięki">🔊</button>
+      <div class="lang-wrap" id="langWrap">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false">🌐 <span id="langName">Polski</span> <span class="chev">▾</span></button>
+        <div class="lang-menu" id="langMenu" role="listbox" aria-label="Język / Language"></div>
+      </div>
+    </div>
     <div class="toast" id="toast" role="status"></div>
     <h1 class="sr-only">Serwer Minecraft — Survival + Ekonomia</h1>
     <a class="logo" href="#start" aria-label="Serwer Minecraft — strona główna">
@@ -294,6 +331,8 @@
 
   /* ===== Dźwięki bloków + znajdźki ===== */
   var audioCtx = null;
+  var muted = false;
+  try { muted = localStorage.getItem("cave-muted") === "1"; } catch (err) {}
   function audio() {
     if (!audioCtx) {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -304,6 +343,7 @@
     return audioCtx;
   }
   function tone(freq, dur, type, vol, delay, slideTo) {
+    if (muted) return;
     var ac = audio(); if (!ac) return;
     var t = ac.currentTime + (delay || 0);
     var o = ac.createOscillator(), g = ac.createGain();
@@ -345,6 +385,7 @@
     return noiseBuf;
   }
   function playNoise(o) {
+    if (muted) return;
     var ac = audio(); if (!ac) return;
     var t = ac.currentTime + (o.delay || 0);
     var src = ac.createBufferSource();
@@ -441,19 +482,12 @@
     {id:"ziemia",  name:"Ziemia", icon:"🟫", wide:[34,86,6], port:[20,82,7]}
   ];
   var FIND_IDS = ["ametyst","jagody","diament","zloto","redstone","pochodnia"];
-  var hud = document.getElementById("hud");
   var toast = document.getElementById("toast");
   var toastTimer = 0;
   var found = new Set();
   try { found = new Set(JSON.parse(localStorage.getItem("cave-block-finds") || "[]")); } catch (err) {}
   function saveFound() {
     try { localStorage.setItem("cave-block-finds", JSON.stringify(Array.from(found))); } catch (err) {}
-  }
-  function renderHud() {
-    hud.innerHTML = FIND_IDS.map(function (id) {
-      return '<span class="' + (found.has(id) ? "on" : "") + '">◆</span>';
-    }).join("");
-    hud.setAttribute("aria-label", "Odkryte znajdźki: " + found.size + " z " + FIND_IDS.length);
   }
   function showToast(text) {
     toast.textContent = text;
@@ -516,11 +550,10 @@
     if (zone.find && !found.has(zone.id)) {
       found.add(zone.id);
       saveFound();
-      renderHud();
       burst(clientX, clientY);
       if (found.size === FIND_IDS.length) {
         fanfare();
-        showToast("🏆 Odkryłeś wszystkie znajdźki! (" + found.size + "/" + FIND_IDS.length + ")");
+        showToast(t("all") + " (" + found.size + "/" + FIND_IDS.length + ")");
         for (var i = 0; i < 5; i++) {
           (function (i) {
             setTimeout(function () {
@@ -530,14 +563,94 @@
         }
       } else {
         findSound();
-        showToast("✨ Znajdźka odkryta! (" + found.size + "/" + FIND_IDS.length + ")");
+        showToast(t("found") + " (" + found.size + "/" + FIND_IDS.length + ")");
       }
     }
   }
-  hud.addEventListener("dblclick", function () {
-    found.clear(); saveFound(); renderHud();
-    showToast("Znajdźki zresetowane — odkrywaj bloki od nowa!");
+
+  /* ===== Języki + wyciszenie ===== */
+  var LANGS = [
+    {code:"pl", flag:"🇵🇱", name:"Polski"},
+    {code:"en", flag:"🇬🇧", name:"English"},
+    {code:"ru", flag:"🇷🇺", name:"Русский"},
+    {code:"de", flag:"🇩🇪", name:"Deutsch"},
+    {code:"es", flag:"🇪🇸", name:"Español"},
+    {code:"it", flag:"🇮🇹", name:"Italiano"}
+  ];
+  var STR = {
+    pl:{found:"✨ Znajdźka odkryta!", all:"🏆 Odkryłeś wszystkie znajdźki!", mute:"Wycisz dźwięki", unmute:"Włącz dźwięki", lang:"Język"},
+    en:{found:"✨ Collectible found!", all:"🏆 You found all collectibles!", mute:"Mute sounds", unmute:"Unmute sounds", lang:"Language"},
+    ru:{found:"✨ Находка найдена!", all:"🏆 Ты нашёл все находки!", mute:"Выключить звук", unmute:"Включить звук", lang:"Язык"},
+    de:{found:"✨ Fundstück entdeckt!", all:"🏆 Du hast alle Fundstücke gefunden!", mute:"Ton stummschalten", unmute:"Ton einschalten", lang:"Sprache"},
+    es:{found:"✨ ¡Coleccionable encontrado!", all:"🏆 ¡Encontraste todos los coleccionables!", mute:"Silenciar sonidos", unmute:"Activar sonidos", lang:"Idioma"},
+    it:{found:"✨ Oggetto trovato!", all:"🏆 Hai trovato tutti gli oggetti!", mute:"Disattiva suoni", unmute:"Attiva suoni", lang:"Lingua"}
+  };
+  var lang = "pl";
+  try { lang = localStorage.getItem("cave-lang") || "pl"; } catch (err) {}
+  if (!STR[lang]) lang = "pl";
+  function t(key) { return (STR[lang] || STR.pl)[key] || key; }
+  var muteBtn = document.getElementById("muteBtn");
+  var langWrap = document.getElementById("langWrap");
+  var langBtn = document.getElementById("langBtn");
+  var langMenu = document.getElementById("langMenu");
+  var langName = document.getElementById("langName");
+  function renderMute() {
+    muteBtn.textContent = muted ? "🔇" : "🔊";
+    muteBtn.classList.toggle("muted", muted);
+    muteBtn.setAttribute("aria-label", muted ? t("unmute") : t("mute"));
+    muteBtn.title = muted ? t("unmute") : t("mute");
+  }
+  muteBtn.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+  muteBtn.addEventListener("click", function () {
+    muted = !muted;
+    try { localStorage.setItem("cave-muted", muted ? "1" : "0"); } catch (err) {}
+    if (muted && audioCtx) audioCtx.suspend();
+    if (!muted) { audio(); xpOrb(); }
+    renderMute();
   });
+  function renderLangMenu() {
+    langMenu.innerHTML = LANGS.map(function (l) {
+      return '<button type="button" role="option" data-lang="' + l.code + '"' +
+        (l.code === lang ? ' class="active" aria-selected="true"' : "") +
+        '><span class="flag">' + l.flag + '</span>' + l.name +
+        '<span class="check">✓</span></button>';
+    }).join("");
+    var cur = LANGS.filter(function (l) { return l.code === lang; })[0];
+    langName.textContent = cur ? cur.name : "Polski";
+    langMenu.setAttribute("aria-label", t("lang"));
+    document.documentElement.lang = lang;
+  }
+  function applyLang(code) {
+    lang = code;
+    try { localStorage.setItem("cave-lang", lang); } catch (err) {}
+    renderLangMenu();
+    renderMute();
+  }
+  langBtn.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+  langBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = langWrap.classList.toggle("open");
+    langBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  langMenu.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+  langMenu.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-lang]");
+    if (!btn) return;
+    applyLang(btn.dataset.lang);
+    langWrap.classList.remove("open");
+    langBtn.setAttribute("aria-expanded", "false");
+    showToast("🌐 " + langName.textContent);
+    if (!muted) xpOrb();
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (!langWrap.contains(e.target)) {
+      langWrap.classList.remove("open");
+      langBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+  renderLangMenu();
+  renderMute();
+
   /* Delikatna podpowiedź: co kilka sekund błysk na nieodkrytej znajdźce */
   if (!reduced) {
     setInterval(function () {
@@ -554,7 +667,6 @@
       setTimeout(function () { el.remove(); }, 1150);
     }, 4200);
   }
-  renderHud();
 
   scene.addEventListener("pointerdown", function (e) {
     if (e.target.closest(".logo")) return;
