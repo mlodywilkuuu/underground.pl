@@ -170,6 +170,30 @@
   }
   @keyframes crack-fade{from{opacity:.95;transform:scale(.55)}to{opacity:0;transform:scale(1.25)}}
 
+
+  .block-label{
+    position:absolute;z-index:12;pointer-events:none;white-space:nowrap;
+    transform:translate(-50%,-130%);padding:.32rem .7rem;border-radius:8px;
+    background:rgba(10,4,24,.78);border:1px solid rgba(192,132,252,.5);
+    color:#f3efff;font-weight:600;font-size:14px;
+    animation:label-pop 1.15s ease-out forwards;
+  }
+  @keyframes label-pop{
+    0%{opacity:0;transform:translate(-50%,-90%) scale(.8)}
+    18%{opacity:1;transform:translate(-50%,-135%) scale(1.05)}
+    30%{transform:translate(-50%,-145%) scale(1)}
+    75%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,-190%)}
+  }
+  .hint{
+    position:absolute;z-index:7;width:18px;height:18px;margin:-9px;pointer-events:none;
+    background:
+      linear-gradient(#fff,#fff) center/2px 100% no-repeat,
+      linear-gradient(#fff,#fff) center/100% 2px no-repeat;
+    filter:drop-shadow(0 0 7px rgba(255,255,255,.95));
+    animation:hint-pulse 1.1s ease-in-out forwards;
+  }
+  @keyframes hint-pulse{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:.9;transform:scale(1) rotate(25deg)}}
   @media (max-width:680px){
     .logo{width:56px}
     .cave-light{width:380px;height:380px}
@@ -208,15 +232,6 @@
     <canvas class="cave-dust" id="dust" aria-hidden="true"></canvas>
     <div class="cave-light" id="light" aria-hidden="true"></div>
     <div class="cave-vignette" aria-hidden="true"></div>
-
-
-    <!-- Znajdźki: kliknij świecące kryształy ukryte w jaskini -->
-    <button class="find" type="button" data-find="diament" data-name="Diament" aria-label="Znajdźka: diament" style="left:18%;top:74%;--depth:-56px;--depth-y:-32px;--gem:#67e8f9;--gem-dark:#0e7490"><i></i></button>
-    <button class="find" type="button" data-find="ametyst" data-name="Ametyst" aria-label="Znajdźka: ametyst" style="left:66%;top:58%;--depth:-44px;--depth-y:-26px;--gem:#c084fc;--gem-dark:#7e22ce"><i></i></button>
-    <button class="find" type="button" data-find="szmaragd" data-name="Szmaragd" aria-label="Znajdźka: szmaragd" style="left:86%;top:34%;--depth:-62px;--depth-y:-36px;--gem:#4ade80;--gem-dark:#15803d"><i></i></button>
-    <button class="find" type="button" data-find="zloto" data-name="Złoto" aria-label="Znajdźka: złoto" style="left:38%;top:86%;--depth:-50px;--depth-y:-30px;--gem:#facc15;--gem-dark:#a16207"><i></i></button>
-    <button class="find" type="button" data-find="redstone" data-name="Redstone" aria-label="Znajdźka: redstone" style="left:54%;top:22%;--depth:-38px;--depth-y:-22px;--gem:#f87171;--gem-dark:#b91c1c"><i></i></button>
-    <button class="find" type="button" data-find="lapis" data-name="Lapis lazuli" aria-label="Znajdźka: lapis lazuli" style="left:8%;top:46%;--depth:-68px;--depth-y:-40px;--gem:#60a5fa;--gem-dark:#1d4ed8"><i></i></button>
     <div class="hud" id="hud" role="status" aria-label="Znalezione znajdźki" title="Znajdźki — kliknij dwa razy, aby zresetować"></div>
     <div class="toast" id="toast" role="status"></div>
     <h1 class="sr-only">Serwer Minecraft — Survival + Ekonomia</h1>
@@ -342,43 +357,125 @@
     setTimeout(function () { el.remove(); }, 420);
   }
 
-  var findEls = Array.from(scene.querySelectorAll(".find"));
+  /* Strefy bloków w jaskini — klik w dany blok = jego dźwięk.
+     Znajdźki to ukryte bloki rud/kryształów do odkrycia. */
+  var ZONES = [
+    {id:"ametyst", name:"Blok ametystu", icon:"🔮", find:true,  wide:[13,48,17], port:[10,42,16]},
+    {id:"jagody",  name:"Świecące jagody", icon:"🫐", find:true, wide:[28,42,7],  port:[24,42,7]},
+    {id:"jagody",  name:"Świecące jagody", icon:"🫐", find:true, wide:[38,38,6],  port:[41,44,6]},
+    {id:"diament", name:"Ruda diamentu", icon:"💎", find:true,  wide:[81,52,7],  port:[93,33,8]},
+    {id:"zloto",   name:"Ruda złota", icon:"🪙", find:true,     wide:[86,44,7],  port:[92,17,9]},
+    {id:"redstone",name:"Ruda redstone", icon:"🔴", find:true,  wide:[96,58,8],  port:[95,55,8]},
+    {id:"redstone",name:"Ruda redstone", icon:"🔴", find:true,  wide:[90,89,8],  port:[88,91,9]},
+    {id:"pochodnia",name:"Pochodnia", icon:"🔥", find:true,     wide:[88,70,5],  port:[87,74,6]},
+    {id:"woda",    name:"Woda", icon:"💧", wide:[64,80,16], port:[56,77,17]},
+    {id:"lisc",    name:"Wielki liść", icon:"🍃", wide:[77,67,10], port:[76,67,11]},
+    {id:"stalagmit",name:"Stalagmit", icon:"🪨", wide:[47,79,6], port:[57,87,7]},
+    {id:"stalaktyt",name:"Stalaktyt", icon:"🪨", wide:[51,18,9], port:[45,20,10]},
+    {id:"mech",    name:"Blok mchu", icon:"🌿", wide:[20,79,13], port:[18,72,13]},
+    {id:"ziemia",  name:"Ziemia", icon:"🟫", wide:[34,86,6], port:[20,82,7]}
+  ];
+  var FIND_IDS = ["ametyst","jagody","diament","zloto","redstone","pochodnia"];
   var hud = document.getElementById("hud");
   var toast = document.getElementById("toast");
   var toastTimer = 0;
   var found = new Set();
-  try { found = new Set(JSON.parse(localStorage.getItem("cave-finds") || "[]")); } catch (err) {}
+  try { found = new Set(JSON.parse(localStorage.getItem("cave-block-finds") || "[]")); } catch (err) {}
   function saveFound() {
-    try { localStorage.setItem("cave-finds", JSON.stringify(Array.from(found))); } catch (err) {}
+    try { localStorage.setItem("cave-block-finds", JSON.stringify(Array.from(found))); } catch (err) {}
   }
   function renderHud() {
-    hud.innerHTML = findEls.map(function (el) {
-      return '<span class="' + (found.has(el.dataset.find) ? "on" : "") + '">◆</span>';
+    hud.innerHTML = FIND_IDS.map(function (id) {
+      return '<span class="' + (found.has(id) ? "on" : "") + '">◆</span>';
     }).join("");
-    hud.setAttribute("aria-label", "Znalezione znajdźki: " + found.size + " z " + findEls.length);
+    hud.setAttribute("aria-label", "Odkryte znajdźki: " + found.size + " z " + FIND_IDS.length);
   }
   function showToast(text) {
     toast.textContent = text;
     toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2800);
   }
-  findEls.forEach(function (el) {
-    if (found.has(el.dataset.find)) el.classList.add("got");
-    el.addEventListener("pointerdown", function (e) {
-      e.stopPropagation();
-      if (found.has(el.dataset.find)) return;
-      found.add(el.dataset.find);
+  function zoneAt(clientX, clientY) {
+    var w = scene.clientWidth, h = scene.clientHeight;
+    var portrait = (w / h) <= 0.75;
+    var best = null, bestScore = 1e9;
+    ZONES.forEach(function (z) {
+      var c = portrait ? z.port : z.wide;
+      var dx = clientX - (c[0] / 100) * w;
+      var dy = clientY - (c[1] / 100) * h;
+      var r = (c[2] / 100) * Math.max(w, h * 0.7);
+      var dist = Math.hypot(dx, dy);
+      if (dist < r && dist / r < bestScore) { bestScore = dist / r; best = z; }
+    });
+    return best;
+  }
+  function blockLabel(x, y, text) {
+    var el = document.createElement("span");
+    el.className = "block-label";
+    el.textContent = text;
+    el.style.left = x + "px"; el.style.top = y + "px";
+    scene.appendChild(el);
+    setTimeout(function () { el.remove(); }, 1200);
+  }
+  /* Dźwięk konkretnego bloku */
+  function materialSound(id, yRatio) {
+    var rnd = Math.random;
+    switch (id) {
+      case "ametyst":
+        [1568, 2093, 2637].forEach(function (f, i) { tone(f, 0.8, "sine", 0.1, i * 0.07); });
+        noiseBurst(0.06, 7000, 0.08); break;
+      case "diament":
+        blockSound(yRatio); tone(2349, 0.5, "sine", 0.12, 0.03); tone(3136, 0.4, "sine", 0.07, 0.09); break;
+      case "zloto":
+        blockSound(yRatio); tone(1568, 0.45, "triangle", 0.14, 0.03); tone(2093, 0.35, "sine", 0.08, 0.08); break;
+      case "redstone":
+        blockSound(yRatio);
+        tone(180, 0.22, "sawtooth", 0.07, 0.02, 720);
+        tone(1440, 0.12, "square", 0.035, 0.1, 900); break;
+      case "jagody":
+        noiseBurst(0.18, 5200, 0.14);
+        tone(620 + rnd() * 160, 0.16, "sine", 0.14, 0.04, 980); break;
+      case "pochodnia":
+        noiseBurst(0.35, 2600, 0.2);
+        for (var i = 0; i < 4; i++) noiseBurst(0.03, 6000, 0.1);
+        tone(240, 0.3, "sine", 0.05, 0, 120); break;
+      case "woda":
+        noiseBurst(0.45, 1100, 0.3);
+        tone(420, 0.3, "sine", 0.1, 0.05, 180);
+        tone(760 + rnd() * 300, 0.18, "sine", 0.08, 0.16, 1200); break;
+      case "lisc":
+        noiseBurst(0.22, 4200, 0.16);
+        tone(340, 0.22, "sine", 0.1, 0.03, 560); break;
+      case "mech":
+        noiseBurst(0.16, 900, 0.22);
+        tone(110, 0.16, "sine", 0.2, 0, 70); break;
+      case "ziemia":
+        noiseBurst(0.14, 650, 0.28);
+        tone(82, 0.15, "sine", 0.26, 0, 55); break;
+      case "stalagmit":
+      case "stalaktyt":
+        noiseBurst(0.07, 1800, 0.2);
+        tone(392, 0.28, "triangle", 0.16, 0, 330);
+        tone(784, 0.18, "sine", 0.06, 0.02); break;
+      default:
+        blockSound(yRatio);
+    }
+  }
+  function hitBlock(clientX, clientY) {
+    var zone = zoneAt(clientX, clientY);
+    var yRatio = clientY / scene.clientHeight;
+    if (!zone) { materialSound("kamien", yRatio); return; }
+    materialSound(zone.id, yRatio);
+    blockLabel(clientX, clientY, zone.icon + " " + zone.name);
+    if (zone.find && !found.has(zone.id)) {
+      found.add(zone.id);
       saveFound();
-      el.classList.add("got");
       renderHud();
-      var r = el.getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top + r.height / 2);
-      burst(r.left + r.width / 2, r.top + r.height / 2);
-      if (navigator.vibrate) navigator.vibrate(35);
-      if (found.size === findEls.length) {
+      burst(clientX, clientY);
+      if (found.size === FIND_IDS.length) {
         fanfare();
-        showToast("🏆 Znalazłeś wszystkie znajdźki! (" + found.size + "/" + findEls.length + ")");
+        showToast("🏆 Odkryłeś wszystkie znajdźki! (" + found.size + "/" + FIND_IDS.length + ")");
         for (var i = 0; i < 5; i++) {
           (function (i) {
             setTimeout(function () {
@@ -388,16 +485,30 @@
         }
       } else {
         findSound();
-        showToast("✨ Znaleziono: " + el.dataset.name + "! (" + found.size + "/" + findEls.length + ")");
+        showToast("✨ Znajdźka odkryta: " + zone.name + " (" + found.size + "/" + FIND_IDS.length + ")");
       }
-    });
-  });
+    }
+  }
   hud.addEventListener("dblclick", function () {
-    found.clear(); saveFound();
-    findEls.forEach(function (el) { el.classList.remove("got"); });
-    renderHud();
-    showToast("Znajdźki zresetowane — szukaj od nowa!");
+    found.clear(); saveFound(); renderHud();
+    showToast("Znajdźki zresetowane — odkrywaj bloki od nowa!");
   });
+  /* Delikatna podpowiedź: co kilka sekund błysk na nieodkrytej znajdźce */
+  if (!reduced) {
+    setInterval(function () {
+      var left = ZONES.filter(function (z) { return z.find && !found.has(z.id); });
+      if (!left.length || document.hidden) return;
+      var z = left[(Math.random() * left.length) | 0];
+      var w = scene.clientWidth, h = scene.clientHeight;
+      var c = (w / h) <= 0.75 ? z.port : z.wide;
+      var el = document.createElement("span");
+      el.className = "hint";
+      el.style.left = (c[0] / 100) * w + "px";
+      el.style.top = (c[1] / 100) * h + "px";
+      scene.appendChild(el);
+      setTimeout(function () { el.remove(); }, 1150);
+    }, 4200);
+  }
   renderHud();
 
   scene.addEventListener("pointerdown", function (e) {
@@ -418,7 +529,7 @@
       velX = 0; velY = 0;
       burst(e.clientX, e.clientY);
       crack(e.clientX, e.clientY);
-      blockSound(e.clientY / scene.clientHeight);
+      hitBlock(e.clientX, e.clientY);
       if (navigator.vibrate) navigator.vibrate(12);
     }
     scene.classList.add("dragging");
