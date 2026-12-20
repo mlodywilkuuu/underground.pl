@@ -523,7 +523,6 @@
 
   /* ===== Świąteczne akcenty 🎄 ===== */
   .snow{position:absolute;inset:0;z-index:13;pointer-events:none}
-  .fireworks{position:absolute;inset:0;z-index:8;pointer-events:none}
   .xmas-lights{
     position:absolute;z-index:11;left:0;right:0;
     top:calc(max(.9rem,env(safe-area-inset-top,0px)) + 62px);
@@ -857,7 +856,7 @@
     }
     resize();
     window.addEventListener("resize", resize);
-    var COUNT = Math.min(260, Math.floor(window.innerWidth / 6));
+    var COUNT = Math.min(130, Math.floor(window.innerWidth / 11));
     for (var i = 0; i < COUNT; i++) {
       flakes.push({
         x: Math.random() * window.innerWidth,
