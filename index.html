@@ -35,6 +35,33 @@
   .players .ppl{display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
   .players small{font-weight:600;color:#d8b4fe;font-size:13.5px}
   .spacer{flex:1}
+  .main-nav{
+    position:absolute;left:50%;transform:translateX(-50%);
+    display:flex;gap:.35rem;align-items:center;
+  }
+  .main-nav button{
+    position:relative;border:0;cursor:pointer;background:transparent;
+    padding:.62rem 1.05rem;color:#f3efff;
+    font:700 14.5px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;
+    text-shadow:0 1px 5px rgba(0,0,0,.85);white-space:nowrap;
+    transition:color .25s,transform .25s;-webkit-tap-highlight-color:transparent;
+  }
+  .main-nav button::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(135deg,#a855f7,#7c3aed);
+    transform:skewX(-14deg) scaleX(0);transform-origin:left;
+    transition:transform .32s cubic-bezier(.2,1.2,.35,1);
+    box-shadow:0 8px 22px rgba(147,51,234,.5);
+  }
+  .main-nav button:hover{color:#fff;transform:translateY(-1px)}
+  .main-nav button:hover::before{transform:skewX(-14deg) scaleX(.35)}
+  .main-nav button.active{color:#fff}
+  .main-nav button.active::before{transform:skewX(-14deg) scaleX(1)}
+  @media (max-width:1080px){
+    .main-nav{position:static;transform:none;margin-left:.6rem;overflow-x:auto;scrollbar-width:none}
+    .main-nav::-webkit-scrollbar{display:none}
+    .main-nav button{padding:.55rem .7rem;font-size:13px}
+  }
   /* ===== Menu języków ===== */
   .lang-wrap{position:relative}
   .lang-btn{
@@ -99,6 +126,13 @@
       <span class="dot"></span><svg class="ppl" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#e9d5ff" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>
       <span id="playersCount">0</span>
     </div>
+    <nav class="main-nav" id="mainNav" aria-label="Menu">
+      <button type="button" data-nav="start" class="active"><span data-i18n="navStart">Start</span></button>
+      <button type="button" data-nav="shop"><span data-i18n="navShop">Sklep</span></button>
+      <button type="button" data-nav="rules"><span data-i18n="navRules">Regulamin</span></button>
+      <button type="button" data-nav="stats"><span data-i18n="navStats">Statystyki</span></button>
+      <button type="button" data-nav="patch"><span>Patchnote</span></button>
+    </nav>
     <div class="spacer"></div>
     <div class="lang-wrap" id="langWrap">
       <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="langFlag"></span><span id="langName">Polski</span><span class="chev">▾</span></button>
@@ -115,12 +149,12 @@
     {code:"de",name:"Deutsch"},{code:"es",name:"Español"},{code:"it",name:"Italiano"}
   ];
   var STR = {
-    pl:{players:"graczy online",selected:"Wybrany język",lang:"Język"},
-    en:{players:"players online",selected:"Selected language",lang:"Language"},
-    ru:{players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык"},
-    de:{players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache"},
-    es:{players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma"},
-    it:{players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua"}
+    pl:{navStart:"Start",navShop:"Sklep",navRules:"Regulamin",navStats:"Statystyki",players:"graczy online",selected:"Wybrany język",lang:"Język"},
+    en:{navStart:"Home",navShop:"Shop",navRules:"Rules",navStats:"Statistics",players:"players online",selected:"Selected language",lang:"Language"},
+    ru:{navStart:"Главная",navShop:"Магазин",navRules:"Правила",navStats:"Статистика",players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык"},
+    de:{navStart:"Start",navShop:"Shop",navRules:"Regeln",navStats:"Statistiken",players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache"},
+    es:{navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma"},
+    it:{navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua"}
   };
   var playerCount = 0; /* TODO: prawdziwa liczba graczy / API serwera */
   var lang = "pl";
@@ -146,6 +180,7 @@
 
     langMenu.setAttribute("aria-label", t("lang"));
     document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.dataset.i18n); });
   }
   function showToast(){
     var cur = LANGS.filter(function(l){return l.code===lang;})[0] || LANGS[0];
@@ -173,6 +208,12 @@
       langWrap.classList.remove("open");
       langBtn.setAttribute("aria-expanded","false");
     }
+  });
+  document.querySelectorAll("[data-nav]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.remove("active");});
+      btn.classList.add("active");
+    });
   });
   render();
 })();
