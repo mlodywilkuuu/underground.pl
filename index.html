@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Serwer Minecraft survival + ekonomia. Beta testy 24–27 grudnia 2026, oficjalny start 1 stycznia 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
 <link rel="icon" href="Logo_Minecraft_w_Fioletowej_Otchani_1%20(1).webp">
 <title>Serwer Minecraft — Survival + Ekonomia</title>
 <style>
@@ -362,6 +363,26 @@
     display:flex;align-items:center;gap:.1rem;
     white-space:nowrap;max-width:94vw;font-size:14px;padding:.55rem .95rem;
   }
+
+  /* Nazwa serwera w stylu Minecraft */
+  .server-name-wrap{position:relative;display:inline-block}
+  .server-name{
+    font-family:"Minecraft","Press Start 2P",ui-monospace,monospace;
+    font-size:clamp(38px,8.5vw,84px);letter-spacing:.02em;
+    background:linear-gradient(180deg,#ffffff 0%,#e9d5ff 38%,#c084fc 62%,#7e22ce 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(4px 4px 0 rgba(30,10,60,.95)) drop-shadow(0 0 26px rgba(168,85,247,.55));
+  }
+  .splash{
+    position:absolute;right:-1.2rem;bottom:-.4rem;
+    transform:rotate(-9deg);
+    font-family:"Minecraft","Press Start 2P",monospace;
+    font-size:clamp(13px,2.6vw,20px);color:#ffff54;
+    text-shadow:2px 2px 0 #3f3f00;
+    animation:splash-pulse .55s ease-in-out infinite alternate;
+    white-space:nowrap;pointer-events:none;
+  }
+  @keyframes splash-pulse{from{scale:1}to{scale:1.09}}
   @media (max-width:680px){
     .logo{width:56px}
     .cave-light{width:380px;height:380px}
@@ -407,7 +428,7 @@
       </div>
     </div>
     <div class="server-info">
-      <div class="server-name">UNDERGROUND</div>
+      <div class="server-name-wrap"><div class="server-name">UNDERGROUND</div><div class="splash" id="splash">Beta 24 grudnia!</div></div>
       <div class="server-mode" id="serverMode">Survival + Ekonomia</div>
       <div class="players"><span class="dot"></span><span id="playersText">0 graczy online</span></div>
       <button class="ip-box" id="ipBox" type="button" aria-label="IP serwera — kliknij, aby skopiować">
@@ -491,12 +512,12 @@
     {code:"it", flag:"🇮🇹", name:"Italiano"}
   ];
   var STR = {
-    pl:{mode:"Survival + Ekonomia", players:"graczy online", copy:"Kliknij, aby skopiować IP", copied:"✅ Skopiowano IP serwera!", lang:"Język", selected:"Wybrany język"},
-    en:{mode:"Survival + Economy", players:"players online", copy:"Click to copy the IP", copied:"✅ Server IP copied!", lang:"Language", selected:"Selected language"},
-    ru:{mode:"Выживание + Экономика", players:"игроков онлайн", copy:"Нажмите, чтобы скопировать IP", copied:"✅ IP сервера скопирован!", lang:"Язык", selected:"Выбранный язык"},
-    de:{mode:"Survival + Wirtschaft", players:"Spieler online", copy:"Klicken, um die IP zu kopieren", copied:"✅ Server-IP kopiert!", lang:"Sprache", selected:"Ausgewählte Sprache"},
-    es:{mode:"Supervivencia + Economía", players:"jugadores en línea", copy:"Haz clic para copiar la IP", copied:"✅ ¡IP del servidor copiada!", lang:"Idioma", selected:"Idioma seleccionado"},
-    it:{mode:"Sopravvivenza + Economia", players:"giocatori online", copy:"Clicca per copiare l'IP", copied:"✅ IP del server copiato!", lang:"Lingua", selected:"Lingua selezionata"}
+    pl:{splash:"Beta 24 grudnia!", mode:"Survival + Ekonomia", players:"graczy online", copy:"Kliknij, aby skopiować IP", copied:"✅ Skopiowano IP serwera!", lang:"Język", selected:"Wybrany język"},
+    en:{splash:"Beta on Dec 24!", mode:"Survival + Economy", players:"players online", copy:"Click to copy the IP", copied:"✅ Server IP copied!", lang:"Language", selected:"Selected language"},
+    ru:{splash:"Бета 24 декабря!", mode:"Выживание + Экономика", players:"игроков онлайн", copy:"Нажмите, чтобы скопировать IP", copied:"✅ IP сервера скопирован!", lang:"Язык", selected:"Выбранный язык"},
+    de:{splash:"Beta am 24. Dezember!", mode:"Survival + Wirtschaft", players:"Spieler online", copy:"Klicken, um die IP zu kopieren", copied:"✅ Server-IP kopiert!", lang:"Sprache", selected:"Ausgewählte Sprache"},
+    es:{splash:"¡Beta el 24 de diciembre!", mode:"Supervivencia + Economía", players:"jugadores en línea", copy:"Haz clic para copiar la IP", copied:"✅ ¡IP del servidor copiada!", lang:"Idioma", selected:"Idioma seleccionado"},
+    it:{splash:"Beta il 24 dicembre!", mode:"Sopravvivenza + Economia", players:"giocatori online", copy:"Clicca per copiare l'IP", copied:"✅ IP del server copiato!", lang:"Lingua", selected:"Lingua selezionata"}
   };
   var lang = "pl";
   try { lang = localStorage.getItem("cave-lang") || "pl"; } catch (err) {}
@@ -509,6 +530,7 @@
   var langFlag = document.getElementById("langFlag");
   var langInfo = document.getElementById("langInfo");
   var modeEl = document.getElementById("serverMode");
+  var splashEl = document.getElementById("splash");
   var playersEl = document.getElementById("playersText");
   var ipBox = document.getElementById("ipBox");
   var ipHint = document.getElementById("ipHint");
@@ -516,6 +538,7 @@
   var playerCount = 0; /* TODO: prawdziwa liczba graczy / API serwera */
   function renderTexts() {
     modeEl.textContent = t("mode");
+    splashEl.textContent = t("splash");
     playersEl.textContent = playerCount + " " + t("players");
     ipHint.textContent = t("copy");
     langMenu.setAttribute("aria-label", t("lang"));
@@ -525,7 +548,7 @@
     langMenu.innerHTML = LANGS.map(function (l) {
       return '<button type="button" role="option" data-lang="' + l.code + '"' +
         (l.code === lang ? ' class="active" aria-selected="true"' : "") +
-        '><span class="flag"><img src="https://flagcdn.com/w80/' + l.code + '.png" alt="" width="26" height="19" loading="lazy"></span><span class="lname">' + l.name + '</span><span class="lcode">' + l.code.toUpperCase() + '</span>' +
+        '><span class="flag"><img src="https://flagcdn.com/w80/' + l.code + '.png" alt="" width="26" height="19" loading="lazy"></span><span class="lname">' + l.name + '</span>' +
         '<span class="check">✓</span></button>';
     }).join("");
     var cur = LANGS.filter(function (l) { return l.code === lang; })[0] || LANGS[0];
