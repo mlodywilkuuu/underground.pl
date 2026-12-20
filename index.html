@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TWOJA-NAZWA — Serwer Minecraft Survival + Ekonomia</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0a0f0a;
+    color: #e8f5e9;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(76,175,80,.15), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(76,175,80,.10), transparent 40%);
+    min-height: 100vh;
+  }
+  header {
+    text-align:center;
+    padding: 80px 20px 50px;
+  }
+  .logo {
+    font-size: 64px;
+    filter: drop-shadow(0 0 18px rgba(76,175,80,.7));
+  }
+  h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #69f0ae;
+    text-shadow: 4px 4px 0 #1b3a1f;
+    margin: 16px 0 8px;
+  }
+  .subtitle { color:#a5d6a7; font-size:19px; }
+  .ip-box {
+    display:inline-flex; gap:0; margin-top:34px;
+    border:2px solid #2e7d32; border-radius:10px; overflow:hidden;
+    box-shadow: 0 0 24px rgba(76,175,80,.35);
+  }
+  .ip {
+    background:#12240f; padding:14px 22px;
+    font-family: monospace; font-size:18px; color:#ccff90;
+  }
+  .copy-btn {
+    background:#2e7d32; color:#fff; border:none;
+    padding:14px 22px; font-size:16px; cursor:pointer;
+    transition: background .2s;
+  }
+  .copy-btn:hover { background:#43a047; }
+  main {
+    max-width: 1000px; margin: 0 auto; padding: 30px 20px 70px;
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: rgba(18,36,15,.75);
+    border: 1px solid #2e7d32;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  }
+  .card h2 { color:#69f0ae; margin-bottom:12px; font-size:23px; }
+  .card p { color:#c8e6c9; line-height:1.6; }
+  .date { color:#ccff90; font-weight:bold; }
+  .discord-btn {
+    display:inline-block; margin-top:16px;
+    background:#5865F2; color:#fff; text-decoration:none;
+    padding:12px 24px; border-radius:10px; font-weight:bold;
+  }
+  .discord-btn:hover { background:#4752c4; }
+  footer {
+    text-align:center; padding:26px; color:#558b2f;
+    border-top:1px solid #1b3a1f; font-size:14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⛏️</div>
+  <h1>TWOJA-NAZWA</h1>
+  <p class="subtitle">Survival + Ekonomia — zbuduj, handluj, rozwijaj się!</p>
+
+  <div class="ip-box">
+    <span class="ip" id="server-ip">mc.twojserwer.pl</span>
+    <button class="copy-btn" onclick="copyIP()">Kopiuj IP</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>🧪 Beta testy</h2>
+    <p>
+      Zapraszamy na beta testy trybu <b>survival + ekonomia</b>!<br><br>
+      📅 <span class="date">24 grudnia 2026, godz. 12:00</span><br>
+      📅 do <span class="date">27 grudnia 2026, godz. 23:59</span><br><br>
+      Przetestuj serwer jako pierwszy i zgłaszaj błędy!
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>🚀 Oficjalny start</h2>
+    <p>
+      Wielkie otwarcie serwera planujemy na<br>
+      <span class="date">1 stycznia 2027</span> 🎆<br><br>
+      Nowy rok, nowy serwer — bądź z nami od samego początku!
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>💬 Discord</h2>
+    <p>
+      Dołącz do naszej społeczności na Discordzie — tam znajdziesz
+      ogłoszenia, pomoc i innych graczy.
+    </p>
+    <a class="discord-btn" href="https://discord.gg/TWOJ-LINK" target="_blank">
+      Dołącz do Discorda
+    </a>
+  </section>
+</main>
+
+<footer>
+  © 2026 TWOJA-NAZWA — Serwer Minecraft. Nie jesteśmy powiązani z Mojang ani Microsoft.
+</footer>
+
+<script>
+  function copyIP() {
+    const ip = document.getElementById('server-ip').textContent;
+    navigator.clipboard.writeText(ip).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Skopiowano! ✅';
+      setTimeout(() => btn.textContent = 'Kopiuj IP', 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
