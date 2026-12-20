@@ -593,7 +593,6 @@
 
     <canvas class="cave-dust" id="dust" aria-hidden="true"></canvas>
     <canvas class="snow" id="snow" aria-hidden="true"></canvas>
-    <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
     <div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
     <div class="cave-light" id="light" aria-hidden="true"></div>
     <div class="cave-vignette" aria-hidden="true"></div>
@@ -620,7 +619,7 @@
       <p id="panelText"></p>
     </div>
     <div class="server-info">
-      <div class="server-name-wrap"><div class="server-name">UNDERGROUND</div><div class="splash" id="splash">🎆 Start 1 stycznia!</div></div>
+      <div class="server-name-wrap"><div class="server-name">UNDERGROUND</div><div class="splash" id="splash">Beta testy 24 grudnia!</div></div>
       <div class="server-mode" id="serverMode">Survival + Ekonomia</div>
       <div class="players"><span class="dot"></span><span id="playersText">0 graczy online</span></div>
       <button class="ip-box" id="ipBox" type="button" aria-label="IP serwera — kliknij, aby skopiować">
@@ -705,12 +704,12 @@
     {code:"it", flag:"🇮🇹", name:"Italiano"}
   ];
   var STR = {
-    pl:{navHome:"Start", navAbout:"O serwerze", navRules:"Zasady", navShop:"Sklep", aboutT:"O serwerze", aboutX:"Survival + Ekonomia w mrocznej, fioletowej otchłani.\n🧪 Beta testy: 24–27 grudnia 2026\n🚀 Oficjalny start: 1 stycznia 2027\n📋 IP: mcunderground.pl", rulesT:"Zasady", rulesX:"Regulamin serwera pojawi się wkrótce.\nGraj fair, nie griefuj i szanuj innych graczy! ⛏️", shopT:"Sklep", shopX:"Sklep jest jeszcze w budowie 🛠️\nWróć tu po oficjalnym starcie serwera!", discordT:"Discord", discordX:"Link do Discorda pojawi się wkrótce 💬\nDo zobaczenia na beta testach!", splash:"🎆 Start 1 stycznia!", mode:"Survival + Ekonomia", players:"graczy online", copy:"Kliknij, aby skopiować IP", copied:"✅ Skopiowano IP serwera!", lang:"Język", selected:"Wybrany język"},
-    en:{navHome:"Home", navAbout:"About", navRules:"Rules", navShop:"Shop", aboutT:"About the server", aboutX:"Survival + Economy in a dark purple abyss.\n🧪 Beta tests: 24–27 December 2026\n🚀 Official launch: 1 January 2027\n📋 IP: mcunderground.pl", rulesT:"Rules", rulesX:"Server rules coming soon.\nPlay fair, no griefing, respect other players! ⛏️", shopT:"Shop", shopX:"The shop is still under construction 🛠️\nCome back after the official launch!", discordT:"Discord", discordX:"Discord invite coming soon 💬\nSee you in the beta tests!", splash:"🎆 Launch Jan 1!", mode:"Survival + Economy", players:"players online", copy:"Click to copy the IP", copied:"✅ Server IP copied!", lang:"Language", selected:"Selected language"},
-    ru:{navHome:"Главная", navAbout:"О сервере", navRules:"Правила", navShop:"Магазин", aboutT:"О сервере", aboutX:"Выживание + Экономика в тёмной фиолетовой бездне.\n🧪 Бета-тест: 24–27 декабря 2026\n🚀 Официальный старт: 1 января 2027\n📋 IP: mcunderground.pl", rulesT:"Правила", rulesX:"Правила сервера скоро появятся.\nИграй честно, не гриферь и уважай других! ⛏️", shopT:"Магазин", shopX:"Магазин ещё строится 🛠️\nВозвращайся после официального старта!", discordT:"Discord", discordX:"Ссылка на Discord скоро появится 💬\nДо встречи на бета-тесте!", splash:"🎆 Старт 1 января!", mode:"Выживание + Экономика", players:"игроков онлайн", copy:"Нажмите, чтобы скопировать IP", copied:"✅ IP сервера скопирован!", lang:"Язык", selected:"Выбранный язык"},
-    de:{navHome:"Start", navAbout:"Über uns", navRules:"Regeln", navShop:"Shop", aboutT:"Über den Server", aboutX:"Survival + Wirtschaft im dunklen lila Abgrund.\n🧪 Beta-Tests: 24.–27. Dezember 2026\n🚀 Offizieller Start: 1. Januar 2027\n📋 IP: mcunderground.pl", rulesT:"Regeln", rulesX:"Die Serverregeln kommen bald.\nSpiel fair, kein Griefing, respektiere andere! ⛏️", shopT:"Shop", shopX:"Der Shop ist noch im Bau 🛠️\nKomm nach dem offiziellen Start wieder!", discordT:"Discord", discordX:"Discord-Link kommt bald 💬\nBis zu den Beta-Tests!", splash:"🎆 Start am 1. Jan.!", mode:"Survival + Wirtschaft", players:"Spieler online", copy:"Klicken, um die IP zu kopieren", copied:"✅ Server-IP kopiert!", lang:"Sprache", selected:"Ausgewählte Sprache"},
-    es:{navHome:"Inicio", navAbout:"Servidor", navRules:"Reglas", navShop:"Tienda", aboutT:"Sobre el servidor", aboutX:"Supervivencia + Economía en un abismo morado oscuro.\n🧪 Beta: 24–27 de diciembre de 2026\n🚀 Lanzamiento oficial: 1 de enero de 2027\n📋 IP: mcunderground.pl", rulesT:"Reglas", rulesX:"Las reglas llegarán pronto.\nJuega limpio, sin griefing y respeta a los demás ⛏️", shopT:"Tienda", shopX:"La tienda aún está en construcción 🛠️\n¡Vuelve tras el lanzamiento oficial!", discordT:"Discord", discordX:"El enlace de Discord llegará pronto 💬\n¡Nos vemos en la beta!", splash:"🎆 ¡Inicio el 1 de ene.!", mode:"Supervivencia + Economía", players:"jugadores en línea", copy:"Haz clic para copiar la IP", copied:"✅ ¡IP del servidor copiada!", lang:"Idioma", selected:"Idioma seleccionado"},
-    it:{navHome:"Home", navAbout:"Server", navRules:"Regole", navShop:"Negozio", aboutT:"Il server", aboutX:"Sopravvivenza + Economia in un abisso viola oscuro.\n🧪 Beta: 24–27 dicembre 2026\n🚀 Lancio ufficiale: 1 gennaio 2027\n📋 IP: mcunderground.pl", rulesT:"Regole", rulesX:"Le regole arriveranno presto.\nGioca pulito, niente griefing, rispetta gli altri ⛏️", shopT:"Negozio", shopX:"Il negozio è ancora in costruzione 🛠️\nTorna dopo il lancio ufficiale!", discordT:"Discord", discordX:"Il link Discord arriverà presto 💬\nCi vediamo nella beta!", splash:"🎆 Lancio il 1° gen!", mode:"Sopravvivenza + Economia", players:"giocatori online", copy:"Clicca per copiare l'IP", copied:"✅ IP del server copiato!", lang:"Lingua", selected:"Lingua selezionata"}
+    pl:{splashBeta:"Beta testy 24 grudnia!", splashStart:"Start 1.01.2027!", splashAfter:"Dołącz teraz!|Survival + Ekonomia!|Kop głębiej!|100% fioletowej otchłani!|Skopiuj IP i graj!", navHome:"Start", navAbout:"O serwerze", navRules:"Zasady", navShop:"Sklep", aboutT:"O serwerze", aboutX:"Survival + Ekonomia w mrocznej, fioletowej otchłani.\n🧪 Beta testy: 24–27 grudnia 2026\n🚀 Oficjalny start: 1 stycznia 2027\n📋 IP: mcunderground.pl", rulesT:"Zasady", rulesX:"Regulamin serwera pojawi się wkrótce.\nGraj fair, nie griefuj i szanuj innych graczy! ⛏️", shopT:"Sklep", shopX:"Sklep jest jeszcze w budowie 🛠️\nWróć tu po oficjalnym starcie serwera!", discordT:"Discord", discordX:"Link do Discorda pojawi się wkrótce 💬\nDo zobaczenia na beta testach!", splash:"🎆 Start 1 stycznia!", mode:"Survival + Ekonomia", players:"graczy online", copy:"Kliknij, aby skopiować IP", copied:"✅ Skopiowano IP serwera!", lang:"Język", selected:"Wybrany język"},
+    en:{splashBeta:"Beta tests Dec 24!", splashStart:"Launch 01.01.2027!", splashAfter:"Join now!|Survival + Economy!|Dig deeper!|100% purple abyss!|Copy the IP and play!", navHome:"Home", navAbout:"About", navRules:"Rules", navShop:"Shop", aboutT:"About the server", aboutX:"Survival + Economy in a dark purple abyss.\n🧪 Beta tests: 24–27 December 2026\n🚀 Official launch: 1 January 2027\n📋 IP: mcunderground.pl", rulesT:"Rules", rulesX:"Server rules coming soon.\nPlay fair, no griefing, respect other players! ⛏️", shopT:"Shop", shopX:"The shop is still under construction 🛠️\nCome back after the official launch!", discordT:"Discord", discordX:"Discord invite coming soon 💬\nSee you in the beta tests!", splash:"🎆 Launch Jan 1!", mode:"Survival + Economy", players:"players online", copy:"Click to copy the IP", copied:"✅ Server IP copied!", lang:"Language", selected:"Selected language"},
+    ru:{splashBeta:"Бета-тест 24 декабря!", splashStart:"Старт 01.01.2027!", splashAfter:"Заходи сейчас!|Выживание + Экономика!|Копай глубже!|100% фиолетовой бездны!|Копируй IP и играй!", navHome:"Главная", navAbout:"О сервере", navRules:"Правила", navShop:"Магазин", aboutT:"О сервере", aboutX:"Выживание + Экономика в тёмной фиолетовой бездне.\n🧪 Бета-тест: 24–27 декабря 2026\n🚀 Официальный старт: 1 января 2027\n📋 IP: mcunderground.pl", rulesT:"Правила", rulesX:"Правила сервера скоро появятся.\nИграй честно, не гриферь и уважай других! ⛏️", shopT:"Магазин", shopX:"Магазин ещё строится 🛠️\nВозвращайся после официального старта!", discordT:"Discord", discordX:"Ссылка на Discord скоро появится 💬\nДо встречи на бета-тесте!", splash:"🎆 Старт 1 января!", mode:"Выживание + Экономика", players:"игроков онлайн", copy:"Нажмите, чтобы скопировать IP", copied:"✅ IP сервера скопирован!", lang:"Язык", selected:"Выбранный язык"},
+    de:{splashBeta:"Beta-Tests 24. Dez.!", splashStart:"Start 01.01.2027!", splashAfter:"Jetzt joinen!|Survival + Wirtschaft!|Grab tiefer!|100% lila Abgrund!|IP kopieren und spielen!", navHome:"Start", navAbout:"Über uns", navRules:"Regeln", navShop:"Shop", aboutT:"Über den Server", aboutX:"Survival + Wirtschaft im dunklen lila Abgrund.\n🧪 Beta-Tests: 24.–27. Dezember 2026\n🚀 Offizieller Start: 1. Januar 2027\n📋 IP: mcunderground.pl", rulesT:"Regeln", rulesX:"Die Serverregeln kommen bald.\nSpiel fair, kein Griefing, respektiere andere! ⛏️", shopT:"Shop", shopX:"Der Shop ist noch im Bau 🛠️\nKomm nach dem offiziellen Start wieder!", discordT:"Discord", discordX:"Discord-Link kommt bald 💬\nBis zu den Beta-Tests!", splash:"🎆 Start am 1. Jan.!", mode:"Survival + Wirtschaft", players:"Spieler online", copy:"Klicken, um die IP zu kopieren", copied:"✅ Server-IP kopiert!", lang:"Sprache", selected:"Ausgewählte Sprache"},
+    es:{splashBeta:"¡Beta el 24 de dic.!", splashStart:"¡Inicio 01.01.2027!", splashAfter:"¡Únete ahora!|¡Supervivencia + Economía!|¡Cava más hondo!|¡100% abismo morado!|¡Copia la IP y juega!", navHome:"Inicio", navAbout:"Servidor", navRules:"Reglas", navShop:"Tienda", aboutT:"Sobre el servidor", aboutX:"Supervivencia + Economía en un abismo morado oscuro.\n🧪 Beta: 24–27 de diciembre de 2026\n🚀 Lanzamiento oficial: 1 de enero de 2027\n📋 IP: mcunderground.pl", rulesT:"Reglas", rulesX:"Las reglas llegarán pronto.\nJuega limpio, sin griefing y respeta a los demás ⛏️", shopT:"Tienda", shopX:"La tienda aún está en construcción 🛠️\n¡Vuelve tras el lanzamiento oficial!", discordT:"Discord", discordX:"El enlace de Discord llegará pronto 💬\n¡Nos vemos en la beta!", splash:"🎆 ¡Inicio el 1 de ene.!", mode:"Supervivencia + Economía", players:"jugadores en línea", copy:"Haz clic para copiar la IP", copied:"✅ ¡IP del servidor copiada!", lang:"Idioma", selected:"Idioma seleccionado"},
+    it:{splashBeta:"Beta il 24 dic.!", splashStart:"Lancio 01.01.2027!", splashAfter:"Entra ora!|Sopravvivenza + Economia!|Scava più a fondo!|100% abisso viola!|Copia l’IP e gioca!", navHome:"Home", navAbout:"Server", navRules:"Regole", navShop:"Negozio", aboutT:"Il server", aboutX:"Sopravvivenza + Economia in un abisso viola oscuro.\n🧪 Beta: 24–27 dicembre 2026\n🚀 Lancio ufficiale: 1 gennaio 2027\n📋 IP: mcunderground.pl", rulesT:"Regole", rulesX:"Le regole arriveranno presto.\nGioca pulito, niente griefing, rispetta gli altri ⛏️", shopT:"Negozio", shopX:"Il negozio è ancora in costruzione 🛠️\nTorna dopo il lancio ufficiale!", discordT:"Discord", discordX:"Il link Discord arriverà presto 💬\nCi vediamo nella beta!", splash:"🎆 Lancio il 1° gen!", mode:"Sopravvivenza + Economia", players:"giocatori online", copy:"Clicca per copiare l'IP", copied:"✅ IP del server copiato!", lang:"Lingua", selected:"Lingua selezionata"}
   };
   var lang = "pl";
   try { lang = localStorage.getItem("cave-lang") || "pl"; } catch (err) {}
@@ -729,9 +728,25 @@
   var ipHint = document.getElementById("ipHint");
   var SERVER_IP = "mcunderground.pl";
   var playerCount = 0; /* TODO: prawdziwa liczba graczy / API serwera */
+  var splashIdx = 0;
+  function currentSplash() {
+    var now = new Date();
+    var betaEnd = new Date(2026, 11, 24, 12, 0, 0);   /* 24.12.2026 12:00 */
+    var launch = new Date(2027, 0, 1, 0, 0, 0);        /* 01.01.2027 */
+    if (now < betaEnd) return t("splashBeta");
+    if (now < launch) return t("splashStart");
+    var list = t("splashAfter").split("|");
+    return list[splashIdx % list.length];
+  }
+  setInterval(function () {
+    if (new Date() >= new Date(2027, 0, 1)) {
+      splashIdx++;
+      splashEl.textContent = currentSplash();
+    }
+  }, 4000);
   function renderTexts() {
     modeEl.textContent = t("mode");
-    splashEl.textContent = t("splash");
+    splashEl.textContent = currentSplash();
     playersEl.textContent = playerCount + " " + t("players");
     ipHint.textContent = t("copy");
     langMenu.setAttribute("aria-label", t("lang"));
@@ -912,50 +927,6 @@
       done();
     }
   });
-  /* Fajerwerki noworoczne 🎆 */
-  (function () {
-    var cv = document.getElementById("fireworks");
-    var ctx = cv.getContext("2d");
-    var W, H, parts = [], rockets = [];
-    function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
-    resize(); window.addEventListener("resize", resize);
-    var COLORS = ["#facc15","#e879f9","#38bdf8","#4ade80","#fb7185","#ffffff","#c084fc"];
-    function launch(){
-      rockets.push({x: W*(0.12+Math.random()*0.76), y: H+10, vy: -(H*0.011+Math.random()*3),
-        targetY: H*(0.14+Math.random()*0.34), color: COLORS[Math.floor(Math.random()*COLORS.length)]});
-    }
-    function burst(x,y,color){
-      var n = 70 + Math.floor(Math.random()*50);
-      for(var i=0;i<n;i++){
-        var a = Math.random()*Math.PI*2, sp = 1+Math.random()*4.6;
-        parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.008+Math.random()*0.012,color:color,r:1+Math.random()*1.8});
-      }
-    }
-    launch(); setTimeout(launch,700); setTimeout(launch,1500);
-    setInterval(function(){ launch(); if(Math.random()<0.45) setTimeout(launch,350); }, 2600);
-    function tick(){
-      ctx.clearRect(0,0,W,H);
-      ctx.globalCompositeOperation = "lighter";
-      rockets = rockets.filter(function(r){
-        r.y += r.vy; r.vy += 0.045;
-        ctx.globalAlpha = 0.9; ctx.fillStyle = r.color;
-        ctx.beginPath(); ctx.arc(r.x,r.y,2.2,0,Math.PI*2); ctx.fill();
-        if(r.y <= r.targetY || r.vy >= -1){ burst(r.x,r.y,r.color); return false; }
-        return true;
-      });
-      parts = parts.filter(function(pt){
-        pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.045; pt.vx *= 0.985; pt.vy *= 0.99; pt.life -= pt.decay;
-        if(pt.life <= 0) return false;
-        ctx.globalAlpha = Math.max(pt.life,0); ctx.fillStyle = pt.color;
-        ctx.shadowColor = pt.color; ctx.shadowBlur = 8;
-        ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r,0,Math.PI*2); ctx.fill();
-        return true;
-      });
-      ctx.shadowBlur = 0; ctx.globalAlpha = 1;
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  })();
   renderLangMenu();
 
   scene.addEventListener("pointerdown", function (e) {
