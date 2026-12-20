@@ -328,43 +328,86 @@
     src.connect(f).connect(g).connect(ac.destination);
     src.start();
   }
-  /* Dźwięki w stylu Minecraft — syntezowane: krótkie, ziarniste "dig" */
-  function grains(count, dur, freq, vol, type) {
-    var ac = audio(); if (!ac) return;
-    for (var i = 0; i < count; i++) {
-      var t = ac.currentTime + Math.random() * dur;
-      var len = Math.floor(ac.sampleRate * (0.02 + Math.random() * 0.035));
-      var buf = ac.createBuffer(1, len, ac.sampleRate);
-      var d = buf.getChannelData(0);
-      for (var j = 0; j < len; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / len);
-      var src = ac.createBufferSource(); src.buffer = buf;
-      var f = ac.createBiquadFilter();
-      f.type = type || "bandpass";
-      f.frequency.value = freq * (0.7 + Math.random() * 0.7);
-      f.Q.value = 0.9;
-      var g = ac.createGain(); g.gain.value = vol * (0.5 + Math.random() * 0.8);
-      src.connect(f).connect(g).connect(ac.destination);
-      src.start(t);
+  /* Dźwięki jak w Minecraft: próbki szumu odtwarzane z losową wysokością,
+     tak jak gra odtwarza dźwięki bloków (pitch ~0.8-1.0) */
+  var noiseBuf = null;
+  function getNoiseBuf(ac) {
+    if (noiseBuf) return noiseBuf;
+    var len = ac.sampleRate; /* 1 sekunda */
+    noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
+    var d = noiseBuf.getChannelData(0);
+    var last = 0;
+    for (var i = 0; i < len; i++) {
+      var white = Math.random() * 2 - 1;
+      last = (last + 0.02 * white) / 1.02; /* lekko brązowy szum */
+      d[i] = (white * 0.55 + last * 2.6) * 0.6;
     }
+    return noiseBuf;
   }
-  function digStone() { grains(14, 0.09, 900, 0.30); grains(6, 0.07, 2600, 0.10); tone(95,0.09,"sine",0.16,0,60); }
-  function digDirt()  { grains(12, 0.10, 520, 0.30, "lowpass"); tone(75,0.10,"sine",0.14,0,52); }
-  function digWood()  { grains(8, 0.06, 1400, 0.20); tone(210,0.09,"triangle",0.20,0,150); tone(420,0.06,"sine",0.07,0.01); }
-  function digGrass() { grains(16, 0.12, 3400, 0.10, "highpass"); grains(6,0.09,700,0.12,"lowpass"); }
+  function playNoise(o) {
+    var ac = audio(); if (!ac) return;
+    var t = ac.currentTime + (o.delay || 0);
+    var src = ac.createBufferSource();
+    src.buffer = getNoiseBuf(ac);
+    src.loop = true;
+    src.playbackRate.value = o.rate || 1;
+    var f = ac.createBiquadFilter();
+    f.type = o.type || "lowpass";
+    f.frequency.value = o.freq || 1200;
+    f.Q.value = o.q || 0.7;
+    var g = ac.createGain();
+    var dur = o.dur || 0.18;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(o.vol || 0.4, t + (o.attack || 0.008));
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(f).connect(g).connect(ac.destination);
+    src.start(t, Math.random() * 0.7);
+    src.stop(t + dur + 0.05);
+  }
+  function pitch() { return 0.8 + Math.random() * 0.2; } /* jak w grze */
+  /* Kopanie kamienia: krótki, twardy chrzęst */
+  function digStone() {
+    var p = pitch();
+    playNoise({rate:p, freq:1500, dur:0.16, vol:0.55});
+    playNoise({rate:p*0.6, freq:520, dur:0.13, vol:0.4});
+    playNoise({rate:p*1.7, type:"bandpass", freq:2900, q:1.4, dur:0.07, vol:0.16});
+  }
+  /* Ziemia/żwir: miękki, sypki */
+  function digDirt() {
+    var p = pitch();
+    playNoise({rate:p*0.8, freq:760, dur:0.2, vol:0.55});
+    playNoise({rate:p*1.3, type:"bandpass", freq:1800, q:1, dur:0.1, vol:0.14});
+  }
+  /* Drewno: pusty stuk */
+  function digWood() {
+    var p = pitch();
+    playNoise({rate:p, freq:1100, dur:0.11, vol:0.4});
+    tone(185*p, 0.1, "triangle", 0.22, 0, 140*p);
+    tone(370*p, 0.07, "sine", 0.08, 0.005);
+  }
+  /* Trawa/mech/liście: szelest */
+  function digGrass() {
+    var p = pitch();
+    playNoise({rate:p*1.2, type:"highpass", freq:2600, dur:0.22, vol:0.2, attack:0.03});
+    playNoise({rate:p*0.9, freq:900, dur:0.16, vol:0.22});
+  }
+  /* Blok ametystu: szklisty, rezonujący ping (jak w grze) */
   function amethystChime() {
-    [2093, 2637, 3136, 4186].forEach(function (f, i) {
-      tone(f, 1.1 - i * 0.15, "sine", 0.09 - i * 0.015, i * 0.045);
+    var base = 1568 * pitch();
+    [1, 2.02, 2.94, 4.2].forEach(function (m, i) {
+      tone(base * m, 1.2 - i * 0.22, "sine", 0.1 / (i + 1), i * 0.012);
     });
-    grains(5, 0.05, 6000, 0.06, "highpass");
+    playNoise({type:"highpass", freq:7000, dur:0.05, vol:0.08});
   }
-  function xpOrb() { /* ding jak kula doświadczenia */
-    var base = [1318, 1568, 1760, 2093][(Math.random() * 4) | 0];
-    tone(base, 0.5, "sine", 0.16);
-    tone(base * 2, 0.35, "sine", 0.06, 0.02);
+  /* Kula doświadczenia */
+  function xpOrb() {
+    var base = [1174, 1318, 1568, 1760][(Math.random() * 4) | 0];
+    tone(base, 0.45, "sine", 0.15, 0, base * 1.01);
+    tone(base * 2, 0.3, "sine", 0.05, 0.015);
   }
   function blockSound(yRatio) { digStone(); }
-  function findSound() { xpOrb(); setTimeout(xpOrb, 130); setTimeout(xpOrb, 270); }
-  function fanfare() { /* jak level up w MC */
+  function findSound() { xpOrb(); setTimeout(xpOrb, 120); setTimeout(xpOrb, 250); }
+  function fanfare() { /* level up */
     [659, 784, 988, 1318, 988, 1318].forEach(function (f, i) {
       tone(f, 0.55, "triangle", 0.15, i * 0.11);
       tone(f * 2, 0.3, "sine", 0.05, i * 0.11);
@@ -382,7 +425,7 @@
   /* Strefy bloków w jaskini — klik w dany blok = jego dźwięk.
      Znajdźki to ukryte bloki rud/kryształów do odkrycia. */
   var ZONES = [
-    {id:"ametyst", name:"Blok ametystu", icon:"🔮", find:true,  wide:[13,48,17], port:[10,42,16]},
+    {id:"ametyst", name:"Blok ametystu", icon:"🔮", find:true,  wide:[12,45,16], port:[9,40,15]},
     {id:"jagody",  name:"Świecące jagody", icon:"🫐", find:true, wide:[28,42,7],  port:[24,42,7]},
     {id:"jagody",  name:"Świecące jagody", icon:"🫐", find:true, wide:[38,38,6],  port:[41,44,6]},
     {id:"diament", name:"Ruda diamentu", icon:"💎", find:true,  wide:[81,52,7],  port:[93,33,8]},
@@ -394,7 +437,7 @@
     {id:"lisc",    name:"Wielki liść", icon:"🍃", wide:[77,67,10], port:[76,67,11]},
     {id:"stalagmit",name:"Stalagmit", icon:"🪨", wide:[47,79,6], port:[57,87,7]},
     {id:"stalaktyt",name:"Stalaktyt", icon:"🪨", wide:[51,18,9], port:[45,20,10]},
-    {id:"mech",    name:"Blok mchu", icon:"🌿", wide:[20,79,13], port:[18,72,13]},
+    {id:"mech",    name:"Blok mchu", icon:"🌿", wide:[26,84,9], port:[15,76,8]},
     {id:"ziemia",  name:"Ziemia", icon:"🟫", wide:[34,86,6], port:[20,82,7]}
   ];
   var FIND_IDS = ["ametyst","jagody","diament","zloto","redstone","pochodnia"];
@@ -428,7 +471,7 @@
       var dy = clientY - (c[1] / 100) * h;
       var r = (c[2] / 100) * Math.max(w, h * 0.7);
       var dist = Math.hypot(dx, dy);
-      if (dist < r && dist / r < bestScore) { bestScore = dist / r; best = z; }
+      var score = dist / r - (z.find ? 0.35 : 0); if (dist < r && score < bestScore) { bestScore = score; best = z; }
     });
     return best;
   }
@@ -444,20 +487,24 @@
   function materialSound(id, yRatio) {
     switch (id) {
       case "ametyst": amethystChime(); break;
-      case "diament": digStone(); setTimeout(xpOrb, 90); break;
-      case "zloto": digStone(); tone(1760, 0.3, "sine", 0.07, 0.05); break;
-      case "redstone": digStone(); tone(220, 0.16, "sawtooth", 0.045, 0.03, 660); break;
-      case "jagody": digGrass(); tone(740, 0.14, "sine", 0.13, 0.05, 1180); break; /* zerwanie jagód */
-      case "pochodnia": digWood(); grains(10, 0.3, 3200, 0.07, "highpass"); break; /* drewno + trzask ognia */
+      case "diament": digStone(); setTimeout(xpOrb, 100); break;
+      case "zloto": digStone(); tone(2093, 0.35, "sine", 0.06, 0.05); break;
+      case "redstone": digStone(); tone(196, 0.18, "sawtooth", 0.04, 0.03, 587); break;
+      case "jagody": digGrass(); tone(784, 0.13, "sine", 0.12, 0.05, 1174); break;
+      case "pochodnia":
+        digWood();
+        playNoise({type:"highpass", freq:3800, dur:0.4, vol:0.1, attack:0.05});
+        break;
       case "woda":
-        grains(26, 0.4, 1000, 0.16, "bandpass");
-        tone(480, 0.35, "sine", 0.09, 0.04, 190);
-        tone(840, 0.2, "sine", 0.07, 0.18, 1300); break;
-      case "lisc": digGrass(); tone(360, 0.2, "sine", 0.09, 0.03, 580); break;
+        playNoise({rate:0.9, type:"bandpass", freq:900, q:0.8, dur:0.55, vol:0.5, attack:0.04});
+        playNoise({rate:1.3, type:"bandpass", freq:2100, q:1, dur:0.35, vol:0.2, delay:0.06});
+        tone(523, 0.3, "sine", 0.07, 0.05, 220);
+        break;
+      case "lisc": digGrass(); tone(392, 0.18, "sine", 0.08, 0.03, 587); break;
       case "mech": digGrass(); digDirt(); break;
       case "ziemia": digDirt(); break;
       case "stalagmit":
-      case "stalaktyt": digStone(); tone(523, 0.25, "triangle", 0.1, 0.01, 440); break;
+      case "stalaktyt": digStone(); tone(587, 0.22, "triangle", 0.09, 0.01, 494); break;
       default: digStone();
     }
   }
@@ -466,7 +513,6 @@
     var yRatio = clientY / scene.clientHeight;
     if (!zone) { materialSound("kamien", yRatio); return; }
     materialSound(zone.id, yRatio);
-    blockLabel(clientX, clientY, zone.icon + " " + zone.name);
     if (zone.find && !found.has(zone.id)) {
       found.add(zone.id);
       saveFound();
@@ -484,7 +530,7 @@
         }
       } else {
         findSound();
-        showToast("✨ Znajdźka odkryta: " + zone.name + " (" + found.size + "/" + FIND_IDS.length + ")");
+        showToast("✨ Znajdźka odkryta! (" + found.size + "/" + FIND_IDS.length + ")");
       }
     }
   }
