@@ -325,27 +325,46 @@
     src.connect(f).connect(g).connect(ac.destination);
     src.start();
   }
-  /* Stuknięcie w blok kamienia — niżej = głębszy dźwięk */
-  function blockSound(yRatio) {
-    var depth = 1 - yRatio; /* 1 = góra, 0 = dół */
-    noiseBurst(0.09, 500 + depth * 900, 0.32);
-    tone(72 + depth * 70 + Math.random() * 18, 0.14, "sine", 0.34, 0, 48 + depth * 40);
-    if (Math.random() < 0.22) { /* czasem ametyst zadzwoni */
-      var base = [1318, 1568, 1760, 2093][(Math.random() * 4) | 0];
-      tone(base, 0.7, "sine", 0.07, 0.02);
-      tone(base * 1.5, 0.5, "sine", 0.04, 0.05);
+  /* Dźwięki w stylu Minecraft — syntezowane: krótkie, ziarniste "dig" */
+  function grains(count, dur, freq, vol, type) {
+    var ac = audio(); if (!ac) return;
+    for (var i = 0; i < count; i++) {
+      var t = ac.currentTime + Math.random() * dur;
+      var len = Math.floor(ac.sampleRate * (0.02 + Math.random() * 0.035));
+      var buf = ac.createBuffer(1, len, ac.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var j = 0; j < len; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / len);
+      var src = ac.createBufferSource(); src.buffer = buf;
+      var f = ac.createBiquadFilter();
+      f.type = type || "bandpass";
+      f.frequency.value = freq * (0.7 + Math.random() * 0.7);
+      f.Q.value = 0.9;
+      var g = ac.createGain(); g.gain.value = vol * (0.5 + Math.random() * 0.8);
+      src.connect(f).connect(g).connect(ac.destination);
+      src.start(t);
     }
   }
-  function findSound() {
-    [880, 1174, 1568, 2093].forEach(function (f, i) {
-      tone(f, 0.55, "triangle", 0.16, i * 0.09);
-      tone(f * 2, 0.35, "sine", 0.05, i * 0.09);
+  function digStone() { grains(14, 0.09, 900, 0.30); grains(6, 0.07, 2600, 0.10); tone(95,0.09,"sine",0.16,0,60); }
+  function digDirt()  { grains(12, 0.10, 520, 0.30, "lowpass"); tone(75,0.10,"sine",0.14,0,52); }
+  function digWood()  { grains(8, 0.06, 1400, 0.20); tone(210,0.09,"triangle",0.20,0,150); tone(420,0.06,"sine",0.07,0.01); }
+  function digGrass() { grains(16, 0.12, 3400, 0.10, "highpass"); grains(6,0.09,700,0.12,"lowpass"); }
+  function amethystChime() {
+    [2093, 2637, 3136, 4186].forEach(function (f, i) {
+      tone(f, 1.1 - i * 0.15, "sine", 0.09 - i * 0.015, i * 0.045);
     });
-    noiseBurst(0.25, 6000, 0.06);
+    grains(5, 0.05, 6000, 0.06, "highpass");
   }
-  function fanfare() {
-    [523, 659, 784, 1046, 784, 1046, 1318].forEach(function (f, i) {
-      tone(f, 0.6, "triangle", 0.18, i * 0.13);
+  function xpOrb() { /* ding jak kula doświadczenia */
+    var base = [1318, 1568, 1760, 2093][(Math.random() * 4) | 0];
+    tone(base, 0.5, "sine", 0.16);
+    tone(base * 2, 0.35, "sine", 0.06, 0.02);
+  }
+  function blockSound(yRatio) { digStone(); }
+  function findSound() { xpOrb(); setTimeout(xpOrb, 130); setTimeout(xpOrb, 270); }
+  function fanfare() { /* jak level up w MC */
+    [659, 784, 988, 1318, 988, 1318].forEach(function (f, i) {
+      tone(f, 0.55, "triangle", 0.15, i * 0.11);
+      tone(f * 2, 0.3, "sine", 0.05, i * 0.11);
     });
   }
   function crack(x, y) {
@@ -420,46 +439,23 @@
   }
   /* Dźwięk konkretnego bloku */
   function materialSound(id, yRatio) {
-    var rnd = Math.random;
     switch (id) {
-      case "ametyst":
-        [1568, 2093, 2637].forEach(function (f, i) { tone(f, 0.8, "sine", 0.1, i * 0.07); });
-        noiseBurst(0.06, 7000, 0.08); break;
-      case "diament":
-        blockSound(yRatio); tone(2349, 0.5, "sine", 0.12, 0.03); tone(3136, 0.4, "sine", 0.07, 0.09); break;
-      case "zloto":
-        blockSound(yRatio); tone(1568, 0.45, "triangle", 0.14, 0.03); tone(2093, 0.35, "sine", 0.08, 0.08); break;
-      case "redstone":
-        blockSound(yRatio);
-        tone(180, 0.22, "sawtooth", 0.07, 0.02, 720);
-        tone(1440, 0.12, "square", 0.035, 0.1, 900); break;
-      case "jagody":
-        noiseBurst(0.18, 5200, 0.14);
-        tone(620 + rnd() * 160, 0.16, "sine", 0.14, 0.04, 980); break;
-      case "pochodnia":
-        noiseBurst(0.35, 2600, 0.2);
-        for (var i = 0; i < 4; i++) noiseBurst(0.03, 6000, 0.1);
-        tone(240, 0.3, "sine", 0.05, 0, 120); break;
+      case "ametyst": amethystChime(); break;
+      case "diament": digStone(); setTimeout(xpOrb, 90); break;
+      case "zloto": digStone(); tone(1760, 0.3, "sine", 0.07, 0.05); break;
+      case "redstone": digStone(); tone(220, 0.16, "sawtooth", 0.045, 0.03, 660); break;
+      case "jagody": digGrass(); tone(740, 0.14, "sine", 0.13, 0.05, 1180); break; /* zerwanie jagód */
+      case "pochodnia": digWood(); grains(10, 0.3, 3200, 0.07, "highpass"); break; /* drewno + trzask ognia */
       case "woda":
-        noiseBurst(0.45, 1100, 0.3);
-        tone(420, 0.3, "sine", 0.1, 0.05, 180);
-        tone(760 + rnd() * 300, 0.18, "sine", 0.08, 0.16, 1200); break;
-      case "lisc":
-        noiseBurst(0.22, 4200, 0.16);
-        tone(340, 0.22, "sine", 0.1, 0.03, 560); break;
-      case "mech":
-        noiseBurst(0.16, 900, 0.22);
-        tone(110, 0.16, "sine", 0.2, 0, 70); break;
-      case "ziemia":
-        noiseBurst(0.14, 650, 0.28);
-        tone(82, 0.15, "sine", 0.26, 0, 55); break;
+        grains(26, 0.4, 1000, 0.16, "bandpass");
+        tone(480, 0.35, "sine", 0.09, 0.04, 190);
+        tone(840, 0.2, "sine", 0.07, 0.18, 1300); break;
+      case "lisc": digGrass(); tone(360, 0.2, "sine", 0.09, 0.03, 580); break;
+      case "mech": digGrass(); digDirt(); break;
+      case "ziemia": digDirt(); break;
       case "stalagmit":
-      case "stalaktyt":
-        noiseBurst(0.07, 1800, 0.2);
-        tone(392, 0.28, "triangle", 0.16, 0, 330);
-        tone(784, 0.18, "sine", 0.06, 0.02); break;
-      default:
-        blockSound(yRatio);
+      case "stalaktyt": digStone(); tone(523, 0.25, "triangle", 0.1, 0.01, 440); break;
+      default: digStone();
     }
   }
   function hitBlock(clientX, clientY) {
