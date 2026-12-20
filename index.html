@@ -39,28 +39,28 @@
     position:absolute;left:50%;transform:translateX(-50%);
     display:flex;gap:.35rem;align-items:center;
   }
-  .main-nav button{
+  .main-nav button,.main-nav a{
     position:relative;border:0;cursor:pointer;background:transparent;
     padding:.62rem 1.05rem;color:#f3efff;
-    font:700 14.5px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;
+    font:700 14.5px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
     text-shadow:0 1px 5px rgba(0,0,0,.85);white-space:nowrap;
     transition:color .25s,transform .25s;-webkit-tap-highlight-color:transparent;
   }
-  .main-nav button::before{
+  .main-nav a::before{
     content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(135deg,#a855f7,#7c3aed);
     transform:skewX(-14deg) scaleX(0);transform-origin:left;
     transition:transform .32s cubic-bezier(.2,1.2,.35,1);
     box-shadow:0 8px 22px rgba(147,51,234,.5);
   }
-  .main-nav button:hover{color:#fff;transform:translateY(-1px)}
-  .main-nav button:hover::before{transform:skewX(-14deg) scaleX(.35)}
-  .main-nav button.active{color:#fff}
-  .main-nav button.active::before{transform:skewX(-14deg) scaleX(1)}
+  .main-nav a:hover{color:#fff;transform:translateY(-1px)}
+  .main-nav a:hover::before{transform:skewX(-14deg) scaleX(.35)}
+  .main-nav a.active{color:#fff}
+  .main-nav a.active::before{transform:skewX(-14deg) scaleX(1)}
   @media (max-width:1080px){
     .main-nav{position:static;transform:none;margin-left:.6rem;overflow-x:auto;scrollbar-width:none}
     .main-nav::-webkit-scrollbar{display:none}
-    .main-nav button{padding:.55rem .7rem;font-size:13px}
+    .main-nav button,.main-nav a{padding:.55rem .7rem;font-size:13px}
   }
   /* ===== Menu języków ===== */
   .lang-wrap{position:relative}
@@ -112,7 +112,7 @@
   /* Wszystko na górze w jednej linii */
   .topbar{height:76px;align-items:center;padding-top:0;padding-bottom:0}
   .logo,.players,.main-nav,.lang-wrap{display:flex;align-items:center;height:52px}
-  .main-nav button{height:44px;display:flex;align-items:center}
+  .main-nav button,.main-nav a{height:44px;display:flex;align-items:center}
   .lang-btn{height:44px}
   @media (max-width:560px){
     .logo{width:44px;height:44px}
@@ -132,11 +132,11 @@
       <span id="playersCount">0</span>
     </div>
     <nav class="main-nav" id="mainNav" aria-label="Menu">
-      <button type="button" data-nav="start" class="active"><span data-i18n="navStart">Start</span></button>
-      <button type="button" data-nav="shop"><span data-i18n="navShop">Sklep</span></button>
-      <button type="button" data-nav="rules"><span data-i18n="navRules">Regulamin</span></button>
-      <button type="button" data-nav="stats"><span data-i18n="navStats">Statystyki</span></button>
-      <button type="button" data-nav="patch"><span>Patchnote</span></button>
+      <a data-nav="start" href="index.html" class="active"><span data-i18n="navStart">Start</span></a>
+      <a data-nav="shop" href="sklep.html"><span data-i18n="navShop">Sklep</span></a>
+      <a data-nav="rules" href="regulamin.html"><span data-i18n="navRules">Regulamin</span></a>
+      <a data-nav="stats" href="statystyki.html"><span data-i18n="navStats">Statystyki</span></a>
+      <a data-nav="patch" href="patchnote.html"><span>Patchnote</span></a>
     </nav>
     <div class="spacer"></div>
     <div class="lang-wrap" id="langWrap">
@@ -213,12 +213,6 @@
       langWrap.classList.remove("open");
       langBtn.setAttribute("aria-expanded","false");
     }
-  });
-  document.querySelectorAll("[data-nav]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.remove("active");});
-      btn.classList.add("active");
-    });
   });
   render();
 })();
