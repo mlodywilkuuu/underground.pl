@@ -518,6 +518,16 @@
         </select>
       </div>
     </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Zdjęcie w tle (link)</label>
+        <input id="artCover" type="text" placeholder="https://...">
+      </div>
+      <div class="field">
+        <label>Data</label>
+        <input id="artDate" type="date">
+      </div>
+    </div>
     <div class="field">
       <label>Treść</label>
       <textarea id="artContent" placeholder="Wpisz treść artykułu..."></textarea>
@@ -856,6 +866,8 @@ function openArticleModal(id = null) {
   document.getElementById('artAuthor').value = item ? item.author : (currentUser?.login || 'Admin');
   document.getElementById('artStatus').value = item ? item.status : 'draft';
   document.getElementById('artContent').value = item ? item.content : '';
+  document.getElementById('artCover').value = item ? (item.cover||'') : '';
+  document.getElementById('artDate').value = item ? (item.date||'') : new Date().toISOString().slice(0,10);
   openModal('articleModal');
 }
 
@@ -866,13 +878,14 @@ async function saveArticle(publishNow) {
     author: document.getElementById('artAuthor').value.trim() || 'Admin',
     status: publishNow ? 'published' : document.getElementById('artStatus').value,
     content: document.getElementById('artContent').value.trim(),
-    date: new Date().toISOString().slice(0, 10)
+    cover: document.getElementById('artCover').value.trim(),
+    date: document.getElementById('artDate').value || new Date().toISOString().slice(0, 10)
   };
   if (!payload.title) return toast('Podaj tytuł artykułu.');
 
   try {
     if (id) await apiFetch(`/api/articles/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
-    else await apiFetch('/api/articles', { method: 'POST', body: JSON.stringify(payload) });
+    else { const created = await apiFetch('/api/articles', { method: 'POST', body: JSON.stringify(payload) }); if(created && created.id) await apiFetch('/api/articles/'+created.id, { method: 'PUT', body: JSON.stringify(payload) }); }
   } catch(e) { return toast('Nie zapisano — wyloguj się i zaloguj admin/admin.'); }
 
   if (id) {
