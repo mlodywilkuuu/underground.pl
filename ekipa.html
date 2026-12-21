@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ekipa — UNDERGROUND</title>
+<title>UNDERGROUND — Serwer Minecraft</title>
 <meta name="description" content="UNDERGROUND — Survival + Ekonomia. IP: mcunderground.pl">
 <style>
   *{box-sizing:border-box}
@@ -122,7 +122,7 @@
   .players{font-size:16px}
   .main-nav a,.lang-btn{height:44px;font-size:14.5px}
   /* Układ bez nachodzenia: lewa grupa | menu środek | języki prawo */
-  .topbar{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:1rem}
+  .topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
   .left{display:flex;align-items:center;gap:.9rem;justify-self:start;min-width:0}
   .main-nav{position:static;transform:none;justify-self:center}
   .lang-wrap{justify-self:end}
@@ -133,11 +133,10 @@
   /* Dosłownie jeden rozmiar: wszystko 44px */
   .logo{width:44px;height:44px}
   .players,.main-nav,.lang-wrap{height:44px}
-  .badge-nav{
-    margin-left:.55rem;background:#dc2626;color:#fff;
-    font-size:10px;font-weight:900;letter-spacing:.05em;
-    padding:.14rem .38rem;border-radius:5px;transform:rotate(-6deg);
-    box-shadow:0 4px 10px rgba(0,0,0,.45);align-self:flex-start;margin-top:-8px;
+
+  @media (max-width:560px){
+    .cards-left{grid-template-columns:1fr}
+    .card-small{min-height:130px}
   }
   @media (max-width:560px){
     .logo{width:44px;height:44px}
@@ -145,6 +144,33 @@
     .players small{display:none}
     .lang-btn{padding:.55rem .75rem}
   }
+  .main-nav a .badge-nav{
+    display:inline-block;margin-left:.55rem;background:#dc2626;color:#fff;
+    font-size:10px;font-weight:900;letter-spacing:.05em;line-height:1;
+    padding:.28rem .42rem;border-radius:5px;transform:rotate(-6deg) translateY(-7px);
+    box-shadow:0 4px 10px rgba(0,0,0,.45);text-shadow:none;
+  }
+
+  /* Odliczanie */
+  .countdown{position:relative;z-index:1;text-align:center;padding:9vh 1.2rem 3rem}
+  .countdown h1{margin:0 0 .6rem;font-size:clamp(32px,6vw,62px);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 5px 28px rgba(0,0,0,.85)}
+  .countdown .cd-sub{margin:0 0 2rem;font-size:clamp(16px,2.4vw,20px);font-weight:600;color:#e9d5ff;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+  .cd-boxes{display:flex;justify-content:center;gap:clamp(.6rem,2vw,1.1rem);flex-wrap:wrap}
+  .cd-box{
+    min-width:clamp(76px,16vw,118px);padding:1.15rem .6rem 1rem;border-radius:18px;
+    background:linear-gradient(160deg,rgba(59,22,122,.82),rgba(14,5,36,.92));
+    border:1px solid rgba(216,180,254,.45);
+    box-shadow:0 22px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);
+    backdrop-filter:blur(8px);
+  }
+  .cd-num{font-size:clamp(36px,7vw,58px);font-weight:900;color:#fff;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(168,85,247,.65)}
+  .cd-lab{margin-top:.45rem;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d8b4fe}
+  .cd-ip{margin-top:2.1rem;display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;border:0;
+    padding:.9rem 1.4rem;border-radius:13px;color:#fff;background:linear-gradient(135deg,#a855f7,#6d28d9);
+    font:800 17px system-ui,sans-serif;box-shadow:0 14px 32px rgba(147,51,234,.5),inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .25s,filter .25s}
+  .cd-ip:hover{transform:translateY(-2px);filter:brightness(1.12)}
+  .cd-ip small{font-weight:600;opacity:.85;font-size:13px}
 
   /* Socjale pod logo */
   .socials{position:fixed;left:clamp(.8rem,2vw,1.4rem);top:96px;z-index:6;display:flex;flex-direction:column;gap:.65rem}
@@ -243,54 +269,6 @@
   .nav-menu a{justify-content:center;text-align:center}
   .lang-menu{transition:opacity .35s ease .2s,transform .35s cubic-bezier(.2,.9,.3,1.25) .2s,visibility 0s linear .55s !important;visibility:hidden}
   .lang-wrap.open .lang-menu{transition-delay:0s,0s,0s !important;visibility:visible}
-
-  /* Ekipa */
-  .team{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:7vh 1.2rem 4rem;text-align:center}
-  .team h1{margin:0 0 .6rem;font-size:clamp(36px,6vw,60px);font-weight:900;color:#fff;text-transform:uppercase;text-shadow:0 5px 28px rgba(0,0,0,.85)}
-  .team .team-sub{margin:0 0 2.6rem;font-size:17px;color:#e9d5ff;text-shadow:0 2px 12px rgba(0,0,0,.85)}
-  .rank{margin:0 0 2.4rem}
-  .rank h2{margin:0 0 1.1rem;font-size:15px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#d8b4fe;text-shadow:0 2px 12px rgba(0,0,0,.9)}
-  .rank h2::before,.rank h2::after{content:"";display:inline-block;vertical-align:middle;width:min(120px,18vw);height:2px;margin:0 .9rem;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(216,180,254,.8))}
-  .rank h2::after{background:linear-gradient(90deg,rgba(216,180,254,.8),transparent)}
-  .members{display:flex;justify-content:center;gap:2.2rem;flex-wrap:wrap}
-  .member{text-align:center;transition:transform .3s}
-  .member:hover{transform:translateY(-5px)}
-  .member img{width:104px;height:104px;image-rendering:pixelated;border-radius:18px;
-    filter:drop-shadow(0 16px 26px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(168,85,247,.35))}
-  .member .nick{margin-top:.75rem;font-size:19px;font-weight:900;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.9)}
-  .member .role{margin-top:.2rem;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c084fc;text-shadow:0 2px 10px rgba(0,0,0,.9)}
-  .member.empty{opacity:.45}
-  .member.empty img{filter:grayscale(1) drop-shadow(0 16px 26px rgba(0,0,0,.65))}
-  .member.empty .nick{color:#d8b4fe}
-
-  /* Ekipa ładniej */
-  .team h1{background:linear-gradient(180deg,#fff,#d8b4fe);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 6px 22px rgba(147,51,234,.45))}
-  .rank{margin-bottom:3rem}
-  .member{position:relative;padding:0 1rem}
-  .member img{width:auto;height:190px;border-radius:0;image-rendering:auto;
-    filter:drop-shadow(0 22px 30px rgba(0,0,0,.7)) drop-shadow(0 0 26px rgba(168,85,247,.4));
-    transition:transform .35s}
-  .member:hover img{transform:translateY(-8px) scale(1.04)}
-  .member::after{content:"";position:absolute;left:50%;bottom:52px;transform:translateX(-50%);
-    width:130px;height:26px;border-radius:50%;z-index:-1;
-    background:radial-gradient(ellipse,rgba(168,85,247,.55),transparent 70%);filter:blur(4px)}
-  .member .nick{font-size:21px;letter-spacing:.01em}
-  .member.empty img{height:150px;opacity:.55}
-  .rank-owner .member img{height:230px}
-  .rank-owner h2{color:#fbbf24}
-  .rank-owner .member .role{color:#fbbf24}
-  .rank-tech h2,.rank-tech .member .role{color:#38bdf8}
-  .rank-admin h2,.rank-admin .member .role{color:#f87171}
-  .rank-mod h2,.rank-mod .member .role{color:#4ade80}
-  .rank-helper h2,.rank-helper .member .role{color:#facc15}
-
-  /* Ekipa w siatce, nie w jednej linii */
-  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3.2rem 1.6rem;max-width:980px;margin:0 auto}
-  .team-grid .member{padding-top:.5rem}
-  .team-grid .member:nth-child(even){transform:translateY(26px)}
-  .team-grid .member:nth-child(even):hover{transform:translateY(18px)}
-  @media (max-width:560px){.team-grid{grid-template-columns:repeat(2,1fr)}.team-grid .member:nth-child(even){transform:none}}
 </style>
 </head>
 <body>
@@ -306,7 +284,7 @@
     </div>
     </div>
     <nav class="main-nav" id="mainNav" aria-label="Menu">
-      <a data-nav="start" href="/"><span data-i18n="navStart">Start</span></a>
+      <a data-nav="start" class="active" href="/"><span data-i18n="navStart">Start</span></a>
       <a data-nav="shop" href="sklep"><span data-i18n="navShop">Sklep</span></a>
       <div class="nav-drop">
         <a data-nav="tryb" href="tryb"><span data-i18n="navMode">Tryb</span><span class="chev">▾</span></a>
@@ -314,7 +292,7 @@
           <a href="tryb"><span data-i18n="navModeSE">Survival + Ekonomia</span></a><a href="#" onclick="return false">Earth SMP <span style="background:#dc2626;color:#fff;border-radius:6px;padding:.1rem .4rem;font-size:.7rem;font-weight:900">WKÓRCE</span></a>
         </div>
       </div>
-      <a data-nav="ekipa" class="active" href="ekipa"><span data-i18n="navTeam">Ekipa</span></a>
+      <a data-nav="ekipa" href="ekipa"><span data-i18n="navTeam">Ekipa</span></a>
       <div class="nav-drop">
         <a data-nav="more" href="regulamin"><span data-i18n="navMore">Więcej</span><span class="chev">▾</span></a>
         <div class="nav-menu">
@@ -336,10 +314,128 @@
     <a href="#" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.5 2.5 1.6 0 2.7-1.1 2.7-3V3h3.1z"/></svg></a>
     <a href="#" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 5.3A16 16 0 0 0 14.6 4l-.2.4c1.7.4 3.3 1.1 4.8 2A13.8 13.8 0 0 0 12 5.6c-2.5 0-4.9.3-7.2.9 1.5-.9 3.1-1.6 4.8-2L9.4 4a16 16 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4A16.2 16.2 0 0 0 7.4 18.9l.8-1.3c-.8-.3-1.6-.7-2.3-1.1l.6-.4a11.6 11.6 0 0 0 11 0l.6.4c-.7.4-1.5.8-2.3 1.1l.8 1.3a16.2 16.2 0 0 0 4.9-2.5c.4-4.2-.6-7.9-2.9-11.1zM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></a>
   </div>
-  <main class="team" style="width:100%;max-width:1080px;margin:0 auto;padding-top:56px">
-    <h1>Nasza Ekipa</h1>
-    <p class="team-sub">Ludzie, którzy trzymają UNDERGROUND w ryzach.</p>
-    <div class="team-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:3.2rem 1.6rem;width:100%;max-width:980px;margin:0 auto">
-      <div class="member"><img src="https://mc-heads.net/body/Kadisz_/190" alt="Kadisz_" onerror="this.onerror=null;this.src='https://mc-heads.net/body/MHF_Steve/190'"><div class="nick">Kadisz_</div><div class="role" style="color:#fbbf24">Właściciel</div></div>
-      <div class="member"><img src="https://mc-heads.net/body/Gaszeciejakpeta/190" alt="Gaszeciejakpeta" onerror="this.onerror=null;this.src='https://mc-heads.net/body/MHF_Steve/190'"><div class="nick">Gaszeciejakpeta</div><div class="role" style="color:#f87171">Senior Administrator</div><div class="member"><img src="https://mc-heads.net/body/buvny_angel/190" alt="buvny_angel" onerror="this.onerror=null;this.src='https://mc-heads.net/body/MHF_Steve/190'"><div class="nick">buvny_angel</div><div class="role" style="color:#f87171">Senior Administrator</div><div class="member"><img src="https://mc-heads.net/body/Wxcia/190" alt="Wxcia" onerror="this.onerror=null;this.src='https://mc-heads.net/body/MHF_Steve/190'"><div class="nick">Wxcia</div><div class="role" style="color:#f87171">Administrator</div></div>
-      
+  <main style="position:relative;z-index:1;padding:12vh 1rem 3rem"><h1 style="text-align:center;color:#fff;font-size:3rem">Nasza Ekipa</h1><p style="text-align:center;color:#e9d5ff">Ludzie, którzy trzymają UNDERGROUND w ryzach.</p><div style="display:flex;justify-content:center;gap:2rem;max-width:1100px;margin:2rem auto"><div style="text-align:center;flex:1"><img src="https://mc-heads.net/body/Kadisz_/190"><div style="color:#fff;font-weight:900;font-size:1.2rem;text-shadow:0 2px 10px #000">Kadisz_</div><div style="color:#f59e0b;font-weight:900;text-transform:uppercase">Właściciel</div></div><div style="text-align:center;flex:1"><img src="https://mc-heads.net/body/Gaszeciejakpeta/190"><div style="color:#fff;font-weight:900;font-size:1.2rem;text-shadow:0 2px 10px #000">Gaszeciejakpeta</div><div style="color:#ef4444;font-weight:900;text-transform:uppercase">Senior Administrator</div></div><div style="text-align:center;flex:1"><img src="https://mc-heads.net/body/buvny_angel/190"><div style="color:#fff;font-weight:900;font-size:1.2rem;text-shadow:0 2px 10px #000">buvny_angel</div><div style="color:#ef4444;font-weight:900;text-transform:uppercase">Senior Administrator</div></div><div style="text-align:center;flex:1"><img src="https://mc-heads.net/body/Wxcia/190"><div style="color:#fff;font-weight:900;font-size:1.2rem;text-shadow:0 2px 10px #000">Wxcia</div><div style="color:#ef4444;font-weight:900;text-transform:uppercase">Administrator</div></div></div></main>
+<section style="position:relative;z-index:1;max-width:900px;margin:0 auto;padding:1rem 1.2rem 3rem">
+<h2 style="text-align:center;color:#fff;font-size:2rem;text-shadow:0 4px 20px rgba(0,0,0,.9)" data-i18n="news">Aktualności</h2>
+<div id="articles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem"></div><div id="artModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;align-items:center;justify-content:center;padding:1rem"><div id="artBox" style="background:#150a2e;border:1px solid rgba(192,132,252,.5);border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:2rem;color:#e9d5ff"></div></div></section>
+<script>fetch('https://panel.mlodywilkuu.workers.dev/api/articles').then(function(r){return r.json()}).then(function(a){
+window._arts=a.slice(0,3);document.getElementById('articles').innerHTML=window._arts.map(function(x,i){return '<article onclick="openArt('+i+')" style="cursor:pointer;background:#12101c;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;color:#fff;text-align:left">'+((x.cover||x.image)&&String(x.cover||x.image).indexOf('http')===0?'<img src="'+(x.cover||x.image)+'" style="width:100%;height:180px;object-fit:cover;display:block">':'<div style="height:180px;background:linear-gradient(135deg,#3b0764,#7c3aed)"></div>')+'<div style="padding:1.1rem"><small style="color:#c4b5fd">✔ '+(x.tag||'Ogłoszenie')+'</small><h3 style="margin:.5rem 0;font-size:1.15rem">'+x.title+'</h3><p style="color:#d6d3e0;margin:0 0 1rem">'+String(x.content).replace(/<[^>]+>/g,'').replace(/https?:\/\/\S+/g,'').slice(0,80)+'</p><div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.1);padding-top:.8rem;font-size:.85rem;color:#c4b5fd"><span>'+(x.author||'Gaszeciejakpeta')+'</span><span>'+x.date+'</span></div></div></article>'}).join('')||'<p style="text-align:center;color:#c4b5fd">Wkrótce pierwsze ogłoszenia.</p>';}).catch(function(){});</script>
+
+<footer style="position:relative;z-index:1;text-align:center;padding:2rem 1rem;color:#c4b5fd;font-size:.9rem;text-shadow:0 2px 10px rgba(0,0,0,.85)">
+  <div style="font-weight:900;color:#fff;letter-spacing:.15em">UNDERGROUND</div>
+  <div style="margin:.5rem 0"><span data-i18n="footIp">IP serwera</span>: <b style="color:#a3e635">mcunderground.pl</b></div>
+  <div><a href="regulamin" style="color:#c4b5fd" data-i18n="navRules">Regulamin</a> · <a href="polityka" style="color:#c4b5fd" data-i18n="navPrivacy">Polityka prywatności</a> · <a href="sklep" style="color:#c4b5fd" data-i18n="navShop">Sklep</a></div>
+  <div style="margin-top:.5rem;opacity:.75" data-i18n="footNote">Serwer nie jest powiązany z Mojang ani Microsoft.</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  "use strict";
+  var FLAGS = {"pl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA2CAIAAADf3om9AAAAaElEQVR42u3UQQ2AUBBDwV2CCdzg3wNG+CSLCrh0noNJk/bMVFJbhQUMDAwMDAwMDAwMDAwMDAwMDAwMDAz8Z/usJwrc13GGLXyvLHB1Oy1gYGBgYGBgYGBgYGBgYGBgYGBgYGDgj3oBnKwKkLts2ZwAAAAASUVORK5CYII=", "en": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2040%22%3E%3Crect%20width%3D%2260%22%20height%3D%2240%22%20fill%3D%22%23012169%22%2F%3E%3Cpath%20d%3D%22M0%200L60%2040M60%200L0%2040%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M0%200L60%2040M60%200L0%2040%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M30%200V40M0%2020H60%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2213%22%2F%3E%3Cpath%20d%3D%22M30%200V40M0%2020H60%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%228%22%2F%3E%3C%2Fsvg%3E", "ru": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA2CAIAAADf3om9AAAAjElEQVR42u3XsQ3CQBAEwHswxRCA5MjluEJiyoCEiAyRWi7Asp4WyHe2g9HqVrrWe6+kHCoswMDAwMDAwMDAwMDAwMBVNTzfaxS4jfM9q+HHa8kC1ynrjK00MDAwMDAwMDAwMPCf31INWeDz/okCt9t1ymr4sn+zwFsdrTQwMDAwMDAwMDAwMDBwGvgH3Y8QGCMZyeEAAAAASUVORK5CYII=", "de": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA2CAIAAADf3om9AAAAZElEQVR42u3YAQnAMAxFwbQMxurfUx3MzUoNVMH+PQdHIJBUSZIkSZKk39fuNPAbBr5GGvgLA/cCBgYGBgYGBgYGBgYGPpyHaS+PtmbahJ8wcC1LCxgYGBgYGBgYGBgYGDgOvAE92gUL1VQSQAAAAABJRU5ErkJggg==", "es": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA2CAIAAADf3om9AAAFJ0lEQVR42u3Zy29UVRgA8O+cc58zd25npswwnU4HKEWg5Y0QDQEVBKLRBca48BETE124cWHiH+Af4dKFCTFGIdEFiiI1gKlGlNhSbEvbaZm+O+285z7P+dzgRlcFTDvM/fbn5vzO953nJRcSHdBKQaHFIgAH4AAcgANwAA7AATgA/18h+RZpKTAZ+yjUWmDr29bKsCSp+Ag/xxhwvrHB+Ii8hAAlcDevbE+7ACBwg4IfepUmwChQptgOTK6kvx5KrJbpqp2iTGEU6MabLtJDtkcfpssRqpncqsTbSxFGfAWRV2eqCWFXTLluRsRjBZ5YVOVZzNsaLtULI1r0rD72sWn02o0uvSNUzqeV3rBN6GMEHhlW41+ZNSqqMioTuit4IScvrXgiVhHFqPNMefcbQNBu7jlMCMgaSDoAga6UO1r3atPQcFgl0XCXK9VYvey7Vt69a7sy4RQ4oSBJQEjTZtiu09xlRa5pW14u9/bZ7vti5EfXynqIqFqiIntlN54uFjt3+nuebQBCY4WuFmiyi8s6NmWGPYeO5dXReVlwwBLbkuViR515WG9QvgiqEm3PlNlBY8sRRRgGIJnLh27P0aWS0bRzWBL+1opPAAD+6tfqtwxheZbFk0umdjiOPS9oZsFzi3N6aGFeHEmfv2c5FeYtVtXOjuYEK7pQOp8FQinrX8gxd8Cc7523wl7SbjMznSTeJ0KRxOhCSddtteTx83q6R28kDfMOQLUpS1pTQe16VUk9pxgoKViJWLW+muh2ZturgnPWcFJDTnw5KYMKKpdDsCmzi2beaU8aQJozw8VZxm/neGlhss10CjITRIlHCSBBojLuZ+I1l2tlgRQBYex8pMqnPf2n5ZgXPwMEmw3MfXL3c9O1x7jKV8KSVFNt2Q+3KTVuRK3StbnU1kt/JE8fCC06ao3UwrD8s+qEFwh1pizfNJT0U26TlTQirN4yyNGd5FDKzNZDCbce9rWphpqzhsx9PzjtNwYH5eFcYbfqmzpR1J7XqpFdEr7yNgDZCI8Na86wrGDPm6VhXaGXJvgT0mzEi5HwyiBXmX29/UQ8m7+R2H924CJP7pWL3MvVI7uF+6nHe9zUSZ593gHebGAhIJTgeOUOtWjykD9zXY3FGxFB6hI5UhoeXu6MzbJ6aRC+H2g0AKoK3S+UvSm8eg0Pol2i2nrfJR5glSbjFw25O8k+OB7f7zAAJlGikAiBk6J/x+y91/kFvo1W1ASRwkQKSW1884cZ6fjRpSshu7r+14g194AQ3HamJL90nOlCeAQBAAEQEKCcdU+xy7Hu26zLKWVUInHUOfgUGwBHn978Fots9ptyH+444fLCTV6fAESGHPn9rYZw4oZiXFBtTN00XkePCR8kBKuah9JAsq/KJGhK8O8Tmenxb/L3fpsqaL3dVs0G7iMgEs7D+w7IdlKaU0PLAhGjKWJT/c/x6eLUJ7+MSLAB3n0eZMy/HD02U5EBAOnIu6duLY5znNM8UBub2nH7YWcmqh24yevVjpC150VvajX+3dxJEybLuO3c4c/W/ZL4IOCsOU7UXgCIRAym8HPvVSd+NRaLoYXu9KozBKfp3mqPvTJ57MnlcMZv5LxsQiBujxKOSMh6H7WId3Xtg6TA/VOxDz4HQoHJwF3gHjAPUAZgIOnAPUAOjAGRAAQABd/ZACXtO2susv/227PuP2j4DEAACPD/OUGu/7r8L3C+X4dWCvKFkW4psCTp2FLg4Id4AA7AATgAB+AAHIADcAB+RPE3cwFi3wCKqt4AAAAASUVORK5CYII=", "it": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA2CAIAAADf3om9AAAAcklEQVR42u3PQQ2AMBAAwQMttdEvCQIqpE8SVCADCzyQUgtIwMQ9SJgVsMlMcSyRVyv1XPfE4ejbc92Jwzl+FjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAw8Bd7AQeuB5xwZCQpAAAAAElFTkSuQmCC"};
+  var LANGS = [
+    {code:"pl",name:"Polski"},{code:"en",name:"English"},{code:"ru",name:"Русский"},
+    {code:"de",name:"Deutsch"},{code:"es",name:"Español"},{code:"it",name:"Italiano"}
+  ];
+  var STR = {
+    pl:{navPrivacy:"Polityka prywatności",footIp:"IP serwera",homeSub:"Survival + Ekonomia — przetrwaj, zbuduj imperium i zostań najbogatszym graczem.",homeMode:"Poznaj tryb",news:"Aktualności",footNote:"Serwer nie jest powiązany z Mojang ani Microsoft.",navMode:"Tryb",navModeSE:"Survival + Ekonomia",navBeta:"Beta testy",navTeam:"Ekipa",navMore:"Więcej",cdBetaT:"Beta testy już wkrótce!",cdBetaS:"24 grudnia 2026, godz. 12:00",cdStartT:"Wielki start serwera!",cdStartS:"1 stycznia 2027",cdLiveT:"Serwer jest otwarty!",cdLiveS:"Dołącz teraz: mcunderground.pl",cdDays:"Dni",cdHours:"Godzin",cdMins:"Minut",cdSecs:"Sekund",badgeNew:"NOWE",cardShop:"Sklep i rangi",cardShopSub:"Wspieraj serwer i zgarniaj bonusy",cardUpdSub:"Co nowego na serwerze",cardModeSub:"Mroczna, fioletowa otchłań czeka. Zbuduj, handluj i przetrwaj!",copyIp:"kliknij, aby skopiować IP",copied:"Skopiowano IP!",startBadge:"START 01.01.2027",cardStart:"Wielki start serwera!",cardStartSub:"Beta testy 24–27 grudnia 2026 — dołącz i przetestuj jako pierwszy.",navUpdates:"Aktualizacje",navStart:"Start",navShop:"Sklep",navRules:"Regulamin",navStats:"Statystyki",players:"graczy online",selected:"Wybrany język",lang:"Język"},
+    en:{navPrivacy:"Privacy Policy",footIp:"Server IP",homeSub:"Survival + Economy — survive, build an empire and become the richest player.",homeMode:"Discover the mode",news:"News",footNote:"This server is not affiliated with Mojang or Microsoft.",navMode:"Mode",navModeSE:"Survival + Economy",navBeta:"Beta tests",navTeam:"Team",navMore:"More",cdBetaT:"Beta tests coming soon!",cdBetaS:"24 December 2026, 12:00",cdStartT:"Grand server launch!",cdStartS:"1 January 2027",cdLiveT:"The server is open!",cdLiveS:"Join now: mcunderground.pl",cdDays:"Days",cdHours:"Hours",cdMins:"Minutes",cdSecs:"Seconds",badgeNew:"NEW",cardShop:"Shop & ranks",cardShopSub:"Support the server and grab bonuses",cardUpdSub:"What's new on the server",cardModeSub:"The dark purple abyss awaits. Build, trade and survive!",copyIp:"click to copy the IP",copied:"IP copied!",startBadge:"LAUNCH 01.01.2027",cardStart:"Grand server launch!",cardStartSub:"Beta tests 24–27 Dec 2026 — join and test it first.",navUpdates:"Updates",navStart:"Home",navShop:"Shop",navRules:"Rules",navStats:"Statistics",players:"players online",selected:"Selected language",lang:"Language"},
+    ru:{navPrivacy:"Политика конфиденциальности",footIp:"IP сервера",homeSub:"Survival + Экономика — выживи, построй империю и стань самым богатым игроком.",homeMode:"Узнать о режиме",footNote:"Сервер не связан с Mojang или Microsoft.",navMode:"Режим",navModeSE:"Survival + Экономика",navBeta:"Бета-тест",navTeam:"Команда",navMore:"Ещё",cdBetaT:"Бета-тест уже скоро!",cdBetaS:"24 декабря 2026, 12:00",cdStartT:"Великий старт сервера!",cdStartS:"1 января 2027",cdLiveT:"Сервер открыт!",cdLiveS:"Заходи сейчас: mcunderground.pl",cdDays:"Дней",cdHours:"Часов",cdMins:"Минут",cdSecs:"Секунд",badgeNew:"НОВОЕ",cardShop:"Магазин и ранги",cardShopSub:"Поддержи сервер и получай бонусы",cardUpdSub:"Что нового на сервере",cardModeSub:"Тёмная фиолетовая бездна ждёт. Строй, торгуй и выживай!",copyIp:"нажми, чтобы скопировать IP",copied:"IP скопирован!",startBadge:"СТАРТ 01.01.2027",cardStart:"Великий старт сервера!",cardStartSub:"Бета-тест 24–27 декабря 2026 — заходи первым.",navUpdates:"Обновления",navStart:"Главная",navShop:"Магазин",navRules:"Правила",navStats:"Статистика",players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык"},
+    de:{navPrivacy:"Datenschutzerklärung",footIp:"Server-IP",homeSub:"Survival + Wirtschaft — überlebe, baue ein Imperium und werde der reichste Spieler.",homeMode:"Modus entdecken",footNote:"Dieser Server ist nicht mit Mojang oder Microsoft verbunden.",navMode:"Modus",navModeSE:"Survival + Wirtschaft",navBeta:"Beta-Tests",navTeam:"Team",navMore:"Mehr",cdBetaT:"Beta-Tests kommen bald!",cdBetaS:"24. Dezember 2026, 12:00 Uhr",cdStartT:"Großer Serverstart!",cdStartS:"1. Januar 2027",cdLiveT:"Der Server ist offen!",cdLiveS:"Jetzt joinen: mcunderground.pl",cdDays:"Tage",cdHours:"Stunden",cdMins:"Minuten",cdSecs:"Sekunden",badgeNew:"NEU",cardShop:"Shop & Ränge",cardShopSub:"Unterstütze den Server und hol dir Boni",cardUpdSub:"Neuigkeiten vom Server",cardModeSub:"Der dunkle lila Abgrund wartet. Bauen, handeln, überleben!",copyIp:"klicken, um die IP zu kopieren",copied:"IP kopiert!",startBadge:"START 01.01.2027",cardStart:"Großer Serverstart!",cardStartSub:"Beta-Tests 24.–27. Dez. 2026 — sei als Erster dabei.",navUpdates:"Updates",navStart:"Start",navShop:"Shop",navRules:"Regeln",navStats:"Statistiken",players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache"},
+    es:{navPrivacy:"Política de privacidad",footIp:"IP del servidor",homeSub:"Survival + Economía — sobrevive, construye un imperio y sé el jugador más rico.",homeMode:"Descubre el modo",footNote:"Este servidor no está afiliado a Mojang ni Microsoft.",navMode:"Modo",navModeSE:"Survival + Economía",navBeta:"Beta",navTeam:"Equipo",navMore:"Más",cdBetaT:"¡La beta llega pronto!",cdBetaS:"24 de diciembre de 2026, 12:00",cdStartT:"¡Gran lanzamiento!",cdStartS:"1 de enero de 2027",cdLiveT:"¡El servidor está abierto!",cdLiveS:"Únete ahora: mcunderground.pl",cdDays:"Días",cdHours:"Horas",cdMins:"Minutos",cdSecs:"Segundos",badgeNew:"NUEVO",cardShop:"Tienda y rangos",cardShopSub:"Apoya el servidor y consigue bonos",cardUpdSub:"Novedades del servidor",cardModeSub:"El abismo morado oscuro te espera. ¡Construye, comercia y sobrevive!",copyIp:"haz clic para copiar la IP",copied:"¡IP copiada!",startBadge:"INICIO 01.01.2027",cardStart:"¡Gran lanzamiento!",cardStartSub:"Beta del 24 al 27 de dic. de 2026 — entra el primero.",navUpdates:"Actualizaciones",navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma"},
+    it:{navPrivacy:"Privacy",footIp:"IP del server",homeSub:"Survival + Economia — sopravvivi, costruisci un impero e diventa il giocatore più ricco.",homeMode:"Scopri la modalità",footNote:"Questo server non è affiliato a Mojang o Microsoft.",navMode:"Modalità",navModeSE:"Survival + Economia",navBeta:"Beta",navTeam:"Team",navMore:"Altro",cdBetaT:"La beta arriva presto!",cdBetaS:"24 dicembre 2026, 12:00",cdStartT:"Grande lancio del server!",cdStartS:"1 gennaio 2027",cdLiveT:"Il server è aperto!",cdLiveS:"Entra ora: mcunderground.pl",cdDays:"Giorni",cdHours:"Ore",cdMins:"Minuti",cdSecs:"Secondi",badgeNew:"NUOVO",cardShop:"Negozio e ranghi",cardShopSub:"Sostieni il server e prendi i bonus",cardUpdSub:"Novità sul server",cardModeSub:"L'abisso viola oscuro ti aspetta. Costruisci, commercia e sopravvivi!",copyIp:"clicca per copiare l'IP",copied:"IP copiato!",startBadge:"LANCIO 01.01.2027",cardStart:"Grande lancio del server!",cardStartSub:"Beta 24–27 dic 2026 — entra per primo.",navUpdates:"Aggiornamenti",navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua"}
+  };
+  var playerCount = 0;
+  function refreshOnline(){ fetch("https://underground-stats.mlodywilkuu.workers.dev/api/online").then(function(r){return r.json();}).then(function(d){ if(typeof d.online==="number"){ playerCount=d.online; document.getElementById("playersCount").textContent=playerCount; } }).catch(function(){}); }
+  refreshOnline(); setInterval(refreshOnline,30000);
+  var lang = "pl";
+  try { lang = localStorage.getItem("cave-lang") || "pl"; } catch(e){}
+  if (!STR[lang]) lang = "pl";
+  function t(k){ return (STR[lang] && STR[lang][k]) || STR.pl[k] || k; }
+  var langWrap=document.getElementById("langWrap"), langBtn=document.getElementById("langBtn"),
+      langMenu=document.getElementById("langMenu"), langName=document.getElementById("langName"),
+      langFlag=document.getElementById("langFlag"), toast=document.getElementById("toast"),
+      playersText=null;
+  document.getElementById("playersCount").textContent = playerCount;
+  var toastTimer=null;
+  function render(){
+    langMenu.innerHTML = LANGS.map(function(l){
+      return '<button type="button" role="option" data-lang="'+l.code+'"'+
+        (l.code===lang?' class="active" aria-selected="true"':'')+
+        '><span class="flag"><img src="'+FLAGS[l.code]+'" alt="" width="26" height="19"></span>'+
+        '<span>'+l.name+'</span><span class="check">✓</span></button>';
+    }).join("");
+    var cur = LANGS.filter(function(l){return l.code===lang;})[0] || LANGS[0];
+    langName.textContent = cur.name;
+    langFlag.innerHTML = '<img src="'+FLAGS[cur.code]+'" alt="" width="22" height="16">';
+
+    langMenu.setAttribute("aria-label", t("lang"));
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.dataset.i18n); });
+    if(window.__tickCd) window.__tickCd();
+  }
+  function showToast(){
+    var cur = LANGS.filter(function(l){return l.code===lang;})[0] || LANGS[0];
+    toast.innerHTML = '<img src="'+FLAGS[cur.code]+'" alt="" width="24" height="18" style="vertical-align:-3px;border-radius:3px;margin-right:.5rem">'+
+      t("selected")+': <b>'+cur.name+'</b>';
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove("show");},2600);
+  }
+  langBtn.addEventListener("click",function(e){
+    e.stopPropagation();
+    var open=langWrap.classList.toggle("open");
+    langBtn.setAttribute("aria-expanded",open?"true":"false");
+  });
+  langMenu.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-lang]"); if(!btn) return;
+    lang=btn.dataset.lang;
+    try{localStorage.setItem("cave-lang",lang);}catch(err){}
+    render(); showToast();
+    langWrap.classList.remove("open");
+    langBtn.setAttribute("aria-expanded","false");
+  });
+  document.addEventListener("click",function(e){
+    if(!langWrap.contains(e.target)){
+      langWrap.classList.remove("open");
+      langBtn.setAttribute("aria-expanded","false");
+    }
+  });
+  var ipBtn=document.getElementById("ipBtn");
+  if(ipBtn) ipBtn.addEventListener("click",function(){
+    function done(){
+      toast.textContent=t("copied")+" mcunderground.pl";
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(function(){toast.classList.remove("show");},2600);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText("mcunderground.pl").then(done).catch(done);
+    } else done();
+  });
+  function tickCountdown(){
+    if(!document.getElementById("cdTitle")) return;
+    var now=new Date();
+    var beta=new Date(2026,11,24,12,0,0), launch=new Date(2027,0,1,0,0,0);
+    var target, title, sub;
+    if(now<beta){target=beta;title=t("cdBetaT");sub=t("cdBetaS");}
+    else if(now<launch){target=launch;title=t("cdStartT");sub=t("cdStartS");}
+    else{target=now;title=t("cdLiveT");sub=t("cdLiveS");}
+    var diff=Math.max(0,target-now);
+    var d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,sec=Math.floor(diff/1000)%60;
+    function pad(n){return (n<10?"0":"")+n;}
+    document.getElementById("cdTitle").textContent=title;
+    document.getElementById("cdSub").textContent=sub;
+    document.getElementById("cdD").textContent=d;
+    document.getElementById("cdH").textContent=pad(h);
+    document.getElementById("cdM").textContent=pad(m);
+    document.getElementById("cdS").textContent=pad(sec);
+  }
+  window.__tickCd=tickCountdown;
+  tickCountdown(); setInterval(tickCountdown,1000);
+  render();
+})();
+</script>
+<script>function openArt(i){var x=window._arts[i];var cov=(x.cover&&x.cover.indexOf('http')===0)?x.cover:'';document.getElementById('artBox').innerHTML='<div style="margin:-2rem -2rem 1.2rem;padding:2rem;background:linear-gradient(rgba(10,5,25,.55),rgba(10,5,25,.92)),url('+cov+') center/cover;border-radius:18px 18px 0 0"><button onclick="document.getElementById(\'artModal\').style.display=\'none\';document.body.style.overflow=\'\';document.querySelectorAll(\'header,footer,.socials\').forEach(function(e){e.style.visibility=\'\'});" style="background:none;border:0;color:#fff;cursor:pointer;font-weight:800">‹ Wróć</button><h2 style="color:#fff;font-style:italic;text-transform:uppercase;font-size:2.2rem;margin:1.2rem 0 .5rem;text-shadow:0 4px 20px rgba(0,0,0,.9)">'+x.title+'</h2><span style="background:rgba(255,255,255,.15);border-radius:999px;padding:.2rem .7rem;font-weight:800;font-size:.8rem">✔ '+(x.tag||'Ogłoszenie')+'</span></div><div style="display:flex;gap:.8rem;align-items:center"><img src="https://mc-heads.net/avatar/'+(x.author||'Gaszeciejakpeta')+'/48" style="border-radius:50%;border:2px solid #a855f7"><div><b style="color:#fff">'+(x.author||'')+'</b> <small>· '+x.date+'</small><div><span style="background:rgba(168,85,247,.25);border-radius:999px;padding:.15rem .7rem;font-size:.8rem;font-weight:800">'+(x.rank||'')+'</span></div></div></div><div style="line-height:1.7;margin-top:1.2rem">'+x.content.replace(/(https?:\/\/[^\s<]+\.(?:png|jpg|jpeg|webp|gif))/g,'<img src="$1" style="width:100%;border-radius:12px;margin:.8rem 0">').replace(/\n/g,'<br>')+'</div>';document.getElementById('artModal').style.display='flex';document.body.style.overflow='hidden';document.querySelectorAll('header,footer,.socials').forEach(function(e){e.style.visibility='hidden'});}</script>
+<script id="hideOnScroll">var _y=0;addEventListener('scroll',function(){var h=document.querySelector('header');if(!h)return;h.style.transition='transform .3s,opacity .3s';if(scrollY>_y&&scrollY>120){h.style.transform='translateY(-120%)';h.style.opacity='0';}else{h.style.transform='';h.style.opacity='1';}_y=scrollY;});</script>
+</body>
+</html>
