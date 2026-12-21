@@ -248,8 +248,9 @@
   .shop{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:104px 1.4rem 4.5rem;text-align:center}
   .shop h1{margin:0 0 .6rem;font-size:clamp(36px,6vw,58px);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 5px 28px rgba(0,0,0,.85)}
   .shop .sub{margin:0 auto 2.4rem;color:#e9d5ff;font-size:17px;max-width:620px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
-  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;align-items:stretch}
-  @media(max-width:1020px){.plans{grid-template-columns:repeat(2,1fr);max-width:680px;margin:0 auto}}
+  .plans{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;align-items:stretch}
+  @media(max-width:1180px){.plans{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:820px){.plans{grid-template-columns:repeat(2,1fr);max-width:680px;margin:0 auto}}
   @media(max-width:560px){.plans{grid-template-columns:1fr;max-width:420px}}
   .dur-toggle{display:inline-flex;gap:.35rem;padding:.35rem;border-radius:999px;background:rgba(20,8,45,.45);border:1px solid rgba(216,180,254,.4);backdrop-filter:blur(12px);margin:0 0 2.2rem}
   .dur-toggle button{border:0;cursor:pointer;padding:.65rem 1.5rem;border-radius:999px;background:transparent;color:#d8b4fe;font:900 14px system-ui;letter-spacing:.04em;transition:all .25s}
@@ -263,7 +264,7 @@
     background:linear-gradient(135deg,#e879f9,#9333ea);color:#fff;font:900 12px system-ui;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 24px rgba(147,51,234,.55)}
   .plan .icon{font-size:44px;line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
   .plan h2{margin:.7rem 0 .2rem;font-size:30px;font-weight:900;letter-spacing:.06em}
-  .plan.vip h2{color:#c084fc}.plan.svip h2{color:#e879f9}.plan.ground h2{color:#4ade80}.plan.under h2{color:#fbbf24}
+  .plan.vip h2{color:#c084fc}.plan.svip h2{color:#e879f9}.plan.karnet h2{color:#38bdf8}.plan.ground h2{color:#4ade80}.plan.under h2{color:#fbbf24}
   .plan .dur{color:#d8b4fe;font:700 13px system-ui;letter-spacing:.14em;text-transform:uppercase}
   .plan .price{margin:1rem 0 .2rem;font-size:42px;font-weight:900;color:#fff;text-shadow:0 0 24px rgba(168,85,247,.55)}
   .plan .price small{font-size:18px;color:#d8b4fe}
@@ -275,6 +276,7 @@
     box-shadow:0 14px 32px rgba(147,51,234,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s,filter .2s}
   .buy:hover{transform:translateY(-2px);filter:brightness(1.14)}
   .plan.svip .buy{background:linear-gradient(135deg,#e879f9,#9333ea)}
+  .plan.karnet .buy{background:linear-gradient(135deg,#38bdf8,#0369a1)}
   .plan.ground .buy{background:linear-gradient(135deg,#22c55e,#15803d)}
   .plan.under .buy{background:linear-gradient(135deg,#f59e0b,#b45309)}
   .shop .note{margin-top:2rem;color:#c4b5fd;font-size:13.5px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
@@ -381,14 +383,15 @@
       {id:"vip",cls:"vip",icon:"⭐",name:"VIP",price30:"9,99",priceEd:"19,99",hot:false},
       {id:"svip",cls:"svip",icon:"💎",name:"SVIP",price30:"14,99",priceEd:"29,99",hot:true},
       {id:"ground",cls:"ground",icon:"🌍",name:"GROUND",price30:"19,99",priceEd:"39,99",hot:false},
-      {id:"under",cls:"under",icon:"👑",name:"UNDER",price30:"24,99",priceEd:"49,99",hot:false}
+      {id:"under",cls:"under",icon:"👑",name:"UNDER",price30:"24,99",priceEd:"49,99",hot:false},
+      {id:"karnet",cls:"karnet",icon:"🎟️",name:"KARNET",price30:"5,00",priceEd:"5,00",hot:false}
     ];
     var T={
       pl:{title:"Sklep",sub:"Wybierz rangę i wspieraj serwer. Zakup aktywuje się automatycznie po płatności.",dur:"30 dni",durEd:"Cała edycja",buy:"Kup teraz",hot:"Najpopularniejsza",
         note:"Płatności obsługuje VIshop. Ranga nadawana jest automatycznie na podany nick.",
         perks:{vip:["Kolorowy prefix VIP na czacie","3 dodatkowe domy (/sethome)","Dostęp do /kit vip","Priorytet wejścia na serwer"],
                svip:["Wszystko z rangi VIP","Kolorowy prefix SVIP","6 dodatkowych domów","Dostęp do /kit svip","Efekty cząsteczkowe"],
-               ground:["Wszystko z rangi SVIP","Prefix GROUND na czacie","8 dodatkowych domów","Dostęp do /kit ground"],under:["Wszystko z rangi GROUND","Złoty prefix UNDER","12 dodatkowych domów","Dostęp do /kit under","Unikalny efekt wejścia"]},
+               ground:["Wszystko z rangi SVIP","Prefix GROUND na czacie","8 dodatkowych domów","Dostęp do /kit ground"],under:["Wszystko z rangi GROUND","Złoty prefix UNDER","12 dodatkowych domów","Dostęp do /kit under","Unikalny efekt wejścia"],karnet:["Dostęp do zadań karnetu","Nagrody za aktywność","Ekskluzywne przedmioty z karnetu"]},
         payTitle:"Finalizacja zakupu",paySub:"Sprawdź dane i przejdź do bezpiecznej płatności.",nick:"Twój nick w grze",nickPh:"np. Gaszeciejakpeta",
         card:"Karta",transfer:"Przelew",go:"Przejdź do płatności",secure:"🔒 Bezpieczna płatność przez VIshop · aktywacja automatyczna",
         errNick:"Wpisz swój nick w grze.",soon:"Sklep startuje wkrótce — płatności będą dostępne na starcie serwera."},
@@ -396,7 +399,7 @@
         note:"Payments are handled by VIshop. The rank is granted automatically to the given nickname.",
         perks:{vip:["Coloured VIP prefix in chat","3 extra homes (/sethome)","Access to /kit vip","Priority server entry"],
                svip:["Everything from VIP","Coloured SVIP prefix","6 extra homes","Access to /kit svip","Particle effects"],
-               ground:["Everything from SVIP","GROUND prefix in chat","8 extra homes","Access to /kit ground"],under:["Everything from GROUND","Golden UNDER prefix","12 extra homes","Access to /kit under","Unique join effect"]},
+               ground:["Everything from SVIP","GROUND prefix in chat","8 extra homes","Access to /kit ground"],under:["Everything from GROUND","Golden UNDER prefix","12 extra homes","Access to /kit under","Unique join effect"],karnet:["Access to pass quests","Activity rewards","Exclusive pass items"]},
         payTitle:"Checkout",paySub:"Check the details and continue to secure payment.",nick:"Your in-game nickname",nickPh:"e.g. Gaszeciejakpeta",
         card:"Card",transfer:"Bank transfer",go:"Continue to payment",secure:"🔒 Secure payment via VIshop · automatic activation",
         errNick:"Enter your in-game nickname.",soon:"The shop launches soon — payments will be available at server launch."},
@@ -404,7 +407,7 @@
         note:"Платежи обрабатывает VIshop. Ранг выдаётся автоматически на указанный ник.",
         perks:{vip:["Цветной префикс VIP в чате","3 дополнительных дома","Доступ к /kit vip","Приоритетный вход"],
                svip:["Всё из VIP","Цветной префикс SVIP","6 дополнительных домов","Доступ к /kit svip","Эффекты частиц"],
-               ground:["Всё из SVIP","Префикс GROUND в чате","8 дополнительных домов","Доступ к /kit ground"],under:["Всё из GROUND","Золотой префикс UNDER","12 дополнительных домов","Доступ к /kit under","Уникальный эффект входа"]},
+               ground:["Всё из SVIP","Префикс GROUND в чате","8 дополнительных домов","Доступ к /kit ground"],under:["Всё из GROUND","Золотой префикс UNDER","12 дополнительных домов","Доступ к /kit under","Уникальный эффект входа"],karnet:["Доступ к заданиям пропуска","Награды за активность","Эксклюзивные предметы пропуска"]},
         payTitle:"Оформление покупки",paySub:"Проверьте данные и перейдите к безопасной оплате.",nick:"Ваш ник в игре",nickPh:"например Gaszeciejakpeta",
         card:"Карта",transfer:"Перевод",go:"Перейти к оплате",secure:"🔒 Безопасная оплата через VIshop · автоактивация",
         errNick:"Введите свой ник в игре.",soon:"Магазин скоро откроется."},
@@ -412,7 +415,7 @@
         note:"Zahlungen laufen über VIshop. Der Rang wird automatisch vergeben.",
         perks:{vip:["Farbiger VIP-Prefix im Chat","3 zusätzliche Homes","Zugriff auf /kit vip","Priorität beim Beitritt"],
                svip:["Alles aus VIP","Farbiger SVIP-Prefix","6 zusätzliche Homes","Zugriff auf /kit svip","Partikeleffekte"],
-               ground:["Alles aus SVIP","GROUND-Prefix im Chat","8 zusätzliche Homes","Zugriff auf /kit ground"],under:["Alles aus GROUND","Goldener UNDER-Prefix","12 zusätzliche Homes","Zugriff auf /kit under","Einzigartiger Beitrittseffekt"]},
+               ground:["Alles aus SVIP","GROUND-Prefix im Chat","8 zusätzliche Homes","Zugriff auf /kit ground"],under:["Alles aus GROUND","Goldener UNDER-Prefix","12 zusätzliche Homes","Zugriff auf /kit under","Einzigartiger Beitrittseffekt"],karnet:["Zugriff auf Pass-Quests","Aktivitätsbelohnungen","Exklusive Pass-Items"]},
         payTitle:"Kauf abschließen",paySub:"Prüfe die Daten und weiter zur sicheren Zahlung.",nick:"Dein Nickname im Spiel",nickPh:"z. B. Gaszeciejakpeta",
         card:"Karte",transfer:"Überweisung",go:"Weiter zur Zahlung",secure:"🔒 Sichere Zahlung über VIshop · automatische Aktivierung",
         errNick:"Gib deinen Nickname ein.",soon:"Der Shop startet bald."},
@@ -420,7 +423,7 @@
         note:"Los pagos los gestiona VIshop. El rango se otorga automáticamente.",
         perks:{vip:["Prefijo VIP de color en el chat","3 hogares extra","Acceso a /kit vip","Entrada prioritaria"],
                svip:["Todo lo de VIP","Prefijo SVIP de color","6 hogares extra","Acceso a /kit svip","Efectos de partículas"],
-               ground:["Todo lo de SVIP","Prefijo GROUND en el chat","8 hogares extra","Acceso a /kit ground"],under:["Todo lo de GROUND","Prefijo UNDER dorado","12 hogares extra","Acceso a /kit under","Efecto de entrada único"]},
+               ground:["Todo lo de SVIP","Prefijo GROUND en el chat","8 hogares extra","Acceso a /kit ground"],under:["Todo lo de GROUND","Prefijo UNDER dorado","12 hogares extra","Acceso a /kit under","Efecto de entrada único"],karnet:["Acceso a misiones del pase","Recompensas por actividad","Objetos exclusivos del pase"]},
         payTitle:"Finalizar compra",paySub:"Revisa los datos y continúa al pago seguro.",nick:"Tu nick en el juego",nickPh:"p. ej. Gaszeciejakpeta",
         card:"Tarjeta",transfer:"Transferencia",go:"Continuar al pago",secure:"🔒 Pago seguro con VIshop · activación automática",
         errNick:"Escribe tu nick en el juego.",soon:"La tienda abrirá pronto."},
@@ -428,7 +431,7 @@
         note:"I pagamenti sono gestiti da VIshop. Il grado viene assegnato automaticamente.",
         perks:{vip:["Prefisso VIP colorato in chat","3 case extra","Accesso a /kit vip","Ingresso prioritario"],
                svip:["Tutto da VIP","Prefisso SVIP colorato","6 case extra","Accesso a /kit svip","Effetti particellari"],
-               ground:["Tutto da SVIP","Prefisso GROUND in chat","8 case extra","Accesso a /kit ground"],under:["Tutto da GROUND","Prefisso UNDER dorato","12 case extra","Accesso a /kit under","Effetto di ingresso unico"]},
+               ground:["Tutto da SVIP","Prefisso GROUND in chat","8 case extra","Accesso a /kit ground"],under:["Tutto da GROUND","Prefisso UNDER dorato","12 case extra","Accesso a /kit under","Effetto di ingresso unico"],karnet:["Accesso alle missioni del pass","Ricompense per attività","Oggetti esclusivi del pass"]},
         payTitle:"Completa l'acquisto",paySub:"Controlla i dati e continua al pagamento sicuro.",nick:"Il tuo nick in gioco",nickPh:"es. Gaszeciejakpeta",
         card:"Carta",transfer:"Bonifico",go:"Continua al pagamento",secure:"🔒 Pagamento sicuro con VIshop · attivazione automatica",
         errNick:"Inserisci il tuo nick in gioco.",soon:"Il negozio aprirà presto."}
