@@ -150,6 +150,27 @@
     padding:.28rem .42rem;border-radius:5px;transform:rotate(-6deg) translateY(-7px);
     box-shadow:0 4px 10px rgba(0,0,0,.45);text-shadow:none;
   }
+
+  /* Odliczanie */
+  .countdown{position:relative;z-index:1;text-align:center;padding:9vh 1.2rem 3rem}
+  .countdown h1{margin:0 0 .6rem;font-size:clamp(32px,6vw,62px);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 5px 28px rgba(0,0,0,.85)}
+  .countdown .cd-sub{margin:0 0 2rem;font-size:clamp(16px,2.4vw,20px);font-weight:600;color:#e9d5ff;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+  .cd-boxes{display:flex;justify-content:center;gap:clamp(.6rem,2vw,1.1rem);flex-wrap:wrap}
+  .cd-box{
+    min-width:clamp(76px,16vw,118px);padding:1.15rem .6rem 1rem;border-radius:18px;
+    background:linear-gradient(160deg,rgba(59,22,122,.82),rgba(14,5,36,.92));
+    border:1px solid rgba(216,180,254,.45);
+    box-shadow:0 22px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);
+    backdrop-filter:blur(8px);
+  }
+  .cd-num{font-size:clamp(36px,7vw,58px);font-weight:900;color:#fff;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(168,85,247,.65)}
+  .cd-lab{margin-top:.45rem;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d8b4fe}
+  .cd-ip{margin-top:2.1rem;display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;border:0;
+    padding:.9rem 1.4rem;border-radius:13px;color:#fff;background:linear-gradient(135deg,#a855f7,#6d28d9);
+    font:800 17px system-ui,sans-serif;box-shadow:0 14px 32px rgba(147,51,234,.5),inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .25s,filter .25s}
+  .cd-ip:hover{transform:translateY(-2px);filter:brightness(1.12)}
+  .cd-ip small{font-weight:600;opacity:.85;font-size:13px}
 </style>
 </head>
 <body>
@@ -175,6 +196,17 @@
       <div class="lang-menu" id="langMenu" role="listbox" aria-label="Język / Language"></div>
     </div>
   </header>
+  <main class="countdown">
+    <h1 id="cdTitle">Beta testy już wkrótce!</h1>
+    <p class="cd-sub" id="cdSub">24 grudnia 2026, godz. 12:00</p>
+    <div class="cd-boxes">
+      <div class="cd-box"><div class="cd-num" id="cdD">0</div><div class="cd-lab" data-i18n="cdDays">Dni</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lab" data-i18n="cdHours">Godzin</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lab" data-i18n="cdMins">Minut</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lab" data-i18n="cdSecs">Sekund</div></div>
+    </div>
+    <button class="cd-ip" id="ipBtn" type="button">📋 mcunderground.pl <small data-i18n="copyIp">kliknij, aby skopiować IP</small></button>
+  </main>
   <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
@@ -185,12 +217,12 @@
     {code:"de",name:"Deutsch"},{code:"es",name:"Español"},{code:"it",name:"Italiano"}
   ];
   var STR = {
-    pl:{badgeNew:"NOWE",cardShop:"Sklep i rangi",cardShopSub:"Wspieraj serwer i zgarniaj bonusy",cardUpdSub:"Co nowego na serwerze",cardModeSub:"Mroczna, fioletowa otchłań czeka. Zbuduj, handluj i przetrwaj!",copyIp:"kliknij, aby skopiować IP",copied:"Skopiowano IP!",startBadge:"START 01.01.2027",cardStart:"Wielki start serwera!",cardStartSub:"Beta testy 24–27 grudnia 2026 — dołącz i przetestuj jako pierwszy.",navUpdates:"Aktualizacje",navStart:"Start",navShop:"Sklep",navRules:"Regulamin",navStats:"Statystyki",players:"graczy online",selected:"Wybrany język",lang:"Język"},
-    en:{badgeNew:"NEW",cardShop:"Shop & ranks",cardShopSub:"Support the server and grab bonuses",cardUpdSub:"What's new on the server",cardModeSub:"The dark purple abyss awaits. Build, trade and survive!",copyIp:"click to copy the IP",copied:"IP copied!",startBadge:"LAUNCH 01.01.2027",cardStart:"Grand server launch!",cardStartSub:"Beta tests 24–27 Dec 2026 — join and test it first.",navUpdates:"Updates",navStart:"Home",navShop:"Shop",navRules:"Rules",navStats:"Statistics",players:"players online",selected:"Selected language",lang:"Language"},
-    ru:{badgeNew:"НОВОЕ",cardShop:"Магазин и ранги",cardShopSub:"Поддержи сервер и получай бонусы",cardUpdSub:"Что нового на сервере",cardModeSub:"Тёмная фиолетовая бездна ждёт. Строй, торгуй и выживай!",copyIp:"нажми, чтобы скопировать IP",copied:"IP скопирован!",startBadge:"СТАРТ 01.01.2027",cardStart:"Великий старт сервера!",cardStartSub:"Бета-тест 24–27 декабря 2026 — заходи первым.",navUpdates:"Обновления",navStart:"Главная",navShop:"Магазин",navRules:"Правила",navStats:"Статистика",players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык"},
-    de:{badgeNew:"NEU",cardShop:"Shop & Ränge",cardShopSub:"Unterstütze den Server und hol dir Boni",cardUpdSub:"Neuigkeiten vom Server",cardModeSub:"Der dunkle lila Abgrund wartet. Bauen, handeln, überleben!",copyIp:"klicken, um die IP zu kopieren",copied:"IP kopiert!",startBadge:"START 01.01.2027",cardStart:"Großer Serverstart!",cardStartSub:"Beta-Tests 24.–27. Dez. 2026 — sei als Erster dabei.",navUpdates:"Updates",navStart:"Start",navShop:"Shop",navRules:"Regeln",navStats:"Statistiken",players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache"},
-    es:{badgeNew:"NUEVO",cardShop:"Tienda y rangos",cardShopSub:"Apoya el servidor y consigue bonos",cardUpdSub:"Novedades del servidor",cardModeSub:"El abismo morado oscuro te espera. ¡Construye, comercia y sobrevive!",copyIp:"haz clic para copiar la IP",copied:"¡IP copiada!",startBadge:"INICIO 01.01.2027",cardStart:"¡Gran lanzamiento!",cardStartSub:"Beta del 24 al 27 de dic. de 2026 — entra el primero.",navUpdates:"Actualizaciones",navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma"},
-    it:{badgeNew:"NUOVO",cardShop:"Negozio e ranghi",cardShopSub:"Sostieni il server e prendi i bonus",cardUpdSub:"Novità sul server",cardModeSub:"L'abisso viola oscuro ti aspetta. Costruisci, commercia e sopravvivi!",copyIp:"clicca per copiare l'IP",copied:"IP copiato!",startBadge:"LANCIO 01.01.2027",cardStart:"Grande lancio del server!",cardStartSub:"Beta 24–27 dic 2026 — entra per primo.",navUpdates:"Aggiornamenti",navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua"}
+    pl:{cdBetaT:"Beta testy już wkrótce!",cdBetaS:"24 grudnia 2026, godz. 12:00",cdStartT:"Wielki start serwera!",cdStartS:"1 stycznia 2027",cdLiveT:"Serwer jest otwarty!",cdLiveS:"Dołącz teraz: mcunderground.pl",cdDays:"Dni",cdHours:"Godzin",cdMins:"Minut",cdSecs:"Sekund",badgeNew:"NOWE",cardShop:"Sklep i rangi",cardShopSub:"Wspieraj serwer i zgarniaj bonusy",cardUpdSub:"Co nowego na serwerze",cardModeSub:"Mroczna, fioletowa otchłań czeka. Zbuduj, handluj i przetrwaj!",copyIp:"kliknij, aby skopiować IP",copied:"Skopiowano IP!",startBadge:"START 01.01.2027",cardStart:"Wielki start serwera!",cardStartSub:"Beta testy 24–27 grudnia 2026 — dołącz i przetestuj jako pierwszy.",navUpdates:"Aktualizacje",navStart:"Start",navShop:"Sklep",navRules:"Regulamin",navStats:"Statystyki",players:"graczy online",selected:"Wybrany język",lang:"Język"},
+    en:{cdBetaT:"Beta tests coming soon!",cdBetaS:"24 December 2026, 12:00",cdStartT:"Grand server launch!",cdStartS:"1 January 2027",cdLiveT:"The server is open!",cdLiveS:"Join now: mcunderground.pl",cdDays:"Days",cdHours:"Hours",cdMins:"Minutes",cdSecs:"Seconds",badgeNew:"NEW",cardShop:"Shop & ranks",cardShopSub:"Support the server and grab bonuses",cardUpdSub:"What's new on the server",cardModeSub:"The dark purple abyss awaits. Build, trade and survive!",copyIp:"click to copy the IP",copied:"IP copied!",startBadge:"LAUNCH 01.01.2027",cardStart:"Grand server launch!",cardStartSub:"Beta tests 24–27 Dec 2026 — join and test it first.",navUpdates:"Updates",navStart:"Home",navShop:"Shop",navRules:"Rules",navStats:"Statistics",players:"players online",selected:"Selected language",lang:"Language"},
+    ru:{cdBetaT:"Бета-тест уже скоро!",cdBetaS:"24 декабря 2026, 12:00",cdStartT:"Великий старт сервера!",cdStartS:"1 января 2027",cdLiveT:"Сервер открыт!",cdLiveS:"Заходи сейчас: mcunderground.pl",cdDays:"Дней",cdHours:"Часов",cdMins:"Минут",cdSecs:"Секунд",badgeNew:"НОВОЕ",cardShop:"Магазин и ранги",cardShopSub:"Поддержи сервер и получай бонусы",cardUpdSub:"Что нового на сервере",cardModeSub:"Тёмная фиолетовая бездна ждёт. Строй, торгуй и выживай!",copyIp:"нажми, чтобы скопировать IP",copied:"IP скопирован!",startBadge:"СТАРТ 01.01.2027",cardStart:"Великий старт сервера!",cardStartSub:"Бета-тест 24–27 декабря 2026 — заходи первым.",navUpdates:"Обновления",navStart:"Главная",navShop:"Магазин",navRules:"Правила",navStats:"Статистика",players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык"},
+    de:{cdBetaT:"Beta-Tests kommen bald!",cdBetaS:"24. Dezember 2026, 12:00 Uhr",cdStartT:"Großer Serverstart!",cdStartS:"1. Januar 2027",cdLiveT:"Der Server ist offen!",cdLiveS:"Jetzt joinen: mcunderground.pl",cdDays:"Tage",cdHours:"Stunden",cdMins:"Minuten",cdSecs:"Sekunden",badgeNew:"NEU",cardShop:"Shop & Ränge",cardShopSub:"Unterstütze den Server und hol dir Boni",cardUpdSub:"Neuigkeiten vom Server",cardModeSub:"Der dunkle lila Abgrund wartet. Bauen, handeln, überleben!",copyIp:"klicken, um die IP zu kopieren",copied:"IP kopiert!",startBadge:"START 01.01.2027",cardStart:"Großer Serverstart!",cardStartSub:"Beta-Tests 24.–27. Dez. 2026 — sei als Erster dabei.",navUpdates:"Updates",navStart:"Start",navShop:"Shop",navRules:"Regeln",navStats:"Statistiken",players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache"},
+    es:{cdBetaT:"¡La beta llega pronto!",cdBetaS:"24 de diciembre de 2026, 12:00",cdStartT:"¡Gran lanzamiento!",cdStartS:"1 de enero de 2027",cdLiveT:"¡El servidor está abierto!",cdLiveS:"Únete ahora: mcunderground.pl",cdDays:"Días",cdHours:"Horas",cdMins:"Minutos",cdSecs:"Segundos",badgeNew:"NUEVO",cardShop:"Tienda y rangos",cardShopSub:"Apoya el servidor y consigue bonos",cardUpdSub:"Novedades del servidor",cardModeSub:"El abismo morado oscuro te espera. ¡Construye, comercia y sobrevive!",copyIp:"haz clic para copiar la IP",copied:"¡IP copiada!",startBadge:"INICIO 01.01.2027",cardStart:"¡Gran lanzamiento!",cardStartSub:"Beta del 24 al 27 de dic. de 2026 — entra el primero.",navUpdates:"Actualizaciones",navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma"},
+    it:{cdBetaT:"La beta arriva presto!",cdBetaS:"24 dicembre 2026, 12:00",cdStartT:"Grande lancio del server!",cdStartS:"1 gennaio 2027",cdLiveT:"Il server è aperto!",cdLiveS:"Entra ora: mcunderground.pl",cdDays:"Giorni",cdHours:"Ore",cdMins:"Minuti",cdSecs:"Secondi",badgeNew:"NUOVO",cardShop:"Negozio e ranghi",cardShopSub:"Sostieni il server e prendi i bonus",cardUpdSub:"Novità sul server",cardModeSub:"L'abisso viola oscuro ti aspetta. Costruisci, commercia e sopravvivi!",copyIp:"clicca per copiare l'IP",copied:"IP copiato!",startBadge:"LANCIO 01.01.2027",cardStart:"Grande lancio del server!",cardStartSub:"Beta 24–27 dic 2026 — entra per primo.",navUpdates:"Aggiornamenti",navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua"}
   };
   var playerCount = 0; /* TODO: prawdziwa liczba graczy / API serwera */
   var lang = "pl";
@@ -217,6 +249,7 @@
     langMenu.setAttribute("aria-label", t("lang"));
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.dataset.i18n); });
+    if(window.__tickCd) window.__tickCd();
   }
   function showToast(){
     var cur = LANGS.filter(function(l){return l.code===lang;})[0] || LANGS[0];
@@ -257,6 +290,25 @@
       navigator.clipboard.writeText("mcunderground.pl").then(done).catch(done);
     } else done();
   });
+  function tickCountdown(){
+    var now=new Date();
+    var beta=new Date(2026,11,24,12,0,0), launch=new Date(2027,0,1,0,0,0);
+    var target, title, sub;
+    if(now<beta){target=beta;title=t("cdBetaT");sub=t("cdBetaS");}
+    else if(now<launch){target=launch;title=t("cdStartT");sub=t("cdStartS");}
+    else{target=now;title=t("cdLiveT");sub=t("cdLiveS");}
+    var diff=Math.max(0,target-now);
+    var d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,sec=Math.floor(diff/1000)%60;
+    function pad(n){return (n<10?"0":"")+n;}
+    document.getElementById("cdTitle").textContent=title;
+    document.getElementById("cdSub").textContent=sub;
+    document.getElementById("cdD").textContent=d;
+    document.getElementById("cdH").textContent=pad(h);
+    document.getElementById("cdM").textContent=pad(m);
+    document.getElementById("cdS").textContent=pad(sec);
+  }
+  window.__tickCd=tickCountdown;
+  tickCountdown(); setInterval(tickCountdown,1000);
   render();
 })();
 </script>
