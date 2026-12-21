@@ -134,77 +134,6 @@
   .logo{width:44px;height:44px}
   .players,.main-nav,.lang-wrap{height:44px}
 
-  /* ===== Karty strony głównej ===== */
-  .cards{
-    position:relative;z-index:1;
-    max-width:1240px;margin:2.2rem auto 3rem;padding:0 clamp(1rem,3vw,2rem);
-    display:grid;grid-template-columns:1.15fr .85fr;gap:1.1rem;
-  }
-  .cards-left{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
-  .card{
-    position:relative;overflow:hidden;border-radius:18px;color:#fff;
-    text-decoration:none;display:block;
-    border:1px solid rgba(216,180,254,.35);
-    box-shadow:0 22px 48px rgba(0,0,0,.55);
-    transition:transform .3s,box-shadow .3s;
-  }
-  .card:hover{transform:translateY(-4px);box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 34px rgba(168,85,247,.35)}
-  .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
-    background-image:linear-gradient(45deg,rgba(255,255,255,.5) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.5) 75%);
-    background-size:34px 34px;background-position:0 0,17px 17px;}
-  .card-small{min-height:168px;padding:1.5rem;display:flex;flex-direction:column;justify-content:center}
-  .card-shop{background:linear-gradient(140deg,#7c3aed,#4c1d95 70%)}
-  .card-updates{background:linear-gradient(140deg,#16a34a,#14532d 75%)}
-  .card h2{margin:0;font-size:clamp(24px,3vw,36px);font-weight:900;letter-spacing:.02em;text-transform:uppercase;line-height:1.12;text-shadow:0 3px 12px rgba(0,0,0,.45)}
-  .card .sub{margin-top:.45rem;font-weight:600;color:rgba(255,255,255,.88)}
-  .badge-new{
-    position:absolute;top:14px;left:14px;z-index:2;
-    background:#dc2626;color:#fff;font-weight:900;font-size:13px;letter-spacing:.06em;
-    padding:.22rem .55rem;border-radius:6px;transform:rotate(-8deg);
-    box-shadow:0 6px 16px rgba(0,0,0,.45);
-  }
-  .card-mode{
-    grid-column:1/-1;min-height:330px;padding:2rem;
-    background:linear-gradient(150deg,rgba(88,28,135,.92),rgba(24,6,54,.96) 72%);
-    display:flex;flex-direction:column;justify-content:flex-end;gap:.6rem;
-  }
-  .card-mode .mode-small{font-weight:700;color:#d8b4fe;letter-spacing:.08em;text-transform:uppercase}
-  .card-mode h2{font-size:clamp(38px,5.5vw,64px)}
-  .ip-btn{
-    align-self:flex-start;margin-top:.7rem;cursor:pointer;border:0;z-index:2;
-    display:flex;align-items:center;gap:.6rem;
-    padding:.85rem 1.3rem;border-radius:13px;color:#fff;
-    background:linear-gradient(135deg,#a855f7,#6d28d9);
-    font:800 17px system-ui,sans-serif;
-    box-shadow:0 14px 32px rgba(147,51,234,.5),inset 0 1px 0 rgba(255,255,255,.4);
-    transition:transform .25s,filter .25s;
-  }
-  .ip-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-  .ip-btn small{font-weight:600;opacity:.85;font-size:13px}
-  .card-start{
-    min-height:100%;padding:2rem;
-    background:linear-gradient(165deg,rgba(30,10,70,.55),rgba(8,2,24,.88)),
-      radial-gradient(90% 70% at 70% 20%,rgba(168,85,247,.5),transparent 60%);
-    display:flex;flex-direction:column;justify-content:flex-end;gap:.6rem;
-  }
-  .start-badge{
-    position:absolute;top:18px;left:18px;z-index:2;
-    background:#f59e0b;color:#1c1005;font-weight:900;letter-spacing:.04em;
-    padding:.5rem .85rem;border-radius:8px;font-size:15px;
-    box-shadow:0 10px 24px rgba(0,0,0,.45);
-  }
-  .card-start h2{font-size:clamp(34px,4.6vw,56px)}
-  .card-start .sub{font-size:17px}
-  @media (max-width:900px){
-    .cards{grid-template-columns:1fr}
-    .card-start{min-height:300px;order:-1}
-  }
-  .badge-nav{
-    margin-left:.45rem;background:#dc2626;color:#fff;
-    font-size:10px;font-weight:900;letter-spacing:.05em;
-    padding:.14rem .38rem;border-radius:5px;transform:rotate(-6deg);
-    box-shadow:0 4px 10px rgba(0,0,0,.45);align-self:flex-start;margin-top:-8px;
-  }
   @media (max-width:560px){
     .cards-left{grid-template-columns:1fr}
     .card-small{min-height:130px}
@@ -240,30 +169,6 @@
       <div class="lang-menu" id="langMenu" role="listbox" aria-label="Język / Language"></div>
     </div>
   </header>
-  <main class="cards">
-    <div class="cards-left">
-      <a class="card card-small card-shop" href="sklep.html">
-        <h2 data-i18n="cardShop">Sklep i rangi</h2>
-        <div class="sub" data-i18n="cardShopSub">Wspieraj serwer i zgarniaj bonusy</div>
-      </a>
-      <a class="card card-small card-updates" href="aktualizacje.html">
-        <span class="badge-new">NEW</span>
-        <h2 data-i18n="navUpdates">Aktualizacje</h2>
-        <div class="sub" data-i18n="cardUpdSub">Co nowego na serwerze</div>
-      </a>
-      <section class="card card-mode">
-        <div class="mode-small">Survival + Ekonomia</div>
-        <h2>UNDERGROUND</h2>
-        <div class="sub" data-i18n="cardModeSub">Mroczna, fioletowa otchłań czeka. Zbuduj, handluj i przetrwaj!</div>
-        <button class="ip-btn" id="ipBtn" type="button">📋 mcunderground.pl <small data-i18n="copyIp">kliknij, aby skopiować IP</small></button>
-      </section>
-    </div>
-    <a class="card card-start" href="aktualizacje.html">
-      <span class="start-badge" data-i18n="startBadge">START 01.01.2027</span>
-      <h2 data-i18n="cardStart">Wielki start serwera!</h2>
-      <div class="sub" data-i18n="cardStartSub">Beta testy 24–27 grudnia 2026 — dołącz i przetestuj jako pierwszy.</div>
-    </a>
-  </main>
   <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
