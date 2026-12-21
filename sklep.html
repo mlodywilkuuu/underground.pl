@@ -134,7 +134,7 @@
   .logo{width:44px;height:44px}
   .players,.main-nav,.lang-wrap{height:44px}
   .badge-nav{
-    margin-left:.45rem;background:#dc2626;color:#fff;
+    margin-left:.55rem;background:#dc2626;color:#fff;
     font-size:10px;font-weight:900;letter-spacing:.05em;
     padding:.14rem .38rem;border-radius:5px;transform:rotate(-6deg);
     box-shadow:0 4px 10px rgba(0,0,0,.45);align-self:flex-start;margin-top:-8px;
@@ -162,7 +162,7 @@
       <a data-nav="start" href="index.html"><span data-i18n="navStart">Start</span></a>
       <a data-nav="shop" href="sklep.html" class="active"><span data-i18n="navShop">Sklep</span></a>
       <a data-nav="rules" href="regulamin.html"><span data-i18n="navRules">Regulamin</span></a>
-      <a data-nav="stats" href="statystyki.html"><span data-i18n="navStats">Statystyki</span><span class="badge-nav">NEW</span></a>
+      <a data-nav="stats" href="statystyki.html"><span data-i18n="navStats">Statystyki</span><span class="badge-nav" data-i18n="badgeNew">NOWE</span></a>
       <a data-nav="patch" href="aktualizacje.html"><span data-i18n="navUpdates">Aktualizacje</span></a>
     </nav>
     <div class="lang-wrap" id="langWrap">
@@ -184,12 +184,12 @@
     {code:"de",name:"Deutsch"},{code:"es",name:"Español"},{code:"it",name:"Italiano"}
   ];
   var STR = {
-    pl:{navUpdates:"Aktualizacje",navStart:"Start",navShop:"Sklep",navRules:"Regulamin",navStats:"Statystyki",players:"graczy online",selected:"Wybrany język",lang:"Język"},
-    en:{navUpdates:"Updates",navStart:"Home",navShop:"Shop",navRules:"Rules",navStats:"Statistics",players:"players online",selected:"Selected language",lang:"Language"},
-    ru:{navUpdates:"Обновления",navStart:"Главная",navShop:"Магазин",navRules:"Правила",navStats:"Статистика",players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык"},
-    de:{navUpdates:"Updates",navStart:"Start",navShop:"Shop",navRules:"Regeln",navStats:"Statistiken",players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache"},
-    es:{navUpdates:"Actualizaciones",navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma"},
-    it:{navUpdates:"Aggiornamenti",navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua"}
+    pl:{badgeNew:"NOWE",navUpdates:"Aktualizacje",navStart:"Start",navShop:"Sklep",navRules:"Regulamin",navStats:"Statystyki",players:"graczy online",selected:"Wybrany język",lang:"Język"},
+    en:{badgeNew:"NEW",navUpdates:"Updates",navStart:"Home",navShop:"Shop",navRules:"Rules",navStats:"Statistics",players:"players online",selected:"Selected language",lang:"Language"},
+    ru:{badgeNew:"НОВОЕ",navUpdates:"Обновления",navStart:"Главная",navShop:"Магазин",navRules:"Правила",navStats:"Статистика",players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык"},
+    de:{badgeNew:"NEU",navUpdates:"Updates",navStart:"Start",navShop:"Shop",navRules:"Regeln",navStats:"Statistiken",players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache"},
+    es:{badgeNew:"NUEVO",navUpdates:"Actualizaciones",navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma"},
+    it:{badgeNew:"NUOVO",navUpdates:"Aggiornamenti",navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua"}
   };
   var playerCount = 0; /* TODO: prawdziwa liczba graczy / API serwera */
   var lang = "pl";
