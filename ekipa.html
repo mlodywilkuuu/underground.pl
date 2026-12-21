@@ -284,6 +284,13 @@
   .rank-admin h2,.rank-admin .member .role{color:#f87171}
   .rank-mod h2,.rank-mod .member .role{color:#4ade80}
   .rank-helper h2,.rank-helper .member .role{color:#facc15}
+
+  /* Ekipa w siatce, nie w jednej linii */
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:3.2rem 1.6rem;max-width:980px;margin:0 auto}
+  .team-grid .member{padding-top:.5rem}
+  .team-grid .member:nth-child(even){transform:translateY(26px)}
+  .team-grid .member:nth-child(even):hover{transform:translateY(18px)}
+  @media (max-width:560px){.team-grid{grid-template-columns:repeat(2,1fr)}.team-grid .member:nth-child(even){transform:none}}
 </style>
 </head>
 <body>
@@ -331,16 +338,18 @@
   <main class="team">
     <h1>Nasza Ekipa</h1>
     <p class="team-sub">Ludzie, którzy trzymają UNDERGROUND w ryzach.</p>
-    <section class="rank rank-owner"><h2>Właściciel</h2><div class="members"><div class="member"><img src="https://mc-heads.net/body/Kadisz_/190" alt="Kadisz_" onerror="this.onerror=null;this.src='https://mc-heads.net/body/MHF_Steve/190'"><div class="nick">Kadisz_</div><div class="role">Właściciel</div></div></div></section>
-    <section class="rank rank-tech"><h2>Technik</h2><div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role">Technik</div></div></div></section>
-    <section class="rank rank-admin"><h2>Senior Administrator</h2><div class="members"><div class="member"><img src="https://mc-heads.net/body/Gaszeciejakpeta/190" alt="Gaszeciejakpeta" onerror="this.onerror=null;this.src='https://mc-heads.net/body/MHF_Steve/190'"><div class="nick">Gaszeciejakpeta</div><div class="role">Senior Administrator</div></div></div></section>
-    <section class="rank rank-admin"><h2>Administrator</h2><div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role">Administrator</div></div></div></section>
-    <section class="rank rank-mod"><h2>Senior Moderator</h2><div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role">Senior Moderator</div></div></div></section>
-    <section class="rank rank-mod"><h2>Moderator</h2><div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role">Moderator</div></div></div></section>
-    <section class="rank rank-mod"><h2>Junior Moderator</h2><div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role">Junior Moderator</div></div></div></section>
-    <section class="rank rank-helper"><h2>Senior Helper</h2><div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role">Senior Helper</div></div></div></section>
-    <section class="rank rank-helper"><h2>Helper</h2><div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role">Helper</div></div></div></section>
-    <section class="rank rank-helper"><h2>Junior Helper</h2><div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role">Junior Helper</div></div></div></section>
+    <div class="team-grid">
+      <div class="members"><div class="member"><img src="https://mc-heads.net/body/Kadisz_/190" alt="Kadisz_" onerror="this.onerror=null;this.src='https://mc-heads.net/body/MHF_Steve/190'"><div class="nick">Kadisz_</div><div class="role" style="color:#fbbf24">Właściciel</div></div>
+      <div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role" style="color:#38bdf8">Technik</div></div>
+      <div class="members"><div class="member"><img src="https://mc-heads.net/body/Gaszeciejakpeta/190" alt="Gaszeciejakpeta" onerror="this.onerror=null;this.src='https://mc-heads.net/body/MHF_Steve/190'"><div class="nick">Gaszeciejakpeta</div><div class="role" style="color:#f87171">Senior Administrator</div></div>
+      <div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role" style="color:#f87171">Administrator</div></div>
+      <div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role" style="color:#4ade80">Senior Moderator</div></div>
+      <div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role" style="color:#4ade80">Moderator</div></div>
+      <div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role" style="color:#4ade80">Junior Moderator</div></div>
+      <div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role" style="color:#facc15">Senior Helper</div></div>
+      <div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role" style="color:#facc15">Helper</div></div>
+      <div class="members"><div class="member empty"><img src="https://mc-heads.net/body/MHF_Steve/150" alt=""><div class="nick">Wolne miejsce</div><div class="role" style="color:#facc15">Junior Helper</div></div>
+    </div>
   </main>
   <div class="toast" id="toast" role="status"></div>
 <script>
