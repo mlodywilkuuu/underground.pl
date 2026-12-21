@@ -677,5 +677,6 @@ goPay(cur.id);
   render();
 })();
 </script>
+<script id="hideOnScroll">var _y=0;addEventListener('scroll',function(){var h=document.querySelector('header');if(!h)return;h.style.transition='transform .3s,opacity .3s';if(scrollY>_y&&scrollY>120){h.style.transform='translateY(-120%)';h.style.opacity='0';}else{h.style.transform='';h.style.opacity='1';}_y=scrollY;});</script>
 </body>
 </html>
