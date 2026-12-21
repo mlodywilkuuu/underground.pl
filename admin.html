@@ -333,7 +333,7 @@
 <button onclick="saveShop()" style="padding:.8rem 1.6rem;border:0;border-radius:8px;background:#7c3aed;color:#fff;font-weight:900;cursor:pointer">Zapisz ceny</button>
 </div></main>
 <script>
-var API='https://underground-cms.mlodywilkuu.workers.dev',pass='';
+var API='https://panel.mlodywilkuu.workers.dev',pass='';
 function H(){return{'Content-Type':'application/json','Authorization':'Bearer '+pass}}
 async function login(){pass=document.getElementById('pw').value;var r=await fetch(API+'/api/login',{method:'POST',headers:H(),body:JSON.stringify({user:document.getElementById('u').value,pass:pass})});
 if(r.ok){document.getElementById('loginBox').style.display='none';document.getElementById('panel').style.display='block';load();}else document.getElementById('err').textContent='Zły login lub hasło';}

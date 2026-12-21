@@ -326,7 +326,7 @@
 <section style="position:relative;z-index:1;max-width:900px;margin:0 auto;padding:1rem 1.2rem 3rem">
 <h2 style="text-align:center;color:#fff;font-size:2rem;text-shadow:0 4px 20px rgba(0,0,0,.9)" data-i18n="news">Aktualności</h2>
 <div id="articles"></div></section>
-<script>fetch('https://underground-cms.mlodywilkuu.workers.dev/api/articles').then(function(r){return r.json()}).then(function(a){
+<script>fetch('https://panel.mlodywilkuu.workers.dev/api/articles').then(function(r){return r.json()}).then(function(a){
 document.getElementById('articles').innerHTML=a.map(function(x){return '<article style="background:rgba(20,10,40,.6);border:1px solid rgba(192,132,252,.35);border-radius:14px;padding:1.4rem;margin-bottom:1rem;color:#e9d5ff;backdrop-filter:blur(8px)"><small style="color:#a3e635;font-weight:900">'+x.date+'</small><h3 style="margin:.4rem 0;color:#fff">'+x.title+'</h3><p style="margin:0;line-height:1.6">'+x.content+'</p></article>'}).join('')||'<p style="text-align:center;color:#c4b5fd">Wkrótce pierwsze ogłoszenia.</p>';}).catch(function(){});</script>
 <footer style="position:relative;z-index:1;text-align:center;padding:2rem 1rem;color:#c4b5fd;font-size:.9rem;text-shadow:0 2px 10px rgba(0,0,0,.85)">
   <div style="font-weight:900;color:#fff;letter-spacing:.15em">UNDERGROUND</div>
