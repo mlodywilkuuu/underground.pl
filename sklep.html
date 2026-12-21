@@ -133,6 +133,12 @@
   /* Dosłownie jeden rozmiar: wszystko 44px */
   .logo{width:44px;height:44px}
   .players,.main-nav,.lang-wrap{height:44px}
+  .badge-nav{
+    margin-left:.45rem;background:#dc2626;color:#fff;
+    font-size:10px;font-weight:900;letter-spacing:.05em;
+    padding:.14rem .38rem;border-radius:5px;transform:rotate(-6deg);
+    box-shadow:0 4px 10px rgba(0,0,0,.45);align-self:flex-start;margin-top:-8px;
+  }
   @media (max-width:560px){
     .logo{width:44px;height:44px}
     .players{font-size:15px}
@@ -156,7 +162,7 @@
       <a data-nav="start" href="index.html"><span data-i18n="navStart">Start</span></a>
       <a data-nav="shop" href="sklep.html" class="active"><span data-i18n="navShop">Sklep</span></a>
       <a data-nav="rules" href="regulamin.html"><span data-i18n="navRules">Regulamin</span></a>
-      <a data-nav="stats" href="statystyki.html"><span data-i18n="navStats">Statystyki</span></a>
+      <a data-nav="stats" href="statystyki.html"><span data-i18n="navStats">Statystyki</span><span class="badge-nav">NEW</span></a>
       <a data-nav="patch" href="aktualizacje.html"><span data-i18n="navUpdates">Aktualizacje</span></a>
     </nav>
     <div class="lang-wrap" id="langWrap">
