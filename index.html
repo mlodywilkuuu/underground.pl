@@ -195,6 +195,10 @@
     transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
   }
   .main-nav a:hover::after,.main-nav a.active::after{transform:scaleX(1)}
+
+  /* Przyciski bez tła — samo podkreślenie */
+  .main-nav a::before{display:none !important}
+  .main-nav a,.main-nav a:hover,.main-nav a.active{background:transparent !important;box-shadow:none !important}
 </style>
 </head>
 <body>
@@ -228,17 +232,6 @@
     <a href="#" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.5 2.5 1.6 0 2.7-1.1 2.7-3V3h3.1z"/></svg></a>
     <a href="#" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 5.3A16 16 0 0 0 14.6 4l-.2.4c1.7.4 3.3 1.1 4.8 2A13.8 13.8 0 0 0 12 5.6c-2.5 0-4.9.3-7.2.9 1.5-.9 3.1-1.6 4.8-2L9.4 4a16 16 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4A16.2 16.2 0 0 0 7.4 18.9l.8-1.3c-.8-.3-1.6-.7-2.3-1.1l.6-.4a11.6 11.6 0 0 0 11 0l.6.4c-.7.4-1.5.8-2.3 1.1l.8 1.3a16.2 16.2 0 0 0 4.9-2.5c.4-4.2-.6-7.9-2.9-11.1zM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></a>
   </div>
-  <main class="countdown">
-    <h1 id="cdTitle">Beta testy już wkrótce!</h1>
-    <p class="cd-sub" id="cdSub">24 grudnia 2026, godz. 12:00</p>
-    <div class="cd-boxes">
-      <div class="cd-box"><div class="cd-num" id="cdD">0</div><div class="cd-lab" data-i18n="cdDays">Dni</div></div>
-      <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lab" data-i18n="cdHours">Godzin</div></div>
-      <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lab" data-i18n="cdMins">Minut</div></div>
-      <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lab" data-i18n="cdSecs">Sekund</div></div>
-    </div>
-    <button class="cd-ip" id="ipBtn" type="button">📋 mcunderground.pl <small data-i18n="copyIp">kliknij, aby skopiować IP</small></button>
-  </main>
   <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
@@ -323,6 +316,7 @@
     } else done();
   });
   function tickCountdown(){
+    if(!document.getElementById("cdTitle")) return;
     var now=new Date();
     var beta=new Date(2026,11,24,12,0,0), launch=new Date(2027,0,1,0,0,0);
     var target, title, sub;

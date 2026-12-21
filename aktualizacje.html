@@ -189,6 +189,10 @@
     transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
   }
   .main-nav a:hover::after,.main-nav a.active::after{transform:scaleX(1)}
+
+  /* Przyciski bez tła — samo podkreślenie */
+  .main-nav a::before{display:none !important}
+  .main-nav a,.main-nav a:hover,.main-nav a.active{background:transparent !important;box-shadow:none !important}
 </style>
 </head>
 <body>
