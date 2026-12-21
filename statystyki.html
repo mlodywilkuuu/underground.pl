@@ -329,7 +329,7 @@
       <div class="player-head">
         <img id="playerBody" src="" alt="">
         <div class="nick" id="playerNick"></div>
-        <div class="rank" data-i18n="statsRank">Gracz</div><div id="statsMsg" style="color:#fca5a5;font:700 14px system-ui;margin-top:.4rem"></div>
+        <div class="rank" id="playerRank">Gracz</div><div id="statsMsg" style="color:#fca5a5;font:700 14px system-ui;margin-top:.4rem"></div>
       </div>
       <button id="statsBack" type="button" style="margin-bottom:1.6rem;padding:.7rem 1.3rem;border:1px solid rgba(216,180,254,.45);border-radius:12px;background:rgba(20,8,45,.35);backdrop-filter:blur(12px);color:#e9d5ff;font:800 14px system-ui;cursor:pointer" data-i18n="statsBack">← Szukaj innego gracza</button>
       <div class="grid"><div class="stat"><div class="v" id="stBalance">0 $</div><div class="l" data-i18n="statsBalance">Saldo</div></div><div class="stat"><div class="v" id="stPlaytime">0 h</div><div class="l" data-i18n="statsPlaytime">Czas gry</div></div><div class="stat"><div class="v" id="stKills">0</div><div class="l" data-i18n="statsKills">Zabójstwa</div></div><div class="stat"><div class="v" id="stDeaths">0</div><div class="l" data-i18n="statsDeaths">Śmierci</div></div><div class="stat"><div class="v" id="stKd">0.00</div><div class="l" data-i18n="statsKd">K/D</div></div><div class="stat"><div class="v" id="stMined">0</div><div class="l" data-i18n="statsMined">Wykopane bloki</div></div><div class="stat"><div class="v" id="stPlaced">0</div><div class="l" data-i18n="statsPlaced">Postawione bloki</div></div><div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="statsLevel">Poziom</div></div></div>
@@ -352,6 +352,10 @@
     }).then(function(d){
       if(!d) return;
       document.getElementById("playerNick").textContent=d.nick||nick;
+      var rankEl=document.getElementById("playerRank");
+      var rank=d.rank||"Gracz"; rankEl.textContent=rank;
+      var rankColors={"Właściciel":"#fbbf24","Technik":"#38bdf8","Senior Administrator":"#f87171","Administrator":"#f87171","Senior Moderator":"#4ade80","Moderator":"#4ade80","Junior Moderator":"#4ade80","Senior Helper":"#facc15","Helper":"#facc15","Junior Helper":"#facc15","VIP":"#c084fc","SVIP":"#e879f9"};
+      rankEl.style.color=rankColors[rank]||"#c4b5fd";
       document.getElementById("stBalance").textContent=(Math.round((d.balance||0)*100)/100).toLocaleString("pl-PL")+" $";
       var sec=d.playtimeSeconds||0, h=Math.floor(sec/3600), m=Math.floor(sec%3600/60);
       document.getElementById("stPlaytime").textContent=h>0?h+" h "+m+" min":m+" min";
