@@ -443,5 +443,6 @@ window._arts=a.slice(0,3);document.getElementById('articles').innerHTML=window._
   render();
 })();
 </script>
+<script>function openArt(i){var x=window._arts[i];document.getElementById('artBox').innerHTML='<button onclick="document.getElementById(\'artModal\').style.display=\'none\'" style="float:right;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer">✕</button>'+(x.image?'<img src="'+x.image+'" style="width:100%;border-radius:12px">':'')+'<h2 style="color:#fff;font-style:italic;text-transform:uppercase">'+x.title+'</h2><p><b>'+(x.author||'')+'</b> · '+x.date+' · '+(x.rank||'')+' · ✔ '+(x.tag||'')+'</p><div style="line-height:1.7">'+x.content+'</div>';document.getElementById('artModal').style.display='flex';}</script>
 </body>
 </html>
