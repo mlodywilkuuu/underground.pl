@@ -509,7 +509,7 @@
           
           '<h2>'+p.name+'</h2><div class="badges"><span class="b-new">Nowość</span><span class="b-rank">'+(curDur==="30d"?x.dur:x.durEd)+'</span></div><ul>'+
           x.perks[p.id].map(function(v){return '<li>'+v+'</li>';}).join("")+
-          '</ul><div class="price-row"><div><small>Koszt usługi:</small><div class="price">'+(curDur==="30d"?p.price30:p.priceEd)+'zł</div></div>'+
+          '</ul><div class="price-row"><div><small>Koszt usługi:</small><div class="price">'+(curDur==="30d"?p.price30:p.priceEd)+'zł '+(p.old30?'<s style="font-size:1.1rem;color:#c4b5fd">'+(curDur==="30d"?p.old30:p.oldEd)+'zł</s> <span style="font-size:1rem;color:#a3e635;font-weight:900">'+p.off+' z kodem START</span>':'')+'</div></div>'+
           '<button class="buy" type="button" data-buy="'+p.id+'">Dodaj do koszyka ›</button></div></div></div>';
       }).join("");
       Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"),function(b){
