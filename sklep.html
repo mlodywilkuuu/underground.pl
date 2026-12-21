@@ -243,6 +243,64 @@
   .nav-menu a{justify-content:center;text-align:center}
   .lang-menu{transition:opacity .35s ease .2s,transform .35s cubic-bezier(.2,.9,.3,1.25) .2s,visibility 0s linear .55s !important;visibility:hidden}
   .lang-wrap.open .lang-menu{transition-delay:0s,0s,0s !important;visibility:visible}
+
+  /* Sklep */
+  .shop{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:104px 1.4rem 4.5rem;text-align:center}
+  .shop h1{margin:0 0 .6rem;font-size:clamp(36px,6vw,58px);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 5px 28px rgba(0,0,0,.85)}
+  .shop .sub{margin:0 auto 2.4rem;color:#e9d5ff;font-size:17px;max-width:620px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;align-items:stretch}
+  @media(max-width:860px){.plans{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+  .plan{position:relative;display:flex;flex-direction:column;padding:2rem 1.5rem 1.6rem;border-radius:22px;text-align:center;
+    background:linear-gradient(165deg,rgba(59,22,122,.45),rgba(14,5,36,.62));border:1px solid rgba(216,180,254,.35);
+    backdrop-filter:blur(14px);box-shadow:0 22px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s,box-shadow .25s}
+  .plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 34px rgba(168,85,247,.35)}
+  .plan.hot{border-color:rgba(232,121,249,.65);box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 40px rgba(217,70,239,.35)}
+  .plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);padding:.32rem 1rem;border-radius:999px;
+    background:linear-gradient(135deg,#e879f9,#9333ea);color:#fff;font:900 12px system-ui;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 24px rgba(147,51,234,.55)}
+  .plan .icon{font-size:44px;line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+  .plan h2{margin:.7rem 0 .2rem;font-size:30px;font-weight:900;letter-spacing:.06em}
+  .plan.vip h2{color:#c084fc}.plan.svip h2{color:#e879f9}.plan.legend h2{color:#fbbf24}
+  .plan .dur{color:#d8b4fe;font:700 13px system-ui;letter-spacing:.14em;text-transform:uppercase}
+  .plan .price{margin:1rem 0 .2rem;font-size:42px;font-weight:900;color:#fff;text-shadow:0 0 24px rgba(168,85,247,.55)}
+  .plan .price small{font-size:18px;color:#d8b4fe}
+  .plan ul{list-style:none;margin:1.2rem 0 1.6rem;padding:0;text-align:left;display:grid;gap:.55rem;color:#ede9fe;font-size:14.5px}
+  .plan ul li{display:flex;gap:.55rem;align-items:flex-start}
+  .plan ul li::before{content:"✓";color:#4ade80;font-weight:900}
+  .buy{margin-top:auto;padding:1rem;border:0;border-radius:14px;cursor:pointer;color:#fff;width:100%;
+    background:linear-gradient(135deg,#a855f7,#6d28d9);font:900 16px system-ui;letter-spacing:.05em;text-transform:uppercase;
+    box-shadow:0 14px 32px rgba(147,51,234,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s,filter .2s}
+  .buy:hover{transform:translateY(-2px);filter:brightness(1.14)}
+  .plan.svip .buy{background:linear-gradient(135deg,#e879f9,#9333ea)}
+  .plan.legend .buy{background:linear-gradient(135deg,#f59e0b,#b45309)}
+  .shop .note{margin-top:2rem;color:#c4b5fd;font-size:13.5px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+  /* Okno płatności */
+  .pay-overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:1rem;
+    background:rgba(5,2,16,.72);backdrop-filter:blur(8px)}
+  .pay-overlay.open{display:flex}
+  .pay{width:min(440px,100%);border-radius:24px;padding:1.8rem 1.7rem 1.5rem;text-align:left;color:#ede9fe;
+    background:linear-gradient(165deg,rgba(76,29,149,.92),rgba(24,8,54,.96));border:1px solid rgba(216,180,254,.45);
+    box-shadow:0 34px 80px rgba(0,0,0,.75),0 0 44px rgba(168,85,247,.35);animation:paypop .35s cubic-bezier(.2,.9,.3,1.25)}
+  @keyframes paypop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  .pay-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+  .pay h3{margin:0;font-size:22px;font-weight:900;color:#fff}
+  .pay .pay-sub{margin:.3rem 0 0;color:#d8b4fe;font-size:13.5px}
+  .pay-x{border:0;background:rgba(255,255,255,.1);color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:16px;flex:none}
+  .pay-x:hover{background:rgba(255,255,255,.2)}
+  .pay-row{display:flex;justify-content:space-between;align-items:center;margin:1.3rem 0;padding:1rem 1.1rem;border-radius:16px;
+    background:rgba(10,3,28,.5);border:1px solid rgba(216,180,254,.3)}
+  .pay-row .pname{font-weight:900;font-size:18px;color:#fff}
+  .pay-row .pdur{color:#c4b5fd;font-size:12.5px;margin-top:.15rem}
+  .pay-row .pprice{font-weight:900;font-size:24px;color:#fff;white-space:nowrap}
+  .pay label{display:block;font:800 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#d8b4fe;margin:0 0 .5rem}
+  .pay input{width:100%;box-sizing:border-box;padding:.95rem 1.1rem;border-radius:14px;border:1px solid rgba(216,180,254,.45);
+    background:rgba(10,3,28,.55);color:#fff;font:700 16px system-ui;outline:none;text-align:center}
+  .pay input:focus{border-color:#c084fc;box-shadow:0 0 0 3px rgba(168,85,247,.35)}
+  .pay .methods{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.1rem 0 0}
+  .pay .methods span{padding:.42rem .8rem;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(216,180,254,.3);
+    font:800 12.5px system-ui;color:#ede9fe}
+  .pay .go{margin-top:1.4rem}
+  .pay .secure{margin:.9rem 0 0;text-align:center;color:#c4b5fd;font-size:12.5px}
+  .pay .err{display:none;margin:.7rem 0 0;color:#fca5a5;font:700 13px system-ui;text-align:center}
 </style>
 </head>
 <body>
@@ -288,10 +346,142 @@
     <a href="#" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.5 2.5 1.6 0 2.7-1.1 2.7-3V3h3.1z"/></svg></a>
     <a href="#" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 5.3A16 16 0 0 0 14.6 4l-.2.4c1.7.4 3.3 1.1 4.8 2A13.8 13.8 0 0 0 12 5.6c-2.5 0-4.9.3-7.2.9 1.5-.9 3.1-1.6 4.8-2L9.4 4a16 16 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4A16.2 16.2 0 0 0 7.4 18.9l.8-1.3c-.8-.3-1.6-.7-2.3-1.1l.6-.4a11.6 11.6 0 0 0 11 0l.6.4c-.7.4-1.5.8-2.3 1.1l.8 1.3a16.2 16.2 0 0 0 4.9-2.5c.4-4.2-.6-7.9-2.9-11.1zM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></a>
   </div>
-  <main style="position:relative;z-index:1;max-width:900px;margin:8vh auto;padding:0 1.2rem;text-align:center">
-    <h1 style="margin:0 0 .8rem;font-size:clamp(34px,6vw,56px);font-weight:900;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.8)">🛒 Sklep</h1>
-    <p style="margin:0;font-size:18px;color:#e9d5ff;text-shadow:0 2px 10px rgba(0,0,0,.85)">Sklep pojawi się wkrótce.</p>
+  <main class="shop">
+    <h1 id="shopTitle">Sklep</h1>
+    <p class="sub" id="shopSub"></p>
+    <div class="plans" id="plans"></div>
+    <p class="note" id="shopNote"></p>
   </main>
+  <div class="pay-overlay" id="payOverlay" role="dialog" aria-modal="true">
+    <div class="pay">
+      <div class="pay-head">
+        <div><h3 id="payTitle"></h3><p class="pay-sub" id="paySub"></p></div>
+        <button class="pay-x" id="payClose" type="button" aria-label="Zamknij">✕</button>
+      </div>
+      <div class="pay-row"><div><div class="pname" id="payName"></div><div class="pdur" id="payDur"></div></div><div class="pprice" id="payPrice"></div></div>
+      <label for="payNick" id="payNickLabel"></label>
+      <input id="payNick" type="text" maxlength="16" autocomplete="off">
+      <div class="methods"><span>BLIK</span><span id="mCard"></span><span>paysafecard</span><span id="mTransfer"></span></div>
+      <p class="err" id="payErr"></p>
+      <button class="buy go" id="payGo" type="button"></button>
+      <p class="secure" id="paySecure"></p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    // Link do sklepu VIshop - podmienic po zalozeniu konta:
+    var VISHOP_URL = "";
+    var PRODUCTS=[
+      {id:"vip",cls:"vip",icon:"⭐",name:"VIP",price:"14,99",hot:false},
+      {id:"svip",cls:"svip",icon:"💎",name:"SVIP",price:"29,99",hot:true},
+      {id:"legend",cls:"legend",icon:"👑",name:"LEGENDA",price:"49,99",hot:false}
+    ];
+    var T={
+      pl:{title:"Sklep",sub:"Wybierz rangę i wspieraj serwer. Zakup aktywuje się automatycznie po płatności.",dur:"30 dni",buy:"Kup teraz",hot:"Najpopularniejsza",
+        note:"Płatności obsługuje VIshop. Ranga nadawana jest automatycznie na podany nick.",
+        perks:{vip:["Kolorowy prefix VIP na czacie","3 dodatkowe domy (/sethome)","Dostęp do /kit vip","Priorytet wejścia na serwer"],
+               svip:["Wszystko z rangi VIP","Kolorowy prefix SVIP","6 dodatkowych domów","Dostęp do /kit svip","Efekty cząsteczkowe"],
+               legend:["Wszystko z rangi SVIP","Złoty prefix LEGENDA","10 dodatkowych domów","Dostęp do /kit legenda","Unikalny efekt wejścia"]},
+        payTitle:"Finalizacja zakupu",paySub:"Sprawdź dane i przejdź do bezpiecznej płatności.",nick:"Twój nick w grze",nickPh:"np. Gaszeciejakpeta",
+        card:"Karta",transfer:"Przelew",go:"Przejdź do płatności",secure:"🔒 Bezpieczna płatność przez VIshop · aktywacja automatyczna",
+        errNick:"Wpisz swój nick w grze.",soon:"Sklep startuje wkrótce — płatności będą dostępne na starcie serwera."},
+      en:{title:"Shop",sub:"Pick a rank and support the server. Your purchase activates automatically after payment.",dur:"30 days",buy:"Buy now",hot:"Most popular",
+        note:"Payments are handled by VIshop. The rank is granted automatically to the given nickname.",
+        perks:{vip:["Coloured VIP prefix in chat","3 extra homes (/sethome)","Access to /kit vip","Priority server entry"],
+               svip:["Everything from VIP","Coloured SVIP prefix","6 extra homes","Access to /kit svip","Particle effects"],
+               legend:["Everything from SVIP","Golden LEGEND prefix","10 extra homes","Access to /kit legend","Unique join effect"]},
+        payTitle:"Checkout",paySub:"Check the details and continue to secure payment.",nick:"Your in-game nickname",nickPh:"e.g. Gaszeciejakpeta",
+        card:"Card",transfer:"Bank transfer",go:"Continue to payment",secure:"🔒 Secure payment via VIshop · automatic activation",
+        errNick:"Enter your in-game nickname.",soon:"The shop launches soon — payments will be available at server launch."},
+      ru:{title:"Магазин",sub:"Выберите ранг и поддержите сервер. Покупка активируется автоматически после оплаты.",dur:"30 дней",buy:"Купить",hot:"Популярный",
+        note:"Платежи обрабатывает VIshop. Ранг выдаётся автоматически на указанный ник.",
+        perks:{vip:["Цветной префикс VIP в чате","3 дополнительных дома","Доступ к /kit vip","Приоритетный вход"],
+               svip:["Всё из VIP","Цветной префикс SVIP","6 дополнительных домов","Доступ к /kit svip","Эффекты частиц"],
+               legend:["Всё из SVIP","Золотой префикс LEGEND","10 дополнительных домов","Доступ к /kit legend","Уникальный эффект входа"]},
+        payTitle:"Оформление покупки",paySub:"Проверьте данные и перейдите к безопасной оплате.",nick:"Ваш ник в игре",nickPh:"например Gaszeciejakpeta",
+        card:"Карта",transfer:"Перевод",go:"Перейти к оплате",secure:"🔒 Безопасная оплата через VIshop · автоактивация",
+        errNick:"Введите свой ник в игре.",soon:"Магазин скоро откроется."},
+      de:{title:"Shop",sub:"Wähle einen Rang und unterstütze den Server. Der Kauf wird nach der Zahlung automatisch aktiviert.",dur:"30 Tage",buy:"Jetzt kaufen",hot:"Beliebteste",
+        note:"Zahlungen laufen über VIshop. Der Rang wird automatisch vergeben.",
+        perks:{vip:["Farbiger VIP-Prefix im Chat","3 zusätzliche Homes","Zugriff auf /kit vip","Priorität beim Beitritt"],
+               svip:["Alles aus VIP","Farbiger SVIP-Prefix","6 zusätzliche Homes","Zugriff auf /kit svip","Partikeleffekte"],
+               legend:["Alles aus SVIP","Goldener LEGEND-Prefix","10 zusätzliche Homes","Zugriff auf /kit legend","Einzigartiger Beitrittseffekt"]},
+        payTitle:"Kauf abschließen",paySub:"Prüfe die Daten und weiter zur sicheren Zahlung.",nick:"Dein Nickname im Spiel",nickPh:"z. B. Gaszeciejakpeta",
+        card:"Karte",transfer:"Überweisung",go:"Weiter zur Zahlung",secure:"🔒 Sichere Zahlung über VIshop · automatische Aktivierung",
+        errNick:"Gib deinen Nickname ein.",soon:"Der Shop startet bald."},
+      es:{title:"Tienda",sub:"Elige un rango y apoya el servidor. La compra se activa automáticamente tras el pago.",dur:"30 días",buy:"Comprar ahora",hot:"Más popular",
+        note:"Los pagos los gestiona VIshop. El rango se otorga automáticamente.",
+        perks:{vip:["Prefijo VIP de color en el chat","3 hogares extra","Acceso a /kit vip","Entrada prioritaria"],
+               svip:["Todo lo de VIP","Prefijo SVIP de color","6 hogares extra","Acceso a /kit svip","Efectos de partículas"],
+               legend:["Todo lo de SVIP","Prefijo LEGEND dorado","10 hogares extra","Acceso a /kit legend","Efecto de entrada único"]},
+        payTitle:"Finalizar compra",paySub:"Revisa los datos y continúa al pago seguro.",nick:"Tu nick en el juego",nickPh:"p. ej. Gaszeciejakpeta",
+        card:"Tarjeta",transfer:"Transferencia",go:"Continuar al pago",secure:"🔒 Pago seguro con VIshop · activación automática",
+        errNick:"Escribe tu nick en el juego.",soon:"La tienda abrirá pronto."},
+      it:{title:"Negozio",sub:"Scegli un grado e supporta il server. L'acquisto si attiva automaticamente dopo il pagamento.",dur:"30 giorni",buy:"Acquista ora",hot:"Più popolare",
+        note:"I pagamenti sono gestiti da VIshop. Il grado viene assegnato automaticamente.",
+        perks:{vip:["Prefisso VIP colorato in chat","3 case extra","Accesso a /kit vip","Ingresso prioritario"],
+               svip:["Tutto da VIP","Prefisso SVIP colorato","6 case extra","Accesso a /kit svip","Effetti particellari"],
+               legend:["Tutto da SVIP","Prefisso LEGEND dorato","10 case extra","Accesso a /kit legend","Effetto di ingresso unico"]},
+        payTitle:"Completa l'acquisto",paySub:"Controlla i dati e continua al pagamento sicuro.",nick:"Il tuo nick in gioco",nickPh:"es. Gaszeciejakpeta",
+        card:"Carta",transfer:"Bonifico",go:"Continua al pagamento",secure:"🔒 Pagamento sicuro con VIshop · attivazione automatica",
+        errNick:"Inserisci il tuo nick in gioco.",soon:"Il negozio aprirà presto."}
+    };
+    var cur=null,lastLang=null;
+    function lang(){try{return localStorage.getItem("cave-lang")||"pl";}catch(e){return "pl";}}
+    function t(){return T[lang()]||T.pl;}
+    function render(){
+      var x=t();
+      document.getElementById("shopTitle").textContent=x.title;
+      document.getElementById("shopSub").textContent=x.sub;
+      document.getElementById("shopNote").textContent=x.note;
+      document.getElementById("plans").innerHTML=PRODUCTS.map(function(p){
+        return '<div class="plan '+p.cls+(p.hot?' hot':'')+'">'+(p.hot?'<span class="tag">'+x.hot+'</span>':'')+
+          '<div class="icon">'+p.icon+'</div><h2>'+p.name+'</h2><div class="dur">'+x.dur+'</div>'+
+          '<div class="price">'+p.price+' <small>zł</small></div><ul>'+
+          x.perks[p.id].map(function(v){return '<li>'+v+'</li>';}).join("")+
+          '</ul><button class="buy" type="button" data-buy="'+p.id+'">'+x.buy+'</button></div>';
+      }).join("");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"),function(b){
+        b.addEventListener("click",function(){openPay(b.getAttribute("data-buy"));});
+      });
+      document.getElementById("payTitle").textContent=x.payTitle;
+      document.getElementById("paySub").textContent=x.paySub;
+      document.getElementById("payNickLabel").textContent=x.nick;
+      document.getElementById("payNick").placeholder=x.nickPh;
+      document.getElementById("mCard").textContent=x.card;
+      document.getElementById("mTransfer").textContent=x.transfer;
+      document.getElementById("payGo").textContent=x.go;
+      document.getElementById("paySecure").textContent=x.secure;
+      if(cur) fillPay();
+    }
+    function fillPay(){
+      var x=t();
+      document.getElementById("payName").textContent=cur.name;
+      document.getElementById("payDur").textContent=x.dur;
+      document.getElementById("payPrice").textContent=cur.price+" zł";
+    }
+    function openPay(id){
+      cur=PRODUCTS.filter(function(p){return p.id===id;})[0];
+      fillPay();
+      document.getElementById("payErr").style.display="none";
+      document.getElementById("payOverlay").classList.add("open");
+      setTimeout(function(){document.getElementById("payNick").focus();},60);
+    }
+    function closePay(){document.getElementById("payOverlay").classList.remove("open");}
+    document.getElementById("payClose").addEventListener("click",closePay);
+    document.getElementById("payOverlay").addEventListener("click",function(e){if(e.target===this)closePay();});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closePay();});
+    document.getElementById("payGo").addEventListener("click",function(){
+      var x=t(),nick=document.getElementById("payNick").value.trim(),err=document.getElementById("payErr");
+      if(!nick){err.textContent=x.errNick;err.style.display="block";return;}
+      if(!VISHOP_URL){err.textContent=x.soon;err.style.display="block";return;}
+      var url=VISHOP_URL+(VISHOP_URL.indexOf("?")>-1?"&":"?")+"nick="+encodeURIComponent(nick)+"&product="+encodeURIComponent(cur.id);
+      window.location.href=url;
+    });
+    render();
+    setInterval(function(){var l=lang();if(l!==lastLang){lastLang=l;render();}},700);
+  })();
+  </script>
   <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
