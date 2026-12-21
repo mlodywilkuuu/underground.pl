@@ -560,6 +560,7 @@
       '<div class="checkout"><button class="back-link" id="backProd" type="button">‹ Wróć do produktu</button>'+
       '<div class="crumbs">Sklep &nbsp;›&nbsp; Koszyk &nbsp;›&nbsp; <b>'+p.name+' — '+durLabel()+'</b></div>'+
       '<h2 style="margin:1rem 0">'+p.name+'</h2>'+
+      '<div class="dur-toggle" style="margin:0 0 1.2rem"><button type="button" id="var30" class="'+(curDur==="30d"?"active":"")+'">30 dni — '+p.price30+' zł</button><button type="button" id="varEd" class="'+(curDur==="edition"?"active":"")+'">Cała edycja — '+p.priceEd+' zł</button></div>'+
       '<label class="consent"><input type="checkbox" id="consent"><span>Wyrażam zgodę na natychmiastowe dostarczenie usługi i rozumiem, że jeśli płatność zostanie zrealizowana, to nie przysługuje mi prawo do odstąpienia od umowy zawartej elektronicznie.</span></label>'+
       '<p class="err" id="coErr"></p>'+
       '<div class="total-row"><span>Suma do zapłaty:</span><span><span class="big">'+priceOf(p)+'zł</span> z VAT</span></div>'+
@@ -567,6 +568,8 @@
       '<p class="secure">🔒 Bezpieczna płatność · aktywacja automatyczna</p></div>';
       document.getElementById("prodClose").onclick=closeDetail;
       document.getElementById("backProd").onclick=function(){openDetail(p.id);};
+      document.getElementById("var30").onclick=function(){curDur="30d";render();openCheckout();};
+      document.getElementById("varEd").onclick=function(){curDur="edition";render();openCheckout();};
       document.getElementById("finalize").onclick=function(){
         if(!document.getElementById("consent").checked){var e=document.getElementById("coErr");e.textContent="Zaznacz zgodę, aby kontynuować.";e.style.display="block";return;}
         goPay(p.id);
