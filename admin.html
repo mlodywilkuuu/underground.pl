@@ -776,7 +776,6 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     errEl.style.display = 'block';
     return;
   }
-  }
 
   localStorage.setItem('ug_token', authToken);
   localStorage.setItem('ug_user', JSON.stringify(currentUser));
