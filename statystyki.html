@@ -243,6 +243,36 @@
   .nav-menu a{justify-content:center;text-align:center}
   .lang-menu{transition:opacity .35s ease .2s,transform .35s cubic-bezier(.2,.9,.3,1.25) .2s,visibility 0s linear .55s !important;visibility:hidden}
   .lang-wrap.open .lang-menu{transition-delay:0s,0s,0s !important;visibility:visible}
+
+  /* Statystyki */
+  .stats{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:110px 1.4rem 4rem;text-align:center}
+  .stats h1{margin:0 0 .6rem;font-size:clamp(34px,6vw,58px);font-weight:900;color:#fff;text-transform:uppercase;text-shadow:0 5px 28px rgba(0,0,0,.85)}
+  .stats .sub{margin:0 0 2rem;color:#e9d5ff;font-size:17px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+  .search{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.6rem}
+  .search input{width:min(380px,80vw);padding:1rem 1.2rem;border-radius:14px;border:1px solid rgba(216,180,254,.45);
+    background:rgba(20,8,45,.35);backdrop-filter:blur(12px);color:#fff;font:700 17px system-ui;outline:none;text-align:center}
+  .search input::placeholder{color:#c4b5fd}
+  .search input:focus{border-color:#c084fc;box-shadow:0 0 0 3px rgba(168,85,247,.35),0 14px 34px rgba(0,0,0,.5)}
+  .search button{padding:1rem 1.7rem;border:0;border-radius:14px;cursor:pointer;color:#fff;
+    background:linear-gradient(135deg,#a855f7,#6d28d9);font:900 16px system-ui;letter-spacing:.04em;
+    box-shadow:0 14px 32px rgba(147,51,234,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .25s,filter .25s}
+  .search button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+  .player{display:none;animation:pop .45s cubic-bezier(.2,.9,.3,1.25)}
+  .player.show{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+  .player-head{display:flex;flex-direction:column;align-items:center;gap:.4rem;margin-bottom:2rem}
+  .player-head img{height:210px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.7)) drop-shadow(0 0 26px rgba(168,85,247,.45))}
+  .player-head .nick{font-size:30px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.9)}
+  .player-head .rank{font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#c084fc}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .stat{padding:1.3rem .8rem;border-radius:18px;background:linear-gradient(160deg,rgba(59,22,122,.42),rgba(14,5,36,.55));
+    border:1px solid rgba(216,180,254,.35);backdrop-filter:blur(12px);box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .25s,box-shadow .25s}
+  .stat:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.6),0 0 26px rgba(168,85,247,.35)}
+  .stat .v{font-size:32px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(168,85,247,.55)}
+  .stat .l{margin-top:.35rem;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#d8b4fe}
+  .stats .note{margin-top:1.8rem;font-size:13.5px;color:#c4b5fd;text-shadow:0 2px 10px rgba(0,0,0,.9)}
 </style>
 </head>
 <body>
@@ -288,10 +318,37 @@
     <a href="#" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.5 2.5 1.6 0 2.7-1.1 2.7-3V3h3.1z"/></svg></a>
     <a href="#" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 5.3A16 16 0 0 0 14.6 4l-.2.4c1.7.4 3.3 1.1 4.8 2A13.8 13.8 0 0 0 12 5.6c-2.5 0-4.9.3-7.2.9 1.5-.9 3.1-1.6 4.8-2L9.4 4a16 16 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4A16.2 16.2 0 0 0 7.4 18.9l.8-1.3c-.8-.3-1.6-.7-2.3-1.1l.6-.4a11.6 11.6 0 0 0 11 0l.6.4c-.7.4-1.5.8-2.3 1.1l.8 1.3a16.2 16.2 0 0 0 4.9-2.5c.4-4.2-.6-7.9-2.9-11.1zM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></a>
   </div>
-  <main style="position:relative;z-index:1;max-width:900px;margin:8vh auto;padding:0 1.2rem;text-align:center">
-    <h1 style="margin:0 0 .8rem;font-size:clamp(34px,6vw,56px);font-weight:900;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.8)">Statystyki</h1>
-    <p style="margin:0;font-size:18px;color:#e9d5ff;text-shadow:0 2px 10px rgba(0,0,0,.85)">Statystyki pojawią się wkrótce.</p>
+  <main class="stats">
+    <h1>Statystyki</h1>
+    <p class="sub">Wpisz swój nick, a pokażemy Twoje statystyki na bieżąco.</p>
+    <form class="search" id="statsForm">
+      <input id="nickInput" type="text" placeholder="Twój nick w grze" maxlength="16" autocomplete="off">
+      <button type="submit">Szukaj</button>
+    </form>
+    <div class="player" id="playerBox">
+      <div class="player-head">
+        <img id="playerBody" src="" alt="">
+        <div class="nick" id="playerNick"></div>
+        <div class="rank">Gracz</div>
+      </div>
+      <div class="grid"><div class="stat"><div class="v">0 $</div><div class="l">Saldo</div></div><div class="stat"><div class="v">0 h</div><div class="l">Czas gry</div></div><div class="stat"><div class="v">0</div><div class="l">Zabójstwa</div></div><div class="stat"><div class="v">0</div><div class="l">Śmierci</div></div><div class="stat"><div class="v">0.00</div><div class="l">K/D</div></div><div class="stat"><div class="v">0</div><div class="l">Wykopane bloki</div></div><div class="stat"><div class="v">0</div><div class="l">Postawione bloki</div></div><div class="stat"><div class="v">1</div><div class="l">Poziom</div></div></div>
+      <p class="note">Statystyki startują wraz z serwerem — po podłączeniu bazy danych wartości będą aktualizować się na żywo.</p>
+    </div>
   </main>
+  <script>
+  document.getElementById("statsForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var nick=document.getElementById("nickInput").value.trim();
+    if(!nick) return;
+    var img=document.getElementById("playerBody");
+    img.onerror=function(){img.onerror=null;img.src="https://mc-heads.net/body/MHF_Steve/210";};
+    img.src="https://mc-heads.net/body/"+encodeURIComponent(nick)+"/210";
+    document.getElementById("playerNick").textContent=nick;
+    var box=document.getElementById("playerBox");
+    box.classList.remove("show"); void box.offsetWidth; box.classList.add("show");
+    box.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  </script>
   <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
