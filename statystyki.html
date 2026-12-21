@@ -331,8 +331,8 @@
         <div class="nick" id="playerNick"></div>
         <div class="rank">Gracz</div>
       </div>
+      <button id="statsBack" type="button" style="margin-bottom:1.6rem;padding:.7rem 1.3rem;border:1px solid rgba(216,180,254,.45);border-radius:12px;background:rgba(20,8,45,.35);backdrop-filter:blur(12px);color:#e9d5ff;font:800 14px system-ui;cursor:pointer">← Szukaj innego gracza</button>
       <div class="grid"><div class="stat"><div class="v">0 $</div><div class="l">Saldo</div></div><div class="stat"><div class="v">0 h</div><div class="l">Czas gry</div></div><div class="stat"><div class="v">0</div><div class="l">Zabójstwa</div></div><div class="stat"><div class="v">0</div><div class="l">Śmierci</div></div><div class="stat"><div class="v">0.00</div><div class="l">K/D</div></div><div class="stat"><div class="v">0</div><div class="l">Wykopane bloki</div></div><div class="stat"><div class="v">0</div><div class="l">Postawione bloki</div></div><div class="stat"><div class="v">1</div><div class="l">Poziom</div></div></div>
-      <p class="note">Statystyki startują wraz z serwerem — po podłączeniu bazy danych wartości będą aktualizować się na żywo.</p>
     </div>
   </main>
   <script>
@@ -345,9 +345,11 @@
     img.src="https://mc-heads.net/body/"+encodeURIComponent(nick)+"/210";
     document.getElementById("playerNick").textContent=nick;
     var box=document.getElementById("playerBox");
+    document.getElementById("statsForm").style.display="none";
     box.classList.remove("show"); void box.offsetWidth; box.classList.add("show");
     box.scrollIntoView({behavior:"smooth",block:"start"});
   });
+  document.getElementById("statsBack").addEventListener("click",function(){document.getElementById("playerBox").classList.remove("show");document.getElementById("statsForm").style.display="flex";document.getElementById("nickInput").focus();});
   </script>
   <div class="toast" id="toast" role="status"></div>
 <script>
