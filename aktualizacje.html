@@ -327,7 +327,13 @@
       <p>Ruszyła nowa strona UNDERGROUND. Znajdziecie tu sklep, regulamin, statystyki i wszystkie ogłoszenia w jednym miejscu.</p>
     </article>
   </main>
-  <div class="toast" id="toast" role="status"></div>
+  <footer style="position:relative;z-index:1;text-align:center;padding:2rem 1rem;color:#c4b5fd;font-size:.9rem;text-shadow:0 2px 10px rgba(0,0,0,.85)">
+  <div style="font-weight:900;color:#fff;letter-spacing:.15em">UNDERGROUND</div>
+  <div style="margin:.5rem 0"><span data-i18n="footIp">IP serwera</span>: <b style="color:#a3e635">mcunderground.pl</b></div>
+  <div><a href="regulamin" style="color:#c4b5fd" data-i18n="navRules">Regulamin</a> · <a href="polityka" style="color:#c4b5fd" data-i18n="navPrivacy">Polityka prywatności</a> · <a href="sklep" style="color:#c4b5fd" data-i18n="navShop">Sklep</a></div>
+  <div style="margin-top:.5rem;opacity:.75" data-i18n="footNote">Serwer nie jest powiązany z Mojang ani Microsoft.</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
   "use strict";
@@ -337,12 +343,12 @@
     {code:"de",name:"Deutsch"},{code:"es",name:"Español"},{code:"it",name:"Italiano"}
   ];
   var STR = {
-    pl:{navPrivacy:"Polityka prywatności",navMode:"Tryb",navModeSE:"Survival + Ekonomia",navBeta:"Beta testy",navTeam:"Ekipa",navMore:"Więcej",badgeNew:"NOWE",navUpdates:"Aktualizacje",navStart:"Start",navShop:"Sklep",navRules:"Regulamin",navStats:"Statystyki",players:"graczy online",selected:"Wybrany język",lang:"Język"},
-    en:{navPrivacy:"Privacy Policy",navMode:"Mode",navModeSE:"Survival + Economy",navBeta:"Beta tests",navTeam:"Team",navMore:"More",badgeNew:"NEW",navUpdates:"Updates",navStart:"Home",navShop:"Shop",navRules:"Rules",navStats:"Statistics",players:"players online",selected:"Selected language",lang:"Language"},
-    ru:{navPrivacy:"Политика конфиденциальности",navMode:"Режим",navModeSE:"Survival + Экономика",navBeta:"Бета-тест",navTeam:"Команда",navMore:"Ещё",badgeNew:"НОВОЕ",navUpdates:"Обновления",navStart:"Главная",navShop:"Магазин",navRules:"Правила",navStats:"Статистика",players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык"},
-    de:{navPrivacy:"Datenschutzerklärung",navMode:"Modus",navModeSE:"Survival + Wirtschaft",navBeta:"Beta-Tests",navTeam:"Team",navMore:"Mehr",badgeNew:"NEU",navUpdates:"Updates",navStart:"Start",navShop:"Shop",navRules:"Regeln",navStats:"Statistiken",players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache"},
-    es:{navPrivacy:"Política de privacidad",navMode:"Modo",navModeSE:"Survival + Economía",navBeta:"Beta",navTeam:"Equipo",navMore:"Más",badgeNew:"NUEVO",navUpdates:"Actualizaciones",navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma"},
-    it:{navPrivacy:"Privacy",navMode:"Modalità",navModeSE:"Survival + Economia",navBeta:"Beta",navTeam:"Team",navMore:"Altro",badgeNew:"NUOVO",navUpdates:"Aggiornamenti",navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua"}
+    pl:{navPrivacy:"Polityka prywatności",footIp:"IP serwera",footNote:"Serwer nie jest powiązany z Mojang ani Microsoft.",navMode:"Tryb",navModeSE:"Survival + Ekonomia",navBeta:"Beta testy",navTeam:"Ekipa",navMore:"Więcej",badgeNew:"NOWE",navUpdates:"Aktualizacje",navStart:"Start",navShop:"Sklep",navRules:"Regulamin",navStats:"Statystyki",players:"graczy online",selected:"Wybrany język",lang:"Język"},
+    en:{navPrivacy:"Privacy Policy",footIp:"Server IP",footNote:"This server is not affiliated with Mojang or Microsoft.",navMode:"Mode",navModeSE:"Survival + Economy",navBeta:"Beta tests",navTeam:"Team",navMore:"More",badgeNew:"NEW",navUpdates:"Updates",navStart:"Home",navShop:"Shop",navRules:"Rules",navStats:"Statistics",players:"players online",selected:"Selected language",lang:"Language"},
+    ru:{navPrivacy:"Политика конфиденциальности",footIp:"IP сервера",footNote:"Сервер не связан с Mojang или Microsoft.",navMode:"Режим",navModeSE:"Survival + Экономика",navBeta:"Бета-тест",navTeam:"Команда",navMore:"Ещё",badgeNew:"НОВОЕ",navUpdates:"Обновления",navStart:"Главная",navShop:"Магазин",navRules:"Правила",navStats:"Статистика",players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык"},
+    de:{navPrivacy:"Datenschutzerklärung",footIp:"Server-IP",footNote:"Dieser Server ist nicht mit Mojang oder Microsoft verbunden.",navMode:"Modus",navModeSE:"Survival + Wirtschaft",navBeta:"Beta-Tests",navTeam:"Team",navMore:"Mehr",badgeNew:"NEU",navUpdates:"Updates",navStart:"Start",navShop:"Shop",navRules:"Regeln",navStats:"Statistiken",players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache"},
+    es:{navPrivacy:"Política de privacidad",footIp:"IP del servidor",footNote:"Este servidor no está afiliado a Mojang ni Microsoft.",navMode:"Modo",navModeSE:"Survival + Economía",navBeta:"Beta",navTeam:"Equipo",navMore:"Más",badgeNew:"NUEVO",navUpdates:"Actualizaciones",navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma"},
+    it:{navPrivacy:"Privacy",footIp:"IP del server",footNote:"Questo server non è affiliato a Mojang o Microsoft.",navMode:"Modalità",navModeSE:"Survival + Economia",navBeta:"Beta",navTeam:"Team",navMore:"Altro",badgeNew:"NUOVO",navUpdates:"Aggiornamenti",navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua"}
   };
   var playerCount = 0;
   function refreshOnline(){ fetch("https://underground-stats.mlodywilkuu.workers.dev/api/online").then(function(r){return r.json();}).then(function(d){ if(typeof d.online==="number"){ playerCount=d.online; document.getElementById("playersCount").textContent=playerCount; } }).catch(function(){}); }
