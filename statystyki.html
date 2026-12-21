@@ -329,10 +329,10 @@
       <div class="player-head">
         <img id="playerBody" src="" alt="">
         <div class="nick" id="playerNick"></div>
-        <div class="rank" data-i18n="statsRank">Gracz</div>
+        <div class="rank" data-i18n="statsRank">Gracz</div><div id="statsMsg" style="color:#fca5a5;font:700 14px system-ui;margin-top:.4rem"></div>
       </div>
       <button id="statsBack" type="button" style="margin-bottom:1.6rem;padding:.7rem 1.3rem;border:1px solid rgba(216,180,254,.45);border-radius:12px;background:rgba(20,8,45,.35);backdrop-filter:blur(12px);color:#e9d5ff;font:800 14px system-ui;cursor:pointer" data-i18n="statsBack">← Szukaj innego gracza</button>
-      <div class="grid"><div class="stat"><div class="v">0 $</div><div class="l" data-i18n="statsBalance">Saldo</div></div><div class="stat"><div class="v">0 h</div><div class="l" data-i18n="statsPlaytime">Czas gry</div></div><div class="stat"><div class="v">0</div><div class="l" data-i18n="statsKills">Zabójstwa</div></div><div class="stat"><div class="v">0</div><div class="l" data-i18n="statsDeaths">Śmierci</div></div><div class="stat"><div class="v">0.00</div><div class="l" data-i18n="statsKd">K/D</div></div><div class="stat"><div class="v">0</div><div class="l" data-i18n="statsMined">Wykopane bloki</div></div><div class="stat"><div class="v">0</div><div class="l" data-i18n="statsPlaced">Postawione bloki</div></div><div class="stat"><div class="v">1</div><div class="l" data-i18n="statsLevel">Poziom</div></div></div>
+      <div class="grid"><div class="stat"><div class="v" id="stBalance">0 $</div><div class="l" data-i18n="statsBalance">Saldo</div></div><div class="stat"><div class="v" id="stPlaytime">0 h</div><div class="l" data-i18n="statsPlaytime">Czas gry</div></div><div class="stat"><div class="v" id="stKills">0</div><div class="l" data-i18n="statsKills">Zabójstwa</div></div><div class="stat"><div class="v" id="stDeaths">0</div><div class="l" data-i18n="statsDeaths">Śmierci</div></div><div class="stat"><div class="v" id="stKd">0.00</div><div class="l" data-i18n="statsKd">K/D</div></div><div class="stat"><div class="v" id="stMined">0</div><div class="l" data-i18n="statsMined">Wykopane bloki</div></div><div class="stat"><div class="v" id="stPlaced">0</div><div class="l" data-i18n="statsPlaced">Postawione bloki</div></div><div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="statsLevel">Poziom</div></div></div>
     </div>
   </main>
   <script>
@@ -344,6 +344,25 @@
     img.onerror=function(){img.onerror=null;img.src="https://mc-heads.net/body/MHF_Steve/210";};
     img.src="https://mc-heads.net/body/"+encodeURIComponent(nick)+"/210";
     document.getElementById("playerNick").textContent=nick;
+    var msg=document.getElementById("statsMsg"); msg.textContent="";
+    ["stBalance","stPlaytime","stKills","stDeaths","stKd","stMined","stPlaced","stLevel"].forEach(function(id){document.getElementById(id).textContent="…";});
+    fetch("https://underground-stats.mlodywilkuu.workers.dev/api/stats?nick="+encodeURIComponent(nick)).then(function(r){
+      if(r.status===404){ msg.textContent="Ten gracz jeszcze nie grał na serwerze."; ["stBalance","stPlaytime","stKills","stDeaths","stKd","stMined","stPlaced"].forEach(function(id){document.getElementById(id).textContent="0";}); document.getElementById("stLevel").textContent="1"; return null; }
+      return r.json();
+    }).then(function(d){
+      if(!d) return;
+      document.getElementById("playerNick").textContent=d.nick||nick;
+      document.getElementById("stBalance").textContent=(Math.round((d.balance||0)*100)/100).toLocaleString("pl-PL")+" $";
+      var sec=d.playtimeSeconds||0, h=Math.floor(sec/3600), m=Math.floor(sec%3600/60);
+      document.getElementById("stPlaytime").textContent=h>0?h+" h "+m+" min":m+" min";
+      document.getElementById("stKills").textContent=d.kills||0;
+      document.getElementById("stDeaths").textContent=d.deaths||0;
+      document.getElementById("stKd").textContent=(d.kd||0).toFixed(2);
+      document.getElementById("stMined").textContent=(d.blocksMined||0).toLocaleString("pl-PL");
+      document.getElementById("stPlaced").textContent=(d.blocksPlaced||0).toLocaleString("pl-PL");
+      document.getElementById("stLevel").textContent=d.level||1;
+      if(d.online) msg.innerHTML='<span style="color:#4ade80">● Online teraz</span>';
+    }).catch(function(){ msg.textContent="Nie udało się pobrać statystyk, spróbuj za chwilę."; });
     var box=document.getElementById("playerBox");
     document.getElementById("statsForm").style.display="none";
     box.classList.remove("show"); void box.offsetWidth; box.classList.add("show");
@@ -368,7 +387,9 @@
     es:{navPrivacy:"Política de privacidad",navMode:"Modo",navModeSE:"Survival + Economía",navBeta:"Beta",navTeam:"Equipo",navMore:"Más",badgeNew:"NUEVO",navUpdates:"Actualizaciones",navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma",statsTitle:"Estadísticas",statsSub:"Escribe tu nick y te mostraremos tus estadísticas en tiempo real.",statsPlaceholder:"Tu nick en el juego",statsSearch:"Buscar",statsRank:"Jugador",statsBack:"← Buscar otro jugador",statsBalance:"Saldo",statsPlaytime:"Tiempo de juego",statsKills:"Asesinatos",statsDeaths:"Muertes",statsKd:"K/D",statsMined:"Bloques minados",statsPlaced:"Bloques colocados",statsLevel:"Nivel"},
     it:{navPrivacy:"Privacy",navMode:"Modalità",navModeSE:"Survival + Economia",navBeta:"Beta",navTeam:"Team",navMore:"Altro",badgeNew:"NUOVO",navUpdates:"Aggiornamenti",navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua",statsTitle:"Statistiche",statsSub:"Inserisci il tuo nick e ti mostreremo le tue statistiche in tempo reale.",statsPlaceholder:"Il tuo nick in gioco",statsSearch:"Cerca",statsRank:"Giocatore",statsBack:"← Cerca un altro giocatore",statsBalance:"Saldo",statsPlaytime:"Tempo di gioco",statsKills:"Uccisioni",statsDeaths:"Morti",statsKd:"K/D",statsMined:"Blocchi scavati",statsPlaced:"Blocchi piazzati",statsLevel:"Livello"}
   };
-  var playerCount = 0; /* TODO: prawdziwa liczba graczy / API serwera */
+  var playerCount = 0;
+  function refreshOnline(){ fetch("https://underground-stats.mlodywilkuu.workers.dev/api/online").then(function(r){return r.json();}).then(function(d){ if(typeof d.online==="number"){ playerCount=d.online; document.getElementById("playersCount").textContent=playerCount; } }).catch(function(){}); }
+  refreshOnline(); setInterval(refreshOnline,30000);
   var lang = "pl";
   try { lang = localStorage.getItem("cave-lang") || "pl"; } catch(e){}
   if (!STR[lang]) lang = "pl";
