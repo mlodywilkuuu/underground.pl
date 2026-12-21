@@ -260,10 +260,19 @@
   .player{display:none;animation:pop .45s cubic-bezier(.2,.9,.3,1.25)}
   .player.show{display:block}
   @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-  .player-head{display:flex;flex-direction:column;align-items:center;gap:.4rem;margin-bottom:2rem}
-  .player-head img{height:210px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.7)) drop-shadow(0 0 26px rgba(168,85,247,.45))}
-  .player-head .nick{font-size:30px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.9)}
-  .player-head .rank{font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#c084fc}
+  .stats.viewing{padding-top:92px}
+  .player-head{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin-bottom:1.8rem}
+  .player-head .rank{font-size:15px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#c084fc;
+    padding:.55rem 1.4rem;border-radius:999px;border:1px solid currentColor;background:rgba(20,8,45,.45);
+    backdrop-filter:blur(12px);box-shadow:0 0 24px rgba(168,85,247,.35),inset 0 1px 0 rgba(255,255,255,.18);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .player-head .nick{font-size:clamp(30px,5vw,42px);font-weight:900;color:#fff;line-height:1.1;text-shadow:0 4px 22px rgba(0,0,0,.95),0 0 30px rgba(168,85,247,.5)}
+  .skin-wrap{position:relative;display:flex;justify-content:center;margin-top:.4rem}
+  .skin-wrap::before{content:"";position:absolute;inset:8% -30% 2%;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(168,85,247,.38),rgba(88,28,135,.12) 55%,transparent 72%);filter:blur(6px)}
+  .skin-wrap::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:190px;height:26px;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(192,132,252,.55),transparent 70%);filter:blur(4px)}
+  .player-head img{position:relative;z-index:1;height:265px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.7)) drop-shadow(0 0 26px rgba(168,85,247,.45))}
+  @media(max-width:600px){.player-head img{height:220px}}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
   @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
   .stat{padding:1.3rem .8rem;border-radius:18px;background:linear-gradient(160deg,rgba(59,22,122,.42),rgba(14,5,36,.55));
@@ -319,20 +328,21 @@
     <a href="#" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 5.3A16 16 0 0 0 14.6 4l-.2.4c1.7.4 3.3 1.1 4.8 2A13.8 13.8 0 0 0 12 5.6c-2.5 0-4.9.3-7.2.9 1.5-.9 3.1-1.6 4.8-2L9.4 4a16 16 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4A16.2 16.2 0 0 0 7.4 18.9l.8-1.3c-.8-.3-1.6-.7-2.3-1.1l.6-.4a11.6 11.6 0 0 0 11 0l.6.4c-.7.4-1.5.8-2.3 1.1l.8 1.3a16.2 16.2 0 0 0 4.9-2.5c.4-4.2-.6-7.9-2.9-11.1zM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></a>
   </div>
   <main class="stats">
-    <h1 data-i18n="statsTitle">Statystyki</h1>
-    <p class="sub" data-i18n="statsSub">Wpisz swój nick, a pokażemy Twoje statystyki na bieżąco.</p>
+    <h1 id="statsTitle" data-i18n="statsTitle">Statystyki</h1>
+    <p class="sub" id="statsSub" data-i18n="statsSub">Wpisz swój nick, a pokażemy Twoje statystyki na bieżąco.</p>
     <form class="search" id="statsForm">
       <input id="nickInput" type="text" placeholder="Twój nick w grze" data-i18n-ph="statsPlaceholder" maxlength="16" autocomplete="off">
       <button type="submit" data-i18n="statsSearch">Szukaj</button>
     </form>
     <div class="player" id="playerBox">
       <div class="player-head">
-        <img id="playerBody" src="" alt="">
+        <div class="rank" id="playerRank">Gracz</div>
         <div class="nick" id="playerNick"></div>
-        <div class="rank" id="playerRank">Gracz</div><div id="statsMsg" style="color:#fca5a5;font:700 14px system-ui;margin-top:.4rem"></div>
+        <div class="skin-wrap"><img id="playerBody" src="" alt=""></div>
+        <div id="statsMsg" style="color:#fca5a5;font:700 14px system-ui"></div>
       </div>
-      <button id="statsBack" type="button" style="margin-bottom:1.6rem;padding:.7rem 1.3rem;border:1px solid rgba(216,180,254,.45);border-radius:12px;background:rgba(20,8,45,.35);backdrop-filter:blur(12px);color:#e9d5ff;font:800 14px system-ui;cursor:pointer" data-i18n="statsBack">← Szukaj innego gracza</button>
       <div class="grid"><div class="stat"><div class="v" id="stBalance">0 $</div><div class="l" data-i18n="statsBalance">Saldo</div></div><div class="stat"><div class="v" id="stPlaytime">0 h</div><div class="l" data-i18n="statsPlaytime">Czas gry</div></div><div class="stat"><div class="v" id="stKills">0</div><div class="l" data-i18n="statsKills">Zabójstwa</div></div><div class="stat"><div class="v" id="stDeaths">0</div><div class="l" data-i18n="statsDeaths">Śmierci</div></div><div class="stat"><div class="v" id="stKd">0.00</div><div class="l" data-i18n="statsKd">K/D</div></div><div class="stat"><div class="v" id="stMined">0</div><div class="l" data-i18n="statsMined">Wykopane bloki</div></div><div class="stat"><div class="v" id="stPlaced">0</div><div class="l" data-i18n="statsPlaced">Postawione bloki</div></div><div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="statsLevel">Poziom</div></div></div>
+      <button id="statsBack" type="button" style="margin-top:1.8rem;padding:.8rem 1.6rem;border:1px solid rgba(216,180,254,.45);border-radius:12px;background:rgba(20,8,45,.35);backdrop-filter:blur(12px);color:#e9d5ff;font:800 14px system-ui;cursor:pointer" data-i18n="statsBack">← Szukaj innego gracza</button>
     </div>
   </main>
   <script>
@@ -341,8 +351,8 @@
     var nick=document.getElementById("nickInput").value.trim();
     if(!nick) return;
     var img=document.getElementById("playerBody");
-    img.onerror=function(){img.onerror=null;img.src="https://mc-heads.net/body/MHF_Steve/210";};
-    img.src="https://mc-heads.net/body/"+encodeURIComponent(nick)+"/210";
+    img.onerror=function(){img.onerror=null;img.src="https://mc-heads.net/body/MHF_Steve/260";};
+    img.src="https://mc-heads.net/body/"+encodeURIComponent(nick)+"/260";
     document.getElementById("playerNick").textContent=nick;
     var msg=document.getElementById("statsMsg"); msg.textContent="";
     ["stBalance","stPlaytime","stKills","stDeaths","stKd","stMined","stPlaced","stLevel"].forEach(function(id){document.getElementById(id).textContent="…";});
@@ -369,10 +379,13 @@
     }).catch(function(){ msg.textContent="Nie udało się pobrać statystyk, spróbuj za chwilę."; });
     var box=document.getElementById("playerBox");
     document.getElementById("statsForm").style.display="none";
+    document.getElementById("statsTitle").style.display="none";
+    document.getElementById("statsSub").style.display="none";
+    document.querySelector(".stats").classList.add("viewing");
     box.classList.remove("show"); void box.offsetWidth; box.classList.add("show");
     box.scrollIntoView({behavior:"smooth",block:"start"});
   });
-  document.getElementById("statsBack").addEventListener("click",function(){document.getElementById("playerBox").classList.remove("show");document.getElementById("statsForm").style.display="flex";document.getElementById("nickInput").focus();});
+  document.getElementById("statsBack").addEventListener("click",function(){document.getElementById("playerBox").classList.remove("show");document.getElementById("statsForm").style.display="flex";document.getElementById("statsTitle").style.display="";document.getElementById("statsSub").style.display="";document.querySelector(".stats").classList.remove("viewing");document.getElementById("nickInput").focus();});
   </script>
   <div class="toast" id="toast" role="status"></div>
 <script>
