@@ -565,7 +565,9 @@
           <option value="Gracz">Gracz</option>
           <option value="VIP">VIP</option>
           <option value="SVIP">SVIP</option>
-          <option value="Sponsor">Sponsor</option>
+          <option value="UNDER">UNDER</option>
+          <option value="GROUND">GROUND</option>
+          <option value="KARNET">KARNET</option>
         </select>
       </div>
     </div>
@@ -597,10 +599,16 @@
         <label>Ranga</label>
         <select id="staffRank">
           <option value="Właściciel">Właściciel</option>
-          <option value="Admin">Admin</option>
+          <option value="Technik">Technik</option>
+          <option value="Senior Administrator">Senior Administrator</option>
+          <option value="Administrator">Administrator</option>
+          <option value="Junior Administrator">Junior Administrator</option>
+          <option value="Senior Moderator">Senior Moderator</option>
           <option value="Moderator">Moderator</option>
+          <option value="Junior Moderator">Junior Moderator</option>
+          <option value="Senior Helper">Senior Helper</option>
           <option value="Helper">Helper</option>
-          <option value="Budowniczy">Budowniczy</option>
+          <option value="Junior Helper">Junior Helper</option>
         </select>
       </div>
     </div>
@@ -710,23 +718,24 @@ let currentUser = JSON.parse(localStorage.getItem('ug_user') || 'null');
 
 // Lokalne dane startowe (fallback gdy API nie zwróci jeszcze danych)
 let state = {
-  articles: [
-    { id: 1, title: 'Start nowej edycji UNDERGROUND!', author: 'Admin', status: 'published', date: '2026-12-20', content: 'Zapraszamy na Survival + Ekonomia na mcunderground.pl!' },
-    { id: 2, title: 'Zapowiedź eventu świątecznego', author: 'Admin', status: 'draft', date: '2026-12-21', content: 'Szkic artykułu do publikacji...' }
-  ],
+  articles: [],
   shop: [
-    { id: 1, name: 'Ranga VIP (30 dni)', category: 'Rangi', price: 19.99, promoRank: 'Gracz', promoPrice: 14.99 },
-    { id: 2, name: 'Klucz do Skrzyni Epickiej', category: 'Klucze', price: 9.99, promoRank: 'VIP', promoPrice: 7.99 }
+    { id: 1, name: 'VIP', category: 'Rangi', price: 9.99, promoRank: 'VIP', promoPrice: 8.49 },
+    { id: 2, name: 'SVIP', category: 'Rangi', price: 14.99, promoRank: 'SVIP', promoPrice: 12.74 },
+    { id: 3, name: 'UNDER', category: 'Rangi', price: 19.99, promoRank: 'UNDER', promoPrice: 16.99 },
+    { id: 4, name: 'GROUND', category: 'Rangi', price: 24.99, promoRank: 'GROUND', promoPrice: 21.24 },
+    { id: 5, name: 'KARNET', category: 'Inne', price: 5.00, promoRank: 'KARNET', promoPrice: 4.25 }
   ],
   staff: [
-    { id: 1, nick: 'MlodyWilkuu', rank: 'Właściciel', desc: 'Zarządzanie serwerem i rozwojem' }
+    { id: 1, nick: 'Kadisz_', rank: 'Właściciel', desc: '' },
+    { id: 2, nick: 'Gaszeciejakpeta', rank: 'Senior Administrator', desc: '' },
+    { id: 3, nick: 'buvny_angel', rank: 'Senior Administrator', desc: '' },
+    { id: 4, nick: 'Wxcia', rank: 'Administrator', desc: '' }
   ],
   accounts: [
-    { id: 1, login: 'admin', role: 'Admin', lastLogin: 'Dziś, 18:20' }
+    { id: 1, login: 'admin', role: 'Admin', lastLogin: '—' }
   ],
-  changelog: [
-    { id: 1, version: 'v1.4', type: 'Nowość', date: '2026-12-21', desc: 'Uruchomienie nowego panelu administratora.' }
-  ]
+  changelog: []
 };
 
 function toast(msg) {
@@ -758,20 +767,15 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   try {
     const data = await apiFetch('/api/login', {
       method: 'POST',
-      body: JSON.stringify({ login, password })
+      body: JSON.stringify({ user: login, pass: password })
     });
-    authToken = data.token || 'session-ok';
+    authToken = password;
     currentUser = data.user || { login, role: 'Admin' };
   } catch {
-    // Fallback dla testu lokalnego bez uruchomionego backendu
-    if (login && password) {
-      authToken = 'local-demo-token';
-      currentUser = { login, role: 'Admin' };
-    } else {
-      errEl.textContent = 'Nieprawidłowy login lub hasło.';
-      errEl.style.display = 'block';
-      return;
-    }
+    errEl.textContent = 'Nieprawidłowy login lub hasło.';
+    errEl.style.display = 'block';
+    return;
+  }
   }
 
   localStorage.setItem('ug_token', authToken);
@@ -992,7 +996,7 @@ function openStaffModal(id = null) {
   document.getElementById('staffModalTitle').textContent = item ? 'Edycja członka ekipy' : 'Nowy członek ekipy';
   document.getElementById('staffId').value = item ? item.id : '';
   document.getElementById('staffNick').value = item ? item.nick : '';
-  document.getElementById('staffRank').value = item ? item.rank : 'Helper';
+  document.getElementById('staffRank').value = item ? item.rank : 'Junior Helper';
   document.getElementById('staffDesc').value = item ? (item.desc || '') : '';
   openModal('staffModal');
 }
