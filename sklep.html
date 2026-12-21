@@ -427,7 +427,14 @@
   <script>
   (function(){
     // Link do sklepu VIshop - podmienic po zalozeniu konta:
-    var VISHOP_URL = "https://vishop.pl/shop/32523/server/30465";
+    var YSHOP_URL = "https://yshop.pl/under";
+    var YSHOP_KEY = "publ_A77PE5859834YLI6UOZRQE3S7ZG26B3Y";
+    var YSHOP_IDS = {vip:4831,svip:4832,under:4833,ground:4834,karnet:4835};
+    function goPay(id){
+      fetch("https://api.yshop.pl/v4/client/public/create-payment",{method:"POST",headers:{"Authorization":"Bearer "+YSHOP_KEY,"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({productId:YSHOP_IDS[id],issuedFrom:location.href})})
+      .then(function(r){return r.json();}).then(function(d){window.location.href=d.url||YSHOP_URL;})
+      .catch(function(){window.location.href=YSHOP_URL;});
+    }
     var PRODUCTS=[
       {id:"vip",cls:"vip",icon:"⭐",name:"VIP",price30:"9,99",priceEd:"19,99",hot:false},
       {id:"svip",cls:"svip",icon:"💎",name:"SVIP",price30:"14,99",priceEd:"29,99",hot:true},
@@ -562,7 +569,7 @@
       document.getElementById("backProd").onclick=function(){openDetail(p.id);};
       document.getElementById("finalize").onclick=function(){
         if(!document.getElementById("consent").checked){var e=document.getElementById("coErr");e.textContent="Zaznacz zgodę, aby kontynuować.";e.style.display="block";return;}
-        window.location.href=VISHOP_URL;
+        goPay(p.id);
       };
     }
     function openPay(id){
@@ -577,8 +584,7 @@
     document.addEventListener("keydown",function(e){if(e.key==="Escape")closePay();});
     document.getElementById("payGo").addEventListener("click",function(){
       var x=t(),err=document.getElementById("payErr");
-      if(!VISHOP_URL){err.textContent=x.soon;err.style.display="block";return;}
-window.location.href=VISHOP_URL;
+goPay(cur.id);
     });
     Array.prototype.forEach.call(document.querySelectorAll("#durToggle button"),function(b){
       b.addEventListener("click",function(){curDur=b.getAttribute("data-dur");render();});
