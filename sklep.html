@@ -384,7 +384,7 @@
         <div class="nav-menu">
           <a href="regulamin"><span data-i18n="navRules">Regulamin</span></a>
           <a href="polityka"><span data-i18n="navPrivacy">Polityka prywatności</span></a>
-          <a href="statystyki"><span data-i18n="navStats">Statystyki</span></a><a href="lista-zmian">Lista zmian<span class="badge-nav" data-i18n="badgeNew">NOWE</span></a>
+          <a href="statystyki"><span data-i18n="navStats">Statystyki</span></a><a href="lista-zmian">Lista zmian <span style="background:#dc2626;color:#fff;border-radius:6px;padding:.1rem .4rem;font-size:.7rem;font-weight:900">NOWE</span><span class="badge-nav" data-i18n="badgeNew">NOWE</span></a>
         </div>
       </div>
     </nav>
@@ -593,6 +593,7 @@ goPay(cur.id);
       b.addEventListener("click",function(){curDur=b.getAttribute("data-dur");render();});
     });
     render();
+    fetch('https://panel.mlodywilkuu.workers.dev/api/shop').then(function(r){return r.json()}).then(function(d){var sh=d&&d.panelData&&d.panelData.shop;if(!sh)return;sh.forEach(function(x){var p=PRODUCTS.filter(function(v){return v.name===String(x.name).toUpperCase()})[0];if(!p)return;var fmt=function(n){return Number(n).toFixed(2).replace('.',',')};p.old30=fmt(x.price);p.price30=fmt(x.promoPrice||x.price);});render();}).catch(function(){});
     setInterval(function(){var l=lang();if(l!==lastLang){lastLang=l;render();}},700);
   })();
   </script>

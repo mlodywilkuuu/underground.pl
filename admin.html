@@ -713,7 +713,7 @@
 
 <script>
 const API_BASE = 'https://panel.mlodywilkuu.workers.dev';
-let authToken = localStorage.getItem('ug_token') || '';
+let authToken = localStorage.getItem('ug_token') || ''; if(['local-demo-token','session-ok'].includes(authToken)){authToken='';localStorage.removeItem('ug_token');localStorage.removeItem('ug_user');}
 let currentUser = JSON.parse(localStorage.getItem('ug_user') || 'null');
 
 // Lokalne dane startowe (fallback gdy API nie zwróci jeszcze danych)
@@ -800,20 +800,12 @@ function showApp() {
   loadAllData();
 }
 
+async function syncPanel(){ try{ await apiFetch('/api/shop',{method:'PUT',body:JSON.stringify({promo:'START',discount:15,panelData:{shop:state.shop,staff:state.staff,accounts:state.accounts,changelog:state.changelog}})}); }catch(e){ toast('Błąd zapisu — wyloguj się i zaloguj ponownie.'); } }
 async function loadAllData() {
   try {
-    const [a, s, st, ac, cl] = await Promise.allSettled([
-      apiFetch('/api/articles'),
-      apiFetch('/api/shop'),
-      apiFetch('/api/staff'),
-      apiFetch('/api/accounts'),
-      apiFetch('/api/changelog')
-    ]);
+    const [a, sh] = await Promise.allSettled([apiFetch('/api/articles'), apiFetch('/api/shop')]);
     if (a.status === 'fulfilled' && Array.isArray(a.value)) state.articles = a.value;
-    if (s.status === 'fulfilled' && Array.isArray(s.value)) state.shop = s.value;
-    if (st.status === 'fulfilled' && Array.isArray(st.value)) state.staff = st.value;
-    if (ac.status === 'fulfilled' && Array.isArray(ac.value)) state.accounts = ac.value;
-    if (cl.status === 'fulfilled' && Array.isArray(cl.value)) state.changelog = cl.value;
+    if (sh.status === 'fulfilled' && sh.value && sh.value.panelData) { const d=sh.value.panelData; if(Array.isArray(d.shop))state.shop=d.shop; if(Array.isArray(d.staff))state.staff=d.staff; if(Array.isArray(d.accounts))state.accounts=d.accounts; if(Array.isArray(d.changelog))state.changelog=d.changelog; }
   } catch {}
   renderAll();
 }
@@ -882,7 +874,7 @@ async function saveArticle(publishNow) {
   try {
     if (id) await apiFetch(`/api/articles/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
     else await apiFetch('/api/articles', { method: 'POST', body: JSON.stringify(payload) });
-  } catch {}
+  } catch(e) { return toast('Nie zapisano — wyloguj się i zaloguj admin/admin.'); }
 
   if (id) {
     const idx = state.articles.findIndex(x => x.id === id);
@@ -959,7 +951,7 @@ async function saveShopItem() {
     state.shop.push({ id: Date.now(), ...payload });
   }
   closeModal('shopModal');
-  renderShop();
+  renderShop(); syncPanel();
   toast('Produkt zapisany.');
 }
 
@@ -967,7 +959,7 @@ async function deleteShopItem(id) {
   if (!confirm('Usunąć ten produkt?')) return;
   try { await apiFetch(`/api/shop/${id}`, { method: 'DELETE' }); } catch {}
   state.shop = state.shop.filter(x => x.id !== id);
-  renderShop();
+  renderShop(); syncPanel();
   toast('Produkt usunięty.');
 }
 
@@ -1022,7 +1014,7 @@ async function saveStaff() {
     state.staff.push({ id: Date.now(), ...payload });
   }
   closeModal('staffModal');
-  renderStaff();
+  renderStaff(); syncPanel();
   toast('Zapisano członka ekipy.');
 }
 
@@ -1030,7 +1022,7 @@ async function deleteStaff(id) {
   if (!confirm('Usunąć tę osobę z ekipy?')) return;
   try { await apiFetch(`/api/staff/${id}`, { method: 'DELETE' }); } catch {}
   state.staff = state.staff.filter(x => x.id !== id);
-  renderStaff();
+  renderStaff(); syncPanel();
   toast('Usunięto z ekipy.');
 }
 
@@ -1070,7 +1062,7 @@ async function saveAccount() {
   try { await apiFetch('/api/accounts', { method: 'POST', body: JSON.stringify({ login, password, role }) }); } catch {}
   state.accounts.push({ id: Date.now(), login, role, lastLogin: 'Nigdy' });
   closeModal('accountModal');
-  renderAccounts();
+  renderAccounts(); syncPanel();
   toast('Konto zostało utworzone.');
 }
 
@@ -1094,7 +1086,7 @@ async function deleteAccount(id) {
   if (!confirm('Usunąć to konto?')) return;
   try { await apiFetch(`/api/accounts/${id}`, { method: 'DELETE' }); } catch {}
   state.accounts = state.accounts.filter(x => x.id !== id);
-  renderAccounts();
+  renderAccounts(); syncPanel();
   toast('Konto usunięte.');
 }
 
@@ -1151,7 +1143,7 @@ async function saveChangelog() {
     state.changelog.unshift({ id: Date.now(), ...payload });
   }
   closeModal('changelogModal');
-  renderChangelog();
+  renderChangelog(); syncPanel();
   toast('Wpis listy zmian zapisany.');
 }
 
@@ -1159,7 +1151,7 @@ async function deleteChangelog(id) {
   if (!confirm('Usunąć ten wpis?')) return;
   try { await apiFetch(`/api/changelog/${id}`, { method: 'DELETE' }); } catch {}
   state.changelog = state.changelog.filter(x => x.id !== id);
-  renderChangelog();
+  renderChangelog(); syncPanel();
   toast('Wpis usunięty.');
 }
 
