@@ -378,7 +378,7 @@
   <script>
   (function(){
     // Link do sklepu VIshop - podmienic po zalozeniu konta:
-    var VISHOP_URL = "";
+    var VISHOP_URL = "https://vishop.pl/shop/32523/server/30465";
     var PRODUCTS=[
       {id:"vip",cls:"vip",icon:"⭐",name:"VIP",price30:"9,99",priceEd:"19,99",hot:false},
       {id:"svip",cls:"svip",icon:"💎",name:"SVIP",price30:"14,99",priceEd:"29,99",hot:true},
@@ -488,8 +488,7 @@
       var x=t(),nick=document.getElementById("payNick").value.trim(),err=document.getElementById("payErr");
       if(!nick){err.textContent=x.errNick;err.style.display="block";return;}
       if(!VISHOP_URL){err.textContent=x.soon;err.style.display="block";return;}
-      var url=VISHOP_URL+(VISHOP_URL.indexOf("?")>-1?"&":"?")+"nick="+encodeURIComponent(nick)+"&product="+encodeURIComponent(cur.id+"-"+curDur);
-      window.location.href=url;
+window.location.href=VISHOP_URL;
     });
     Array.prototype.forEach.call(document.querySelectorAll("#durToggle button"),function(b){
       b.addEventListener("click",function(){curDur=b.getAttribute("data-dur");render();});
