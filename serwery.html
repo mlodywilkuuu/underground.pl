@@ -299,6 +299,16 @@
         </div>
         <div id="serversList"></div>
       </div>
+      <div style="margin-top:1.4rem;border-top:1px solid #e5e7eb;padding-top:1.1rem">
+        <div style="font-weight:900;color:#111827;margin-bottom:.7rem">Klucz stanu</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.55rem 1.2rem;color:#4b5563;font-size:.88rem">
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#22c55e"></span>Działa</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#eab308"></span>Ograniczone działanie</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#f97316"></span>Częściowy przestój</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#ef4444"></span>Istotny przestój</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#3b82f6"></span>Przerwa techniczna</span>
+        </div>
+      </div>
       <p style="text-align:center;color:#9ca3af;font-size:.82rem;margin:1.4rem 0 0">Status aktualizowany z panelu administracji</p>
     </div>
   </main>
@@ -385,8 +395,17 @@
 </script>
 <script>
 (function(){
-  var DEFAULT_SERVERS=[{name:"Earth SMP",status:"online"}];
-  var STATUS={online:{label:"Online",color:"#22c55e",bar:"#22c55e"},offline:{label:"Offline",color:"#ef4444",bar:"#ef4444"},przerwa:{label:"Przerwa techniczna",color:"#3b82f6",bar:"#3b82f6"}};
+  var DEFAULT_SERVERS=[{name:"Earth SMP",status:"dziala"}];
+  var STATUS={
+    dziala:{label:"Dzia\u0142a",color:"#16a34a",bar:"#22c55e",rank:0,icon:"\u2713",overall:"Wszystkie systemy dzia\u0142aj\u0105"},
+    przerwa:{label:"Przerwa techniczna",color:"#2563eb",bar:"#3b82f6",rank:1,icon:"\u23f8",overall:"Przerwa techniczna"},
+    ograniczone:{label:"Ograniczone dzia\u0142anie",color:"#ca8a04",bar:"#eab308",rank:2,icon:"!",overall:"Ograniczone dzia\u0142anie"},
+    czesciowy:{label:"Cz\u0119\u015bciowy przest\u00f3j",color:"#ea580c",bar:"#f97316",rank:3,icon:"!",overall:"Cz\u0119\u015bciowy przest\u00f3j"},
+    istotny:{label:"Istotny przest\u00f3j",color:"#dc2626",bar:"#ef4444",rank:4,icon:"!",overall:"Istotny przest\u00f3j"},
+    offline:{label:"Offline",color:"#6b7280",bar:"#991b1b",rank:5,icon:"!",overall:"Istotny przest\u00f3j"}
+  };
+  function normStatus(v){return v==="online"?"dziala":(STATUS[v]?v:"offline");}
+  function statusOf(sv){return STATUS[normStatus(sv&&sv.status)];}
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
   function uptimeBar(st){
     var seg="";
@@ -432,7 +451,7 @@
       if(!n)return;
       var srv=null;
       list.forEach(function(sv){if(sv&&n.server&&sv.name===n.server)srv=sv;});
-      add({name:n.server||"",status:srv?srv.status:"przerwa",noticeTitle:n.title||"",notice:n.text||"",noticeStart:n.start||"",noticeEnd:n.end||"",noticeDate:n.date||""});
+      add({name:n.server||"",status:srv?normStatus(srv.status):"przerwa",noticeTitle:n.title||"",notice:n.text||"",noticeStart:n.start||"",noticeEnd:n.end||"",noticeDate:n.date||""});
     });
     list.forEach(add);
     notices.sort(function(a,b){
@@ -441,7 +460,7 @@
     if(!notices.length){box.innerHTML="";return;}
     var now=new Date();
     box.innerHTML='<div style="margin:0 0 1.6rem;text-align:left">'+notices.map(function(sv){
-      var st=STATUS[sv.status]||STATUS.offline;
+      var st=statusOf(sv);
       var startD=parseDT(sv.noticeStart), endD=parseDT(sv.noticeEnd), dateD=parseDT(sv.noticeDate);
       var badgeD=startD||dateD;
       var title=String(sv.noticeTitle||"").trim();
@@ -485,20 +504,17 @@
     var overall=document.getElementById("overallStatus");
     var count=document.getElementById("serversCount");
     count.textContent=list.length+(list.length===1?" serwer":" serwer\u00f3w");
-    var hasOffline=list.some(function(sv){return (sv.status||"offline")==="offline";});
-    var hasPrzerwa=list.some(function(sv){return sv.status==="przerwa";});
-    var ov=!list.length?{icon:"\u2014",bg:"#9ca3af",text:"Brak serwer\u00f3w"}
-      :hasOffline?{icon:"!",bg:"#ef4444",text:"Wyst\u0119puj\u0105 problemy"}
-      :hasPrzerwa?{icon:"\u23f8",bg:"#3b82f6",text:"Przerwa techniczna"}
-      :{icon:"\u2713",bg:"#22c55e",text:"Wszystkie systemy dzia\u0142aj\u0105"};
+    var worst=list.length?list.map(statusOf).sort(function(a,b){return b.rank-a.rank;})[0]:null;
+    var ov=!worst?{icon:"\u2014",bg:"#9ca3af",text:"Brak serwer\u00f3w"}
+      :{icon:worst.icon,bg:worst.bar,text:worst.overall};
     overall.innerHTML='<div style="width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:'+ov.bg+';color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;box-shadow:0 10px 28px '+ov.bg+'55">'+ov.icon+'</div>'
       +'<h1 style="margin:0;font-size:clamp(26px,5vw,38px);font-weight:900;color:#111827">'+ov.text+'</h1>'
       +'<p style="margin:.5rem 0 0;color:#6b7280">Stan serwer\u00f3w UNDERGROUND</p>';
     renderNotices(list,noticeList||[]);
     if(!list.length){box.innerHTML='<p style="text-align:center;color:#6b7280;padding:1.5rem;margin:0">Brak serwer\u00f3w.</p>';return;}
     box.innerHTML=list.map(function(sv,idx){
-      var st=STATUS[sv.status]||STATUS.offline;
-      var pct=(sv.status==="online")?"100.0% dost\u0119pno\u015b\u0107":"\u2014 dost\u0119pno\u015b\u0107";
+      var st=statusOf(sv);
+      var pct=(normStatus(sv.status)==="dziala")?"100.0% dost\u0119pno\u015b\u0107":"\u2014 dost\u0119pno\u015b\u0107";
       return '<div style="padding:1.15rem 1.25rem 1.25rem;'+(idx?'border-top:1px solid #e5e7eb;':'')+'">'
         +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap">'
         +'<div style="font-weight:800;color:#111827;font-size:1.05rem">'+esc(sv.name||"Serwer")+'</div>'
