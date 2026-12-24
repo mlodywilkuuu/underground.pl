@@ -462,7 +462,6 @@
       var timeline=[];
       if(startD&&endD&&now>endD)timeline.push({label:"Zakończona",when:fmtDateTime(endD),color:"#16a34a"});
       if(startD&&now>=startD)timeline.push({label:"W trakcie",when:fmtDateTime(startD),color:"#2563eb"});
-      if(startD)timeline.push({label:"Zaplanowana",when:dateD?fmtDate(dateD):fmtDateTime(startD),color:"#9ca3af"});
       else if(dateD)timeline.push({label:"Opublikowana",when:fmtDate(dateD),color:"#9ca3af"});
       if(title&&sv.name)meta.push(sv.name);
       var text=esc(String(sv.notice||"").trim()).replace(/\n/g,"<br>");
