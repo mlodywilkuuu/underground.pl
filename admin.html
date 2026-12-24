@@ -242,6 +242,7 @@
   .badge-badamy { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
   .badge-naprawianie { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.45); }
   .badge-testowanie { background: rgba(6, 182, 212, 0.18); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.45); }
+  .badge-dziala::before,.badge-ograniczone::before,.badge-czesciowy::before,.badge-istotny::before,.badge-przerwa::before,.badge-wylaczone::before,.badge-monitorowanie::before,.badge-badamy::before,.badge-naprawianie::before,.badge-testowanie::before,.badge-wkrotce::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
   .badge-wkrotce { background: rgba(236, 72, 153, 0.18); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.45); }
 
   /* Table */
@@ -324,7 +325,7 @@
 <!-- LOGOWANIE -->
 <div id="loginScreen">
   <div class="login-card glass">
-    <div class="brand-badge">⛏ UNDERGROUND</div>
+    <div class="brand-badge">UNDERGROUND</div>
     <p class="login-sub">Panel Administracyjny • mcunderground.pl</p>
     <div id="loginError" class="login-error"></div>
     <form id="loginForm">
@@ -346,17 +347,17 @@
   <div class="layout">
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-badge" style="font-size:19px;">⛏ UNDERGROUND</div>
+        <div class="brand-badge" style="font-size:19px;">UNDERGROUND</div>
         <small>Panel zarządzania • mcunderground.pl</small>
       </div>
 
       <nav class="nav">
-        <button class="nav-btn active" data-tab="articles">📰 Artykuły</button>
-        <button class="nav-btn" data-tab="shop">🛒 Sklep i ceny</button>
-        <button class="nav-btn" data-tab="staff">🛡️ Administracja</button>
-        <button class="nav-btn" data-tab="accounts">🔑 Konta i hasła</button>
-        <button class="nav-btn" data-tab="servers">🖥️ Serwery</button>
-        <button class="nav-btn" data-tab="notices">📢 Komunikaty</button>
+        <button class="nav-btn active" data-tab="articles">Artykuły</button>
+        <button class="nav-btn" data-tab="shop">Sklep i ceny</button>
+        <button class="nav-btn" data-tab="staff">Administracja</button>
+        <button class="nav-btn" data-tab="accounts">Konta i hasła</button>
+        <button class="nav-btn" data-tab="servers">Serwery</button>
+        <button class="nav-btn" data-tab="notices">Komunikaty</button>
       </nav>
 
       <div class="sidebar-footer">
@@ -527,7 +528,7 @@
   <div class="modal">
     <div class="modal-header">
       <h2 id="articleModalTitle">Edycja artykułu</h2>
-      <button class="btn btn-sm" onclick="closeModal('articleModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('articleModal')"></button>
     </div>
     <input type="hidden" id="artId">
     <div class="field">
@@ -574,7 +575,7 @@
   <div class="modal">
     <div class="modal-header">
       <h2 id="shopModalTitle">Produkt w sklepie</h2>
-      <button class="btn btn-sm" onclick="closeModal('shopModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('shopModal')"></button>
     </div>
     <input type="hidden" id="shopId">
     <div class="grid-2">
@@ -626,7 +627,7 @@
   <div class="modal">
     <div class="modal-header">
       <h2 id="staffModalTitle">Członek ekipy</h2>
-      <button class="btn btn-sm" onclick="closeModal('staffModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('staffModal')"></button>
     </div>
     <input type="hidden" id="staffId">
     <div class="grid-2">
@@ -667,7 +668,7 @@
   <div class="modal">
     <div class="modal-header">
       <h2>Nowe konto w panelu</h2>
-      <button class="btn btn-sm" onclick="closeModal('accountModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('accountModal')"></button>
     </div>
     <div class="field">
       <label>Login</label>
@@ -697,7 +698,7 @@
   <div class="modal" style="max-width:440px;">
     <div class="modal-header">
       <h2>Reset hasła</h2>
-      <button class="btn btn-sm" onclick="closeModal('resetPassModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('resetPassModal')"></button>
     </div>
     <input type="hidden" id="resetAccId">
     <p style="color:var(--muted); font-size:13.5px; margin-bottom:14px;">
@@ -719,7 +720,7 @@
   <div class="modal">
     <div class="modal-header">
       <h2 id="serverModalTitle">Serwer</h2>
-      <button class="btn btn-sm" onclick="closeModal('serverModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('serverModal')"></button>
     </div>
     <input type="hidden" id="srvId">
     <div class="grid-2">
@@ -731,21 +732,21 @@
         <label>Status</label>
         <select id="srvStatus">
           <optgroup label="Działanie">
-            <option value="dziala">🟢 Działa — wszystko OK</option>
-            <option value="monitorowanie">🩵 Monitorowanie — obserwujemy serwer</option>
-            <option value="wkrotce">🩷 Wkrótce — jeszcze niedostępny</option>
+            <option value="dziala">Działa — wszystko OK</option>
+            <option value="monitorowanie">Monitorowanie — obserwujemy serwer</option>
+            <option value="wkrotce">Wkrótce — jeszcze niedostępny</option>
           </optgroup>
           <optgroup label="Problemy">
-            <option value="ograniczone">🟡 Ograniczone działanie — działa gorzej</option>
-            <option value="czesciowy">🟠 Częściowy przestój — część nie działa</option>
-            <option value="istotny">🔴 Istotny przestój — poważna awaria</option>
-            <option value="badamy">🟣 Badamy problem — szukamy przyczyny</option>
-            <option value="wylaczone">⚫ Wyłączone — serwer wyłączony</option>
+            <option value="ograniczone">Ograniczone działanie — działa gorzej</option>
+            <option value="czesciowy">Częściowy przestój — część nie działa</option>
+            <option value="istotny">Istotny przestój — poważna awaria</option>
+            <option value="badamy">Badamy problem — szukamy przyczyny</option>
+            <option value="wylaczone">Wyłączone — serwer wyłączony</option>
           </optgroup>
           <optgroup label="Prace">
-            <option value="przerwa">🔵 Przerwa techniczna — planowane prace</option>
-            <option value="naprawianie">🛠 Naprawianie — trwa naprawa</option>
-            <option value="testowanie">🧪 Testowanie — sprawdzamy zmiany</option>
+            <option value="przerwa">Przerwa techniczna — planowane prace</option>
+            <option value="naprawianie">Naprawianie — trwa naprawa</option>
+            <option value="testowanie">Testowanie — sprawdzamy zmiany</option>
           </optgroup>
         </select>
       </div>
@@ -762,7 +763,7 @@
   <div class="modal">
     <div class="modal-header">
       <h2 id="noticeModalTitle">Komunikat</h2>
-      <button class="btn btn-sm" onclick="closeModal('noticeModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('noticeModal')"></button>
     </div>
     <input type="hidden" id="ntcId">
     <div class="field"><label>Tytuł komunikatu</label>
@@ -1181,7 +1182,7 @@ async function deleteAccount(id) {
 }
 
 // SERWERY
-const SERVER_STATUS = { dziala: '🟢 Działa', ograniczone: '🟡 Ograniczone działanie', czesciowy: '🟠 Częściowy przestój', istotny: '🔴 Istotny przestój', przerwa: '🔵 Przerwa techniczna', wylaczone: '⚫ Wyłączone', monitorowanie: '🩵 Monitorowanie', badamy: '🟣 Badamy problem', naprawianie: '🛠 Naprawianie', testowanie: '🧪 Testowanie', wkrotce: '🩷 Wkrótce' };
+const SERVER_STATUS = { dziala: 'Działa', ograniczone: 'Ograniczone działanie', czesciowy: 'Częściowy przestój', istotny: 'Istotny przestój', przerwa: 'Przerwa techniczna', wylaczone: 'Wyłączone', monitorowanie: 'Monitorowanie', badamy: 'Badamy problem', naprawianie: 'Naprawianie', testowanie: 'Testowanie', wkrotce: 'Wkrótce' };
 const SERVER_BADGE = { dziala: 'badge-dziala', ograniczone: 'badge-ograniczone', czesciowy: 'badge-czesciowy', istotny: 'badge-istotny', przerwa: 'badge-przerwa', wylaczone: 'badge-wylaczone', monitorowanie: 'badge-monitorowanie', badamy: 'badge-badamy', naprawianie: 'badge-naprawianie', testowanie: 'badge-testowanie', wkrotce: 'badge-wkrotce' };
 const normServerStatus = v => v === 'online' ? 'dziala' : (v === 'offline' ? 'wylaczone' : (SERVER_STATUS[v] ? v : 'wylaczone'));
 function renderServers() {
