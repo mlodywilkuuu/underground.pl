@@ -482,9 +482,6 @@
                 <tr>
                   <th>Nazwa</th>
                   <th>Status</th>
-                  <th>Gracze</th>
-                  <th>Wersja</th>
-                  <th>IP</th>
                   <th>Akcje</th>
                 </tr>
               </thead>
@@ -711,26 +708,6 @@
         </select>
       </div>
     </div>
-    <div class="grid-2">
-      <div class="field">
-        <label>Gracze online</label>
-        <input id="srvOnline" type="number" min="0" placeholder="Zostaw puste = —">
-      </div>
-      <div class="field">
-        <label>Max graczy</label>
-        <input id="srvMax" type="number" min="0" placeholder="Zostaw puste = —">
-      </div>
-    </div>
-    <div class="grid-2">
-      <div class="field">
-        <label>Wersja</label>
-        <input id="srvVersion" type="text" placeholder="Np. 1.21.4">
-      </div>
-      <div class="field">
-        <label>IP</label>
-        <input id="srvIp" type="text" placeholder="mcunderground.pl">
-      </div>
-    </div>
     <div class="field">
       <label>Tytuł komunikatu (opcjonalnie)</label>
       <input id="srvNoticeTitle" type="text" placeholder="Np. Planowane prace techniczne – aktualizacje bezpieczeństwa">
@@ -787,7 +764,7 @@ let state = {
     { id: 1, login: 'admin', role: 'Admin', lastLogin: '—' }
   ],
   servers: [
-    { id: 1, name: 'Earth SMP', status: 'online', online: '', max: '', version: '1.21.4', ip: 'mcunderground.pl' }
+    { id: 1, name: 'Earth SMP', status: 'online' }
   ]
 };
 
@@ -1151,16 +1128,13 @@ const SERVER_BADGE = { online: 'badge-online', offline: 'badge-offline', przerwa
 function renderServers() {
   const tb = document.getElementById('serversTable');
   if (!state.servers.length) {
-    tb.innerHTML = '<tr><td colspan="6" class="empty">Brak serwerów.</td></tr>';
+    tb.innerHTML = '<tr><td colspan="3" class="empty">Brak serwerów.</td></tr>';
     return;
   }
   tb.innerHTML = state.servers.map(sv => `
     <tr>
       <td><strong>${escapeHtml(sv.name)}</strong>${(sv.notice || sv.noticeTitle) ? `<div style="color:var(--muted);font-size:.82rem;margin-top:.25rem">📢 ${escapeHtml(sv.noticeTitle || String(sv.notice||'').slice(0, 60))}${sv.noticeStart ? ` · ${escapeHtml(String(sv.noticeStart).replace('T',' '))}${sv.noticeEnd ? ' – ' + escapeHtml(String(sv.noticeEnd).replace('T',' ')) : ''}` : (sv.noticeDate ? ' · ' + escapeHtml(sv.noticeDate) : '')}</div>` : ''}</td>
       <td><span class="badge ${SERVER_BADGE[sv.status] || 'badge-rank'}">${escapeHtml(SERVER_STATUS[sv.status] || sv.status || '')}</span></td>
-      <td>${escapeHtml(sv.online === '' || sv.online == null ? '—' : sv.online)} / ${escapeHtml(sv.max === '' || sv.max == null ? '—' : sv.max)}</td>
-      <td>${escapeHtml(sv.version || '—')}</td>
-      <td>${escapeHtml(sv.ip || '')}</td>
       <td class="actions">
         <button class="btn btn-sm" onclick="openServerModal(${sv.id})">Edytuj</button>
         <button class="btn btn-danger btn-sm" onclick="deleteServer(${sv.id})">Usuń</button>
@@ -1175,10 +1149,6 @@ function openServerModal(id = null) {
   document.getElementById('srvId').value = item ? item.id : '';
   document.getElementById('srvName').value = item ? item.name : '';
   document.getElementById('srvStatus').value = item ? item.status : 'online';
-  document.getElementById('srvOnline').value = item && item.online !== '' && item.online != null ? item.online : '';
-  document.getElementById('srvMax').value = item && item.max !== '' && item.max != null ? item.max : '';
-  document.getElementById('srvVersion').value = item ? (item.version || '') : '';
-  document.getElementById('srvIp').value = item ? (item.ip || '') : 'mcunderground.pl';
   document.getElementById('srvNoticeTitle').value = item ? (item.noticeTitle || '') : '';
   document.getElementById('srvNoticeStart').value = item ? (item.noticeStart || '') : '';
   document.getElementById('srvNoticeEnd').value = item ? (item.noticeEnd || '') : '';
@@ -1189,15 +1159,9 @@ function openServerModal(id = null) {
 
 function saveServer() {
   const id = Number(document.getElementById('srvId').value) || null;
-  const onlineRaw = document.getElementById('srvOnline').value.trim();
-  const maxRaw = document.getElementById('srvMax').value.trim();
   const payload = {
     name: document.getElementById('srvName').value.trim(),
     status: document.getElementById('srvStatus').value,
-    online: onlineRaw === '' ? '' : Number(onlineRaw),
-    max: maxRaw === '' ? '' : Number(maxRaw),
-    version: document.getElementById('srvVersion').value.trim(),
-    ip: document.getElementById('srvIp').value.trim() || 'mcunderground.pl',
     noticeTitle: document.getElementById('srvNoticeTitle').value.trim(),
     noticeStart: document.getElementById('srvNoticeStart').value,
     noticeEnd: document.getElementById('srvNoticeEnd').value,
@@ -1209,7 +1173,7 @@ function saveServer() {
 
   if (id) {
     const idx = state.servers.findIndex(x => x.id === id);
-    if (idx > -1) state.servers[idx] = { ...state.servers[idx], ...payload };
+    if (idx > -1) state.servers[idx] = { id, ...payload };
   } else {
     state.servers.push({ id: Date.now(), ...payload });
   }
