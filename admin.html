@@ -348,6 +348,7 @@
         <button class="nav-btn" data-tab="staff">🛡️ Administracja</button>
         <button class="nav-btn" data-tab="accounts">🔑 Konta i hasła</button>
         <button class="nav-btn" data-tab="servers">🖥️ Serwery</button>
+        <button class="nav-btn" data-tab="notices">📢 Komunikaty</button>
       </nav>
 
       <div class="sidebar-footer">
@@ -486,6 +487,25 @@
                 </tr>
               </thead>
               <tbody id="serversTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- KOMUNIKATY -->
+      <section id="tab-notices" class="section">
+        <div class="topbar">
+          <div>
+            <h1>Komunikaty</h1>
+            <p>Dodawaj osobne komunikaty o przerwach i pracach — możesz dodać ich wiele, pokazują się na stronie Serwery.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openNoticeModal()">+ Dodaj komunikat</button>
+        </div>
+        <div class="card glass">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tytuł</th><th>Serwer</th><th>Termin</th><th>Stan</th><th>Akcje</th></tr></thead>
+              <tbody id="noticesTable"></tbody>
             </table>
           </div>
         </div>
@@ -708,31 +728,36 @@
         </select>
       </div>
     </div>
-    <div class="field">
-      <label>Tytuł komunikatu (opcjonalnie)</label>
-      <input id="srvNoticeTitle" type="text" placeholder="Np. Planowane prace techniczne – aktualizacje bezpieczeństwa">
-    </div>
-    <div class="grid-2">
-      <div class="field">
-        <label>Początek komunikatu / przerwy</label>
-        <input id="srvNoticeStart" type="datetime-local">
-      </div>
-      <div class="field">
-        <label>Koniec komunikatu / przerwy</label>
-        <input id="srvNoticeEnd" type="datetime-local">
-      </div>
-    </div>
-    <div class="field">
-      <label>Komunikat (opcjonalnie)</label>
-      <textarea id="srvNotice" rows="4" placeholder="Np. Planowane prace techniczne w godzinach 01:00–05:00. Serwer może być chwilowo niedostępny."></textarea>
-    </div>
-    <div class="field">
-      <label>Data komunikatu (opcjonalnie)</label>
-      <input id="srvNoticeDate" type="date">
-    </div>
     <div class="modal-footer">
       <button class="btn" onclick="closeModal('serverModal')">Anuluj</button>
       <button class="btn btn-primary" onclick="saveServer()">Zapisz serwer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL KOMUNIKATU -->
+<div id="noticeModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="noticeModalTitle">Komunikat</h2>
+      <button class="btn btn-sm" onclick="closeModal('noticeModal')">✕</button>
+    </div>
+    <input type="hidden" id="ntcId">
+    <div class="field"><label>Tytuł komunikatu</label>
+      <input id="ntcTitle" type="text" placeholder="Np. Planowane prace techniczne – aktualizacje bezpieczeństwa"></div>
+    <div class="field"><label>Serwer (opcjonalnie)</label>
+      <select id="ntcServer"></select></div>
+    <div class="grid-2">
+      <div class="field"><label>Początek</label><input id="ntcStart" type="datetime-local"></div>
+      <div class="field"><label>Koniec</label><input id="ntcEnd" type="datetime-local"></div>
+    </div>
+    <div class="field"><label>Data zaplanowania (opcjonalnie)</label>
+      <input id="ntcDate" type="date"></div>
+    <div class="field"><label>Treść komunikatu</label>
+      <textarea id="ntcText" rows="5" placeholder="Np. Planowane prace techniczne w godzinach 01:00–05:00. Serwer może być chwilowo niedostępny."></textarea></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('noticeModal')">Anuluj</button>
+      <button class="btn btn-primary" onclick="saveNotice()">Zapisz komunikat</button>
     </div>
   </div>
 </div>
@@ -765,7 +790,8 @@ let state = {
   ],
   servers: [
     { id: 1, name: 'Earth SMP', status: 'online' }
-  ]
+  ],
+  notices: []
 };
 
 function toast(msg) {
@@ -829,12 +855,21 @@ function showApp() {
   loadAllData();
 }
 
-async function syncPanel(){ try{ await apiFetch('/api/shop',{method:'PUT',body:JSON.stringify({promo:'START',discount:15,panelData:{shop:state.shop,staff:state.staff,accounts:state.accounts,servers:state.servers}})}); }catch(e){ toast('Błąd zapisu — wyloguj się i zaloguj ponownie.'); } }
+async function syncPanel(){ try{ await apiFetch('/api/shop',{method:'PUT',body:JSON.stringify({promo:'START',discount:15,panelData:{shop:state.shop,staff:state.staff,accounts:state.accounts,servers:state.servers,notices:state.notices}})}); }catch(e){ toast('Błąd zapisu — wyloguj się i zaloguj ponownie.'); } }
+function migrateLegacyNotices(){
+  state.servers.forEach(sv=>{
+    if(sv && (String(sv.notice||'').trim() || String(sv.noticeTitle||'').trim())){
+      const n={title:sv.noticeTitle||'',text:sv.notice||'',start:sv.noticeStart||'',end:sv.noticeEnd||'',date:sv.noticeDate||'',server:sv.name||''};
+      if(!state.notices.some(x=>x.title===n.title && x.start===n.start && x.text===n.text)) state.notices.push({id:Date.now()+Math.floor(Math.random()*100000),...n});
+    }
+    if(sv){ delete sv.notice; delete sv.noticeTitle; delete sv.noticeStart; delete sv.noticeEnd; delete sv.noticeDate; }
+  });
+}
 async function loadAllData() {
   try {
     const [a, sh] = await Promise.allSettled([apiFetch('/api/articles'), apiFetch('/api/shop')]);
     if (a.status === 'fulfilled' && Array.isArray(a.value)) state.articles = a.value;
-    if (sh.status === 'fulfilled' && sh.value && sh.value.panelData) { const d=sh.value.panelData; if(Array.isArray(d.shop))state.shop=d.shop; if(Array.isArray(d.staff))state.staff=d.staff; if(Array.isArray(d.accounts))state.accounts=d.accounts; if(Array.isArray(d.servers))state.servers=d.servers; }
+    if (sh.status === 'fulfilled' && sh.value && sh.value.panelData) { const d=sh.value.panelData; if(Array.isArray(d.shop))state.shop=d.shop; if(Array.isArray(d.staff))state.staff=d.staff; if(Array.isArray(d.accounts))state.accounts=d.accounts; if(Array.isArray(d.servers))state.servers=d.servers; if(Array.isArray(d.notices))state.notices=d.notices; migrateLegacyNotices(); }
   } catch {}
   renderAll();
 }
@@ -845,6 +880,7 @@ function renderAll() {
   renderStaff();
   renderAccounts();
   renderServers();
+  renderNotices();
 }
 
 // Nawigacja boczna
@@ -1133,7 +1169,7 @@ function renderServers() {
   }
   tb.innerHTML = state.servers.map(sv => `
     <tr>
-      <td><strong>${escapeHtml(sv.name)}</strong>${(sv.notice || sv.noticeTitle) ? `<div style="color:var(--muted);font-size:.82rem;margin-top:.25rem">📢 ${escapeHtml(sv.noticeTitle || String(sv.notice||'').slice(0, 60))}${sv.noticeStart ? ` · ${escapeHtml(String(sv.noticeStart).replace('T',' '))}${sv.noticeEnd ? ' – ' + escapeHtml(String(sv.noticeEnd).replace('T',' ')) : ''}` : (sv.noticeDate ? ' · ' + escapeHtml(sv.noticeDate) : '')}</div>` : ''}</td>
+      <td><strong>${escapeHtml(sv.name)}</strong></td>
       <td><span class="badge ${SERVER_BADGE[sv.status] || 'badge-rank'}">${escapeHtml(SERVER_STATUS[sv.status] || sv.status || '')}</span></td>
       <td class="actions">
         <button class="btn btn-sm" onclick="openServerModal(${sv.id})">Edytuj</button>
@@ -1149,11 +1185,6 @@ function openServerModal(id = null) {
   document.getElementById('srvId').value = item ? item.id : '';
   document.getElementById('srvName').value = item ? item.name : '';
   document.getElementById('srvStatus').value = item ? item.status : 'online';
-  document.getElementById('srvNoticeTitle').value = item ? (item.noticeTitle || '') : '';
-  document.getElementById('srvNoticeStart').value = item ? (item.noticeStart || '') : '';
-  document.getElementById('srvNoticeEnd').value = item ? (item.noticeEnd || '') : '';
-  document.getElementById('srvNotice').value = item ? (item.notice || '') : '';
-  document.getElementById('srvNoticeDate').value = item ? (item.noticeDate || '') : '';
   openModal('serverModal');
 }
 
@@ -1161,15 +1192,9 @@ function saveServer() {
   const id = Number(document.getElementById('srvId').value) || null;
   const payload = {
     name: document.getElementById('srvName').value.trim(),
-    status: document.getElementById('srvStatus').value,
-    noticeTitle: document.getElementById('srvNoticeTitle').value.trim(),
-    noticeStart: document.getElementById('srvNoticeStart').value,
-    noticeEnd: document.getElementById('srvNoticeEnd').value,
-    notice: document.getElementById('srvNotice').value.trim(),
-    noticeDate: document.getElementById('srvNoticeDate').value
+    status: document.getElementById('srvStatus').value
   };
   if (!payload.name) return toast('Podaj nazwę serwera.');
-  if (payload.noticeStart && payload.noticeEnd && payload.noticeEnd <= payload.noticeStart) return toast('Koniec komunikatu musi być po początku.');
 
   if (id) {
     const idx = state.servers.findIndex(x => x.id === id);
@@ -1187,6 +1212,78 @@ function deleteServer(id) {
   state.servers = state.servers.filter(x => x.id !== id);
   renderServers(); syncPanel();
   toast('Serwer usunięty.');
+}
+
+// KOMUNIKATY
+function noticeState(n){
+  const now=new Date(), a=n.start?new Date(n.start):null, b=n.end?new Date(n.end):null;
+  if(a && !isNaN(a) && now<a) return 'Zaplanowana';
+  if(b && !isNaN(b) && now>b) return 'Zakończona';
+  if(a && !isNaN(a)) return 'W trakcie';
+  return '—';
+}
+function renderNotices(){
+  const tb=document.getElementById('noticesTable'); if(!tb) return;
+  if(!state.notices.length){ tb.innerHTML='<tr><td colspan="5" class="empty">Brak komunikatów. Dodaj pierwszy przyciskiem powyżej.</td></tr>'; return; }
+  const list=state.notices.slice().sort((a,b)=>String(b.start||b.date||'').localeCompare(String(a.start||a.date||'')));
+  tb.innerHTML=list.map(n=>`
+    <tr>
+      <td><strong>${escapeHtml(n.title || String(n.text||'').slice(0,60) || 'Komunikat')}</strong>${n.text?`<div style="color:var(--muted);font-size:.82rem;margin-top:.25rem">${escapeHtml(String(n.text).slice(0,90))}</div>`:''}</td>
+      <td>${escapeHtml(n.server || '—')}</td>
+      <td>${n.start?escapeHtml(String(n.start).replace('T',' '))+(n.end?' – '+escapeHtml(String(n.end).replace('T',' ')):''):(n.date?escapeHtml(n.date):'—')}</td>
+      <td>${escapeHtml(noticeState(n))}</td>
+      <td class="actions">
+        <button class="btn btn-sm" onclick="openNoticeModal(${n.id})">Edytuj</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteNotice(${n.id})">Usuń</button>
+      </td>
+    </tr>`).join('');
+}
+function fillNoticeServers(selected){
+  const sel=document.getElementById('ntcServer');
+  const names=state.servers.map(sv=>sv.name).filter(Boolean);
+  if(selected && !names.includes(selected)) names.push(selected);
+  sel.innerHTML='<option value="">— brak / wszystkie —</option>'+names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+  sel.value=selected||'';
+}
+function openNoticeModal(id=null){
+  const item=state.notices.find(x=>x.id===id);
+  document.getElementById('noticeModalTitle').textContent=item?'Edycja komunikatu':'Nowy komunikat';
+  document.getElementById('ntcId').value=item?item.id:'';
+  document.getElementById('ntcTitle').value=item?(item.title||''):'';
+  fillNoticeServers(item?(item.server||''):'');
+  document.getElementById('ntcStart').value=item?(item.start||''):'';
+  document.getElementById('ntcEnd').value=item?(item.end||''):'';
+  document.getElementById('ntcDate').value=item?(item.date||''):'';
+  document.getElementById('ntcText').value=item?(item.text||''):'';
+  openModal('noticeModal');
+}
+function saveNotice(){
+  const id=Number(document.getElementById('ntcId').value)||null;
+  const payload={
+    title:document.getElementById('ntcTitle').value.trim(),
+    server:document.getElementById('ntcServer').value,
+    start:document.getElementById('ntcStart').value,
+    end:document.getElementById('ntcEnd').value,
+    date:document.getElementById('ntcDate').value,
+    text:document.getElementById('ntcText').value.trim()
+  };
+  if(!payload.title && !payload.text) return toast('Podaj tytuł albo treść komunikatu.');
+  if(payload.start && payload.end && payload.end<=payload.start) return toast('Koniec musi być po początku.');
+  if(id){
+    const idx=state.notices.findIndex(x=>x.id===id);
+    if(idx>-1) state.notices[idx]={id,...payload};
+  }else{
+    state.notices.push({id:Date.now(),...payload});
+  }
+  closeModal('noticeModal');
+  renderNotices(); syncPanel();
+  toast('Komunikat zapisany.');
+}
+function deleteNotice(id){
+  if(!confirm('Usunąć ten komunikat?')) return;
+  state.notices=state.notices.filter(x=>x.id!==id);
+  renderNotices(); syncPanel();
+  toast('Komunikat usunięty.');
 }
 
 function escapeHtml(str) {

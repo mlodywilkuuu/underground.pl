@@ -419,10 +419,23 @@
     var top=d?MONTHS[d.getMonth()]:"INFO", bottom=d?String(d.getDate()):"";
     return '<div style="flex:0 0 54px;text-align:center;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:10px;padding:.45rem .2rem;font-weight:900;line-height:1.15"><div style="font-size:.72rem;letter-spacing:.08em">'+top+'</div>'+(bottom?'<div style="font-size:1.05rem">'+bottom+'</div>':'')+'</div>';
   }
-  function renderNotices(list){
+  function renderNotices(list,noticeList){
     var box=document.getElementById("serverNotices");
     if(!box)return;
-    var notices=list.filter(function(sv){return sv&&(String(sv.notice||"").trim()||String(sv.noticeTitle||"").trim());}).slice().sort(function(a,b){
+    var seen={}, notices=[];
+    function add(n){
+      if(!n||!(String(n.notice||"").trim()||String(n.noticeTitle||"").trim()))return;
+      var key=String(n.noticeTitle||"")+"|"+String(n.noticeStart||"")+"|"+String(n.notice||"");
+      if(seen[key])return; seen[key]=1; notices.push(n);
+    }
+    (noticeList||[]).forEach(function(n){
+      if(!n)return;
+      var srv=null;
+      list.forEach(function(sv){if(sv&&n.server&&sv.name===n.server)srv=sv;});
+      add({name:n.server||"",status:srv?srv.status:"przerwa",noticeTitle:n.title||"",notice:n.text||"",noticeStart:n.start||"",noticeEnd:n.end||"",noticeDate:n.date||""});
+    });
+    list.forEach(add);
+    notices.sort(function(a,b){
       return String(b.noticeStart||b.noticeDate||"").localeCompare(String(a.noticeStart||a.noticeDate||""));
     });
     if(!notices.length){box.innerHTML="";return;}
@@ -451,6 +464,7 @@
       if(startD&&now>=startD)timeline.push({label:"W trakcie",when:fmtDateTime(startD),color:"#2563eb"});
       if(startD)timeline.push({label:"Zaplanowana",when:dateD?fmtDate(dateD):fmtDateTime(startD),color:"#9ca3af"});
       else if(dateD)timeline.push({label:"Opublikowana",when:fmtDate(dateD),color:"#9ca3af"});
+      if(title&&sv.name)meta.push(sv.name);
       var text=esc(String(sv.notice||"").trim()).replace(/\n/g,"<br>");
       return '<div style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.4rem">'
         +noticeBadge(badgeD)
@@ -467,7 +481,7 @@
         +'</div></div></div>';
     }).join("")+'</div>';
   }
-  function render(list){
+  function render(list,noticeList){
     var box=document.getElementById("serversList");
     var overall=document.getElementById("overallStatus");
     var count=document.getElementById("serversCount");
@@ -481,7 +495,7 @@
     overall.innerHTML='<div style="width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:'+ov.bg+';color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;box-shadow:0 10px 28px '+ov.bg+'55">'+ov.icon+'</div>'
       +'<h1 style="margin:0;font-size:clamp(26px,5vw,38px);font-weight:900;color:#111827">'+ov.text+'</h1>'
       +'<p style="margin:.5rem 0 0;color:#6b7280">Stan serwer\u00f3w UNDERGROUND</p>';
-    renderNotices(list);
+    renderNotices(list,noticeList||[]);
     if(!list.length){box.innerHTML='<p style="text-align:center;color:#6b7280;padding:1.5rem;margin:0">Brak serwer\u00f3w.</p>';return;}
     box.innerHTML=list.map(function(sv,idx){
       var st=STATUS[sv.status]||STATUS.offline;
@@ -495,9 +509,9 @@
         +'</div>';
     }).join("");
   }
-  render(DEFAULT_SERVERS);
+  render(DEFAULT_SERVERS,[]);
   fetch("https://panel.mlodywilkuu.workers.dev/api/shop").then(function(r){return r.json();}).then(function(d){
-    if(d&&d.panelData&&Array.isArray(d.panelData.servers))render(d.panelData.servers);
+    if(d&&d.panelData)render(Array.isArray(d.panelData.servers)?d.panelData.servers:DEFAULT_SERVERS,Array.isArray(d.panelData.notices)?d.panelData.notices:[]);
   }).catch(function(){});
 })();
 </script>
