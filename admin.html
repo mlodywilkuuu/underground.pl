@@ -236,7 +236,6 @@
   .badge-ograniczone { background: rgba(234, 179, 8, 0.18); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.45); }
   .badge-czesciowy { background: rgba(249, 115, 22, 0.18); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.45); }
   .badge-istotny { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
-  .badge-offline { background: rgba(107, 114, 128, 0.22); color: #d1d5db; border: 1px solid rgba(153, 27, 27, 0.55); }
   .badge-przerwa { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
   .badge-wylaczone { background: rgba(107, 114, 128, 0.22); color: #d1d5db; border: 1px solid rgba(156, 163, 175, 0.5); }
   .badge-monitorowanie { background: rgba(20, 184, 166, 0.18); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.45); }
@@ -731,18 +730,23 @@
       <div class="field">
         <label>Status</label>
         <select id="srvStatus">
-          <option value="dziala">🟢 Działa</option>
-          <option value="ograniczone">🟡 Ograniczone działanie</option>
-          <option value="czesciowy">🟠 Częściowy przestój</option>
-          <option value="istotny">🔴 Istotny przestój</option>
-          <option value="przerwa">🔵 Przerwa techniczna</option>
-          <option value="offline">⚫ Offline</option>
-          <option value="wylaczone">⏻ Wyłączone</option>
-          <option value="monitorowanie">👁 Monitorowanie</option>
-          <option value="badamy">🔍 Badamy problem</option>
-          <option value="naprawianie">🛠 Naprawianie</option>
-          <option value="testowanie">🧪 Testowanie</option>
-          <option value="wkrotce">🔜 Wkrótce</option>
+          <optgroup label="Działanie">
+            <option value="dziala">🟢 Działa — wszystko OK</option>
+            <option value="monitorowanie">🩵 Monitorowanie — obserwujemy serwer</option>
+            <option value="wkrotce">🩷 Wkrótce — jeszcze niedostępny</option>
+          </optgroup>
+          <optgroup label="Problemy">
+            <option value="ograniczone">🟡 Ograniczone działanie — działa gorzej</option>
+            <option value="czesciowy">🟠 Częściowy przestój — część nie działa</option>
+            <option value="istotny">🔴 Istotny przestój — poważna awaria</option>
+            <option value="badamy">🟣 Badamy problem — szukamy przyczyny</option>
+            <option value="wylaczone">⚫ Wyłączone — serwer wyłączony</option>
+          </optgroup>
+          <optgroup label="Prace">
+            <option value="przerwa">🔵 Przerwa techniczna — planowane prace</option>
+            <option value="naprawianie">🛠 Naprawianie — trwa naprawa</option>
+            <option value="testowanie">🧪 Testowanie — sprawdzamy zmiany</option>
+          </optgroup>
         </select>
       </div>
     </div>
@@ -1177,9 +1181,9 @@ async function deleteAccount(id) {
 }
 
 // SERWERY
-const SERVER_STATUS = { dziala: '🟢 Działa', ograniczone: '🟡 Ograniczone działanie', czesciowy: '🟠 Częściowy przestój', istotny: '🔴 Istotny przestój', przerwa: '🔵 Przerwa techniczna', offline: '⚫ Offline', wylaczone: '⏻ Wyłączone', monitorowanie: '👁 Monitorowanie', badamy: '🔍 Badamy problem', naprawianie: '🛠 Naprawianie', testowanie: '🧪 Testowanie', wkrotce: '🔜 Wkrótce' };
-const SERVER_BADGE = { dziala: 'badge-dziala', ograniczone: 'badge-ograniczone', czesciowy: 'badge-czesciowy', istotny: 'badge-istotny', przerwa: 'badge-przerwa', offline: 'badge-offline', wylaczone: 'badge-wylaczone', monitorowanie: 'badge-monitorowanie', badamy: 'badge-badamy', naprawianie: 'badge-naprawianie', testowanie: 'badge-testowanie', wkrotce: 'badge-wkrotce' };
-const normServerStatus = v => v === 'online' ? 'dziala' : (SERVER_STATUS[v] ? v : 'offline');
+const SERVER_STATUS = { dziala: '🟢 Działa', ograniczone: '🟡 Ograniczone działanie', czesciowy: '🟠 Częściowy przestój', istotny: '🔴 Istotny przestój', przerwa: '🔵 Przerwa techniczna', wylaczone: '⚫ Wyłączone', monitorowanie: '🩵 Monitorowanie', badamy: '🟣 Badamy problem', naprawianie: '🛠 Naprawianie', testowanie: '🧪 Testowanie', wkrotce: '🩷 Wkrótce' };
+const SERVER_BADGE = { dziala: 'badge-dziala', ograniczone: 'badge-ograniczone', czesciowy: 'badge-czesciowy', istotny: 'badge-istotny', przerwa: 'badge-przerwa', wylaczone: 'badge-wylaczone', monitorowanie: 'badge-monitorowanie', badamy: 'badge-badamy', naprawianie: 'badge-naprawianie', testowanie: 'badge-testowanie', wkrotce: 'badge-wkrotce' };
+const normServerStatus = v => v === 'online' ? 'dziala' : (v === 'offline' ? 'wylaczone' : (SERVER_STATUS[v] ? v : 'wylaczone'));
 function renderServers() {
   const tb = document.getElementById('serversTable');
   if (!state.servers.length) {

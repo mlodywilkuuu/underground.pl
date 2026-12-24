@@ -272,7 +272,7 @@
         <div class="nav-menu">
           <a href="regulamin"><span data-i18n="navRules">Regulamin</span></a>
           <a href="polityka"><span data-i18n="navPrivacy">Polityka prywatności</span></a>
-          <a href="serwery"><span>Serwery</span></a><a href="statystyki"><span data-i18n="navStats">Statystyki</span><span class="badge-nav" data-i18n="badgeNew">NOWE</span></a><a href="mapa"><span>Mapa</span><span class="badge-nav" data-i18n="badgeNew">NOWE</span></a>
+          <a href="serwery"><span data-i18n="navServers">Serwery</span></a><a href="statystyki"><span data-i18n="navStats">Statystyki</span><span class="badge-nav" data-i18n="badgeNew">NOWE</span></a><a href="mapa"><span data-i18n="navMap">Mapa</span><span class="badge-nav" data-i18n="badgeNew">NOWE</span></a>
         </div>
       </div>
     </nav>
@@ -294,12 +294,12 @@
       <div id="serverNotices"></div>
       <div style="border:1px solid #e5e7eb;border-radius:12px;overflow:hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;background:#f9fafb;border-bottom:1px solid #e5e7eb">
-          <b style="font-size:1.05rem;color:#111827">Serwery Minecraft</b>
+          <b style="font-size:1.05rem;color:#111827" data-i18n="srvMinecraft">Serwery Minecraft</b>
           <span id="serversCount" style="color:#6b7280;font-size:.9rem;font-weight:700"></span>
         </div>
         <div id="serversList"></div>
       </div>
-      <p style="text-align:center;color:#9ca3af;font-size:.82rem;margin:1.4rem 0 0">Status aktualizowany z panelu administracji</p>
+      <p style="text-align:center;color:#9ca3af;font-size:.82rem;margin:1.4rem 0 0" data-i18n="srvUpdated">Status aktualizowany z panelu administracji</p>
     </div>
   </main>
   <footer style="position:relative;z-index:1;text-align:center;padding:2rem 1rem;color:#c4b5fd;font-size:.9rem;text-shadow:0 2px 10px rgba(0,0,0,.85)">
@@ -318,12 +318,12 @@
     {code:"de",name:"Deutsch"},{code:"es",name:"Español"},{code:"it",name:"Italiano"}
   ];
   var STR = {
-    pl:{navPrivacy:"Polityka prywatności",footIp:"IP serwera",modeSub:"Mapa Ziemi, państwa, miasta, wojny i sojusze — zbuduj swoje imperium.",modeSurv:"Mapa Ziemi",modeSurvD:"Cały świat w Minecraft — wybierz kontynent i zajmij swoje miejsce na mapie.",modeEco:"Państwa i miasta",modeEcoD:"Zakładaj miasta i państwa, rozwijaj terytorium i buduj potęgę.",modeJobs:"Ekonomia",modeJobsD:"Zarabiaj, handluj z graczami i rozwijaj gospodarkę swojego państwa.",modePlots:"Wojny",modePlotsD:"Walcz o terytorium i zasoby — broń granic albo podbijaj sąsiadów.",modePass:"Sojusze",modePassD:"Zawieraj sojusze, podpisuj pakty i wspólnie planuj wojny.",modeCrates:"Działki",modeCratesD:"Zabezpiecz swój teren w mieście i buduj bez obaw o griefing.",modeFish:"Karnet i zadania",modeFishD:"100 poziomów, zadania dzienne, weekendowe i miesięczne oraz nagrody.",modeRank:"Rankingi",modeRankD:"Sprawdzaj statystyki i rywalizuj o pierwsze miejsce.",footNote:"Serwer nie jest powiązany z Mojang ani Microsoft.",navMode:"Tryb",navModeSE:"Earth SMP",navBeta:"Beta testy",navTeam:"Ekipa",navMore:"Więcej",badgeNew:"NOWE",navUpdates:"Aktualizacje",navStart:"Start",navShop:"Sklep",navRules:"Regulamin",navStats:"Statystyki",players:"graczy online",selected:"Wybrany język",lang:"Język"},
-    en:{navPrivacy:"Privacy Policy",footIp:"Server IP",modeSub:"Earth map, nations, cities, wars and alliances — build your empire.",modeSurv:"Earth Map",modeSurvD:"The whole world in Minecraft — pick a continent and claim your place on the map.",modeEco:"Nations and cities",modeEcoD:"Found cities and nations, expand your territory and build power.",modeJobs:"Economy",modeJobsD:"Earn money, trade with players and grow your nation economy.",modePlots:"Wars",modePlotsD:"Fight for territory and resources — defend your borders or conquer neighbours.",modePass:"Alliances",modePassD:"Form alliances, sign pacts and plan wars together.",modeCrates:"Plots",modeCratesD:"Protect your land in a city and build without fear of griefing.",modeFish:"Pass and quests",modeFishD:"100 levels, daily, weekend and monthly quests with rewards.",modeRank:"Rankings",modeRankD:"Check statistics and compete for first place.",footNote:"This server is not affiliated with Mojang or Microsoft.",navMode:"Mode",navModeSE:"Earth SMP",navBeta:"Beta tests",navTeam:"Team",navMore:"More",badgeNew:"NEW",navUpdates:"Updates",navStart:"Home",navShop:"Shop",navRules:"Rules",navStats:"Statistics",players:"players online",selected:"Selected language",lang:"Language"},
-    ru:{navPrivacy:"Политика конфиденциальности",footIp:"IP сервера",footNote:"Сервер не связан с Mojang или Microsoft.",navMode:"Режим",navModeSE:"Earth SMP",navBeta:"Бета-тест",navTeam:"Команда",navMore:"Ещё",badgeNew:"НОВОЕ",navUpdates:"Обновления",navStart:"Главная",navShop:"Магазин",navRules:"Правила",navStats:"Статистика",players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык"},
-    de:{navPrivacy:"Datenschutzerklärung",footIp:"Server-IP",footNote:"Dieser Server ist nicht mit Mojang oder Microsoft verbunden.",navMode:"Modus",navModeSE:"Earth SMP",navBeta:"Beta-Tests",navTeam:"Team",navMore:"Mehr",badgeNew:"NEU",navUpdates:"Updates",navStart:"Start",navShop:"Shop",navRules:"Regeln",navStats:"Statistiken",players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache"},
-    es:{navPrivacy:"Política de privacidad",footIp:"IP del servidor",footNote:"Este servidor no está afiliado a Mojang ni Microsoft.",navMode:"Modo",navModeSE:"Earth SMP",navBeta:"Beta",navTeam:"Equipo",navMore:"Más",badgeNew:"NUEVO",navUpdates:"Actualizaciones",navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma"},
-    it:{navPrivacy:"Privacy",footIp:"IP del server",footNote:"Questo server non è affiliato a Mojang o Microsoft.",navMode:"Modalità",navModeSE:"Earth SMP",navBeta:"Beta",navTeam:"Team",navMore:"Altro",badgeNew:"NUOVO",navUpdates:"Aggiornamenti",navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua"}
+    pl:{navPrivacy:"Polityka prywatności",footIp:"IP serwera",modeSub:"Mapa Ziemi, państwa, miasta, wojny i sojusze — zbuduj swoje imperium.",modeSurv:"Mapa Ziemi",modeSurvD:"Cały świat w Minecraft — wybierz kontynent i zajmij swoje miejsce na mapie.",modeEco:"Państwa i miasta",modeEcoD:"Zakładaj miasta i państwa, rozwijaj terytorium i buduj potęgę.",modeJobs:"Ekonomia",modeJobsD:"Zarabiaj, handluj z graczami i rozwijaj gospodarkę swojego państwa.",modePlots:"Wojny",modePlotsD:"Walcz o terytorium i zasoby — broń granic albo podbijaj sąsiadów.",modePass:"Sojusze",modePassD:"Zawieraj sojusze, podpisuj pakty i wspólnie planuj wojny.",modeCrates:"Działki",modeCratesD:"Zabezpiecz swój teren w mieście i buduj bez obaw o griefing.",modeFish:"Karnet i zadania",modeFishD:"100 poziomów, zadania dzienne, weekendowe i miesięczne oraz nagrody.",modeRank:"Rankingi",modeRankD:"Sprawdzaj statystyki i rywalizuj o pierwsze miejsce.",footNote:"Serwer nie jest powiązany z Mojang ani Microsoft.",navMode:"Tryb",navModeSE:"Earth SMP",navBeta:"Beta testy",navTeam:"Ekipa",navMore:"Więcej",badgeNew:"NOWE",navUpdates:"Aktualizacje",navStart:"Start",navShop:"Sklep",navRules:"Regulamin",navStats:"Statystyki",players:"graczy online",selected:"Wybrany język",lang:"Język",navServers:"Serwery",navMap:"Mapa",srvMinecraft:"Serwery Minecraft",srvUpdated:"Status aktualizowany z panelu administracji"},
+    en:{navPrivacy:"Privacy Policy",footIp:"Server IP",modeSub:"Earth map, nations, cities, wars and alliances — build your empire.",modeSurv:"Earth Map",modeSurvD:"The whole world in Minecraft — pick a continent and claim your place on the map.",modeEco:"Nations and cities",modeEcoD:"Found cities and nations, expand your territory and build power.",modeJobs:"Economy",modeJobsD:"Earn money, trade with players and grow your nation economy.",modePlots:"Wars",modePlotsD:"Fight for territory and resources — defend your borders or conquer neighbours.",modePass:"Alliances",modePassD:"Form alliances, sign pacts and plan wars together.",modeCrates:"Plots",modeCratesD:"Protect your land in a city and build without fear of griefing.",modeFish:"Pass and quests",modeFishD:"100 levels, daily, weekend and monthly quests with rewards.",modeRank:"Rankings",modeRankD:"Check statistics and compete for first place.",footNote:"This server is not affiliated with Mojang or Microsoft.",navMode:"Mode",navModeSE:"Earth SMP",navBeta:"Beta tests",navTeam:"Team",navMore:"More",badgeNew:"NEW",navUpdates:"Updates",navStart:"Home",navShop:"Shop",navRules:"Rules",navStats:"Statistics",players:"players online",selected:"Selected language",lang:"Language",navServers:"Servers",navMap:"Map",srvMinecraft:"Minecraft Servers",srvUpdated:"Status updated from the admin panel"},
+    ru:{navPrivacy:"Политика конфиденциальности",footIp:"IP сервера",footNote:"Сервер не связан с Mojang или Microsoft.",navMode:"Режим",navModeSE:"Earth SMP",navBeta:"Бета-тест",navTeam:"Команда",navMore:"Ещё",badgeNew:"НОВОЕ",navUpdates:"Обновления",navStart:"Главная",navShop:"Магазин",navRules:"Правила",navStats:"Статистика",players:"игроков онлайн",selected:"Выбранный язык",lang:"Язык",navServers:"Серверы",navMap:"Карта",srvMinecraft:"Серверы Minecraft",srvUpdated:"Статус обновляется из панели администратора"},
+    de:{navPrivacy:"Datenschutzerklärung",footIp:"Server-IP",footNote:"Dieser Server ist nicht mit Mojang oder Microsoft verbunden.",navMode:"Modus",navModeSE:"Earth SMP",navBeta:"Beta-Tests",navTeam:"Team",navMore:"Mehr",badgeNew:"NEU",navUpdates:"Updates",navStart:"Start",navShop:"Shop",navRules:"Regeln",navStats:"Statistiken",players:"Spieler online",selected:"Ausgewählte Sprache",lang:"Sprache",navServers:"Server",navMap:"Karte",srvMinecraft:"Minecraft-Server",srvUpdated:"Status wird im Admin-Panel aktualisiert"},
+    es:{navPrivacy:"Política de privacidad",footIp:"IP del servidor",footNote:"Este servidor no está afiliado a Mojang ni Microsoft.",navMode:"Modo",navModeSE:"Earth SMP",navBeta:"Beta",navTeam:"Equipo",navMore:"Más",badgeNew:"NUEVO",navUpdates:"Actualizaciones",navStart:"Inicio",navShop:"Tienda",navRules:"Reglas",navStats:"Estadísticas",players:"jugadores en línea",selected:"Idioma seleccionado",lang:"Idioma",navServers:"Servidores",navMap:"Mapa",srvMinecraft:"Servidores de Minecraft",srvUpdated:"Estado actualizado desde el panel de administración"},
+    it:{navPrivacy:"Privacy",footIp:"IP del server",footNote:"Questo server non è affiliato a Mojang o Microsoft.",navMode:"Modalità",navModeSE:"Earth SMP",navBeta:"Beta",navTeam:"Team",navMore:"Altro",badgeNew:"NUOVO",navUpdates:"Aggiornamenti",navStart:"Home",navShop:"Negozio",navRules:"Regole",navStats:"Statistiche",players:"giocatori online",selected:"Lingua selezionata",lang:"Lingua",navServers:"Server",navMap:"Mappa",srvMinecraft:"Server Minecraft",srvUpdated:"Stato aggiornato dal pannello di amministrazione"}
   };
   var playerCount = 0;
   function refreshOnline(){ fetch("https://underground-stats.mlodywilkuu.workers.dev/api/online").then(function(r){return r.json();}).then(function(d){ if(typeof d.online==="number"){ playerCount=d.online; document.getElementById("playersCount").textContent=playerCount; } }).catch(function(){}); }
@@ -386,22 +386,35 @@
 <script>
 (function(){
   var DEFAULT_SERVERS=[{name:"Earth SMP",status:"dziala"}];
+
+  var L10N={"pl": {"allOk": "Wszystkie systemy działają", "navServers": "Serwery", "stateOf": "Stan serwerów UNDERGROUND", "noServers": "Brak serwerów", "noServersDot": "Brak serwerów.", "server": "Serwer", "one": "serwer", "few": "serwery", "many": "serwerów", "daysAgo": "90 dni temu", "today": "Dziś", "uptime": "dostępność", "scheduled": "Zaplanowana", "inProgress": "W trakcie", "completed": "Zakończona", "published": "Opublikowana", "fromTxt": "od", "at": "o", "hour": ["godzina", "godziny", "godzin"], "minute": ["minuta", "minuty", "minut"], "status": {"dziala": "Działa", "przerwa": "Przerwa techniczna", "ograniczone": "Ograniczone działanie", "czesciowy": "Częściowy przestój", "istotny": "Istotny przestój", "wkrotce": "Wkrótce", "monitorowanie": "Monitorowanie", "testowanie": "Testowanie", "badamy": "Badamy problem", "naprawianie": "Naprawianie", "wylaczone": "Wyłączone"}, "monthsShort": ["STY", "LUT", "MAR", "KWI", "MAJ", "CZE", "LIP", "SIE", "WRZ", "PAŹ", "LIS", "GRU"], "months": ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"], "dateFmt": "dmy"}, "en": {"allOk": "All systems operational", "navServers": "Servers", "stateOf": "UNDERGROUND server status", "noServers": "No servers", "noServersDot": "No servers.", "server": "Server", "one": "server", "few": "servers", "many": "servers", "daysAgo": "90 days ago", "today": "Today", "uptime": "uptime", "scheduled": "Scheduled", "inProgress": "In progress", "completed": "Completed", "published": "Published", "fromTxt": "from", "at": "at", "hour": ["hour", "hours", "hours"], "minute": ["minute", "minutes", "minutes"], "status": {"dziala": "Operational", "przerwa": "Maintenance", "ograniczone": "Degraded performance", "czesciowy": "Partial outage", "istotny": "Major outage", "wkrotce": "Coming soon", "monitorowanie": "Monitoring", "testowanie": "Testing", "badamy": "Investigating", "naprawianie": "Repairing", "wylaczone": "Disabled"}, "monthsShort": ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"], "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "dateFmt": "mdy"}, "ru": {"allOk": "Все системы работают", "navServers": "Серверы", "stateOf": "Статус серверов UNDERGROUND", "noServers": "Нет серверов", "noServersDot": "Нет серверов.", "server": "Сервер", "one": "сервер", "few": "сервера", "many": "серверов", "daysAgo": "90 дней назад", "today": "Сегодня", "uptime": "доступность", "scheduled": "Запланировано", "inProgress": "Выполняется", "completed": "Завершено", "published": "Опубликовано", "fromTxt": "с", "at": "в", "hour": ["час", "часа", "часов"], "minute": ["минута", "минуты", "минут"], "status": {"dziala": "Работает", "przerwa": "Технические работы", "ograniczone": "Ограниченная работа", "czesciowy": "Частичный сбой", "istotny": "Серьёзный сбой", "wkrotce": "Скоро", "monitorowanie": "Мониторинг", "testowanie": "Тестирование", "badamy": "Исследуем проблему", "naprawianie": "Исправляем", "wylaczone": "Отключено"}, "monthsShort": ["ЯНВ", "ФЕВ", "МАР", "АПР", "МАЙ", "ИЮН", "ИЮЛ", "АВГ", "СЕН", "ОКТ", "НОЯ", "ДЕК"], "months": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"], "dateFmt": "dmy"}, "de": {"allOk": "Alle Systeme betriebsbereit", "navServers": "Server", "stateOf": "Serverstatus von UNDERGROUND", "noServers": "Keine Server", "noServersDot": "Keine Server.", "server": "Server", "one": "Server", "few": "Server", "many": "Server", "daysAgo": "Vor 90 Tagen", "today": "Heute", "uptime": "Verfügbarkeit", "scheduled": "Geplant", "inProgress": "Läuft", "completed": "Abgeschlossen", "published": "Veröffentlicht", "fromTxt": "ab", "at": "um", "hour": ["Stunde", "Stunden", "Stunden"], "minute": ["Minute", "Minuten", "Minuten"], "status": {"dziala": "Betriebsbereit", "przerwa": "Wartung", "ograniczone": "Eingeschränkter Betrieb", "czesciowy": "Teilausfall", "istotny": "Größerer Ausfall", "wkrotce": "Demnächst", "monitorowanie": "Überwachung", "testowanie": "Testbetrieb", "badamy": "Problem wird untersucht", "naprawianie": "Reparatur läuft", "wylaczone": "Deaktiviert"}, "monthsShort": ["JAN", "FEB", "MÄR", "APR", "MAI", "JUN", "JUL", "AUG", "SEP", "OKT", "NOV", "DEZ"], "months": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"], "dateFmt": "de"}, "es": {"allOk": "Todos los sistemas funcionan", "navServers": "Servidores", "stateOf": "Estado de los servidores de UNDERGROUND", "noServers": "Sin servidores", "noServersDot": "Sin servidores.", "server": "Servidor", "one": "servidor", "few": "servidores", "many": "servidores", "daysAgo": "Hace 90 días", "today": "Hoy", "uptime": "disponibilidad", "scheduled": "Programado", "inProgress": "En curso", "completed": "Completado", "published": "Publicado", "fromTxt": "desde las", "at": "a las", "hour": ["hora", "horas", "horas"], "minute": ["minuto", "minutos", "minutos"], "status": {"dziala": "Funciona", "przerwa": "Mantenimiento", "ograniczone": "Funcionamiento limitado", "czesciowy": "Interrupción parcial", "istotny": "Interrupción importante", "wkrotce": "Próximamente", "monitorowanie": "Monitorización", "testowanie": "En pruebas", "badamy": "Investigando el problema", "naprawianie": "Reparando", "wylaczone": "Desactivado"}, "monthsShort": ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"], "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"], "dateFmt": "es"}, "it": {"allOk": "Tutti i sistemi funzionano", "navServers": "Server", "stateOf": "Stato dei server UNDERGROUND", "noServers": "Nessun server", "noServersDot": "Nessun server.", "server": "Server", "one": "server", "few": "server", "many": "server", "daysAgo": "90 giorni fa", "today": "Oggi", "uptime": "disponibilità", "scheduled": "Programmato", "inProgress": "In corso", "completed": "Completato", "published": "Pubblicato", "fromTxt": "dalle", "at": "alle", "hour": ["ora", "ore", "ore"], "minute": ["minuto", "minuti", "minuti"], "status": {"dziala": "Funziona", "przerwa": "Manutenzione", "ograniczone": "Funzionamento limitato", "czesciowy": "Interruzione parziale", "istotny": "Interruzione grave", "wkrotce": "In arrivo", "monitorowanie": "Monitoraggio", "testowanie": "In fase di test", "badamy": "Stiamo indagando", "naprawianie": "Riparazione in corso", "wylaczone": "Disattivato"}, "monthsShort": ["GEN", "FEB", "MAR", "APR", "MAG", "GIU", "LUG", "AGO", "SET", "OTT", "NOV", "DIC"], "months": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"], "dateFmt": "dmy"}};
+  function curLang(){var l="pl";try{l=localStorage.getItem("cave-lang")||"pl";}catch(e){}return L10N[l]?l:"pl";}
+  function tx(k){var d=L10N[curLang()];return d[k]||L10N.pl[k]||k;}
+  function plural(n,forms){
+    var l=curLang();
+    if(l==="pl"||l==="ru"){
+      var a=n%10,b=n%100;
+      if(a===1&&b!==11)return forms[0];
+      if(a>=2&&a<=4&&(b<12||b>14))return forms[1];
+      return forms[2];
+    }
+    return n===1?forms[0]:forms[1];
+  }
   var STATUS={
-    dziala:{label:"Dzia\u0142a",color:"#16a34a",bar:"#22c55e",rank:0,icon:"\u2713",overall:"Wszystkie systemy dzia\u0142aj\u0105"},
-    przerwa:{label:"Przerwa techniczna",color:"#2563eb",bar:"#3b82f6",rank:1,icon:"\u23f8",overall:"Przerwa techniczna"},
-    ograniczone:{label:"Ograniczone dzia\u0142anie",color:"#ca8a04",bar:"#eab308",rank:2,icon:"!",overall:"Ograniczone dzia\u0142anie"},
-    czesciowy:{label:"Cz\u0119\u015bciowy przest\u00f3j",color:"#ea580c",bar:"#f97316",rank:3,icon:"!",overall:"Cz\u0119\u015bciowy przest\u00f3j"},
-    istotny:{label:"Istotny przest\u00f3j",color:"#dc2626",bar:"#ef4444",rank:4,icon:"!",overall:"Istotny przest\u00f3j"},
-    wkrotce:{label:"Wkr\u00f3tce",color:"#db2777",bar:"#ec4899",rank:0.5,icon:"\u25f7",overall:"Wkr\u00f3tce"},
-    monitorowanie:{label:"Monitorowanie",color:"#0f766e",bar:"#14b8a6",rank:0.6,icon:"\u25ce",overall:"Monitorowanie"},
-    testowanie:{label:"Testowanie",color:"#0891b2",bar:"#06b6d4",rank:0.7,icon:"\u2697",overall:"Testowanie"},
-    badamy:{label:"Badamy problem",color:"#7c3aed",bar:"#a855f7",rank:1.5,icon:"?",overall:"Badamy problem"},
-    naprawianie:{label:"Naprawianie",color:"#4338ca",bar:"#6366f1",rank:1.6,icon:"\u2699",overall:"Naprawianie"},
-    wylaczone:{label:"Wy\u0142\u0105czone",color:"#6b7280",bar:"#9ca3af",rank:3.5,icon:"\u23fb",overall:"Wy\u0142\u0105czone"},
-    offline:{label:"Offline",color:"#6b7280",bar:"#991b1b",rank:5,icon:"!",overall:"Istotny przest\u00f3j"}
+    dziala:{color:"#16a34a",bar:"#22c55e",rank:0,icon:"\u2713"},
+    przerwa:{color:"#2563eb",bar:"#3b82f6",rank:1,icon:"\u23f8"},
+    ograniczone:{color:"#ca8a04",bar:"#eab308",rank:2,icon:"!"},
+    czesciowy:{color:"#ea580c",bar:"#f97316",rank:3,icon:"!"},
+    istotny:{color:"#dc2626",bar:"#ef4444",rank:4,icon:"!"},
+    wkrotce:{color:"#db2777",bar:"#ec4899",rank:0.5,icon:"\u25f7"},
+    monitorowanie:{color:"#0f766e",bar:"#14b8a6",rank:0.6,icon:"\u25ce"},
+    testowanie:{color:"#0891b2",bar:"#06b6d4",rank:0.7,icon:"\u2697"},
+    badamy:{color:"#7c3aed",bar:"#a855f7",rank:1.5,icon:"?"},
+    naprawianie:{color:"#4338ca",bar:"#6366f1",rank:1.6,icon:"\u2699"},
+    wylaczone:{color:"#6b7280",bar:"#9ca3af",rank:3.5,icon:"\u23fb"}
   };
-  function normStatus(v){return v==="online"?"dziala":(STATUS[v]?v:"offline");}
-  function statusOf(sv){return STATUS[normStatus(sv&&sv.status)];}
+  function normStatus(v){return v==="online"?"dziala":(v==="offline"?"wylaczone":(STATUS[v]?v:"wylaczone"));}
+  function statusOf(sv){var k=normStatus(sv&&sv.status),st=STATUS[k];return{key:k,color:st.color,bar:st.bar,rank:st.rank,icon:st.icon,label:tx("status")[k]||k,overall:k==="dziala"?tx("allOk"):(tx("status")[k]||k)};}
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
   function uptimeBar(st){
     var seg="";
@@ -411,8 +424,6 @@
     }
     return '<div style="display:flex;gap:2px;margin-top:.7rem" aria-hidden="true">'+seg+'</div>';
   }
-  var MONTHS=["STY","LUT","MAR","KWI","MAJ","CZE","LIP","SIE","WRZ","PAŹ","LIS","GRU"];
-  var MONTHS_PL=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
   function parseDT(v){
     var m=/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(String(v||""));
     if(!m)return null;
@@ -421,17 +432,17 @@
   }
   function pad(n){return (n<10?"0":"")+n;}
   function fmtTime(d){return pad(d.getHours())+":"+pad(d.getMinutes());}
-  function fmtDate(d){return d.getDate()+" "+MONTHS_PL[d.getMonth()]+" "+d.getFullYear();}
-  function fmtDateTime(d){return fmtDate(d)+" o "+fmtTime(d);}
+  function fmtDate(d){var m=L10N[curLang()].months[d.getMonth()],f=L10N[curLang()].dateFmt;if(f==="mdy")return m+" "+d.getDate()+", "+d.getFullYear();if(f==="de")return d.getDate()+". "+m+" "+d.getFullYear();if(f==="es")return d.getDate()+" de "+m+" de "+d.getFullYear();return d.getDate()+" "+m+" "+d.getFullYear();}
+  function fmtDateTime(d){return fmtDate(d)+" "+tx("at")+" "+fmtTime(d);}
   function durationText(a,b){
     var mins=Math.round((b-a)/60000); if(mins<=0)return "";
     var h=Math.floor(mins/60), m=mins%60, parts=[];
-    if(h)parts.push(h+" "+(h===1?"godzina":(h>=2&&h<=4?"godziny":"godzin")));
-    if(m)parts.push(m+" "+(m===1?"minuta":(m>=2&&m<=4?"minuty":"minut")));
+    if(h)parts.push(h+" "+plural(h,tx("hour")));
+    if(m)parts.push(m+" "+plural(m,tx("minute")));
     return parts.join(" ");
   }
   function noticeBadge(d){
-    var top=d?MONTHS[d.getMonth()]:"INFO", bottom=d?String(d.getDate()):"";
+    var top=d?L10N[curLang()].monthsShort[d.getMonth()]:"INFO", bottom=d?String(d.getDate()):"";
     return '<div style="flex:0 0 54px;text-align:center;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:10px;padding:.45rem .2rem;font-weight:900;line-height:1.15"><div style="font-size:.72rem;letter-spacing:.08em">'+top+'</div>'+(bottom?'<div style="font-size:1.05rem">'+bottom+'</div>':'')+'</div>';
   }
   function renderNotices(list,noticeList){
@@ -460,24 +471,24 @@
       var startD=parseDT(sv.noticeStart), endD=parseDT(sv.noticeEnd), dateD=parseDT(sv.noticeDate);
       var badgeD=startD||dateD;
       var title=String(sv.noticeTitle||"").trim();
-      var titleHtml=title?esc(title):esc(sv.name||"Serwer")+' <span style="color:'+st.color+'">&mdash; '+st.label+'</span>';
+      var titleHtml=title?esc(title):esc(sv.name||tx("server"))+' <span style="color:'+st.color+'">&mdash; '+st.label+'</span>';
       var state="", meta=[];
       if(startD&&endD){
-        state=now<startD?"Zaplanowana":(now<=endD?"W trakcie":"Zakończona");
+        state=now<startD?tx("scheduled"):(now<=endD?tx("inProgress"):tx("completed"));
         meta.push(state, fmtTime(startD)+" – "+fmtTime(endD));
         var dur=durationText(startD,endD); if(dur)meta.push(dur);
         meta.push(fmtDate(startD));
       }else if(startD){
-        state=now<startD?"Zaplanowana":"W trakcie";
-        meta.push(state, "od "+fmtTime(startD), fmtDate(startD));
+        state=now<startD?tx("scheduled"):tx("inProgress");
+        meta.push(state, tx("fromTxt")+" "+fmtTime(startD), fmtDate(startD));
       }else if(dateD){
         meta.push(fmtDate(dateD));
       }
-      var stateColor=state==="W trakcie"?"#2563eb":state==="Zaplanowana"?"#6b7280":state==="Zakończona"?"#16a34a":st.color;
+      var stateColor=state===tx("inProgress")?"#2563eb":state===tx("scheduled")?"#6b7280":state===tx("completed")?"#16a34a":st.color;
       var timeline=[];
-      if(startD&&endD&&now>endD)timeline.push({label:"Zakończona",when:fmtDateTime(endD),color:"#16a34a"});
-      if(startD&&now>=startD)timeline.push({label:"W trakcie",when:fmtDateTime(startD),color:"#2563eb"});
-      else if(dateD)timeline.push({label:"Opublikowana",when:fmtDate(dateD),color:"#9ca3af"});
+      if(startD&&endD&&now>endD)timeline.push({label:tx("completed"),when:fmtDateTime(endD),color:"#16a34a"});
+      if(startD&&now>=startD)timeline.push({label:tx("inProgress"),when:fmtDateTime(startD),color:"#2563eb"});
+      else if(dateD)timeline.push({label:tx("published"),when:fmtDate(dateD),color:"#9ca3af"});
       if(title&&sv.name)meta.push(sv.name);
       var text=esc(String(sv.notice||"").trim()).replace(/\n/g,"<br>");
       return '<div style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.4rem">'
@@ -496,35 +507,42 @@
     }).join("")+'</div>';
   }
   function render(list,noticeList){
+    document.title=tx("navServers")+" \u2014 UNDERGROUND";
     var box=document.getElementById("serversList");
     var overall=document.getElementById("overallStatus");
     var count=document.getElementById("serversCount");
-    count.textContent=list.length+(list.length===1?" serwer":" serwer\u00f3w");
+    count.textContent=list.length+" "+plural(list.length,[tx("one"),tx("few"),tx("many")]);
     var worst=list.length?list.map(statusOf).sort(function(a,b){return b.rank-a.rank;})[0]:null;
-    var ov=!worst?{icon:"\u2014",bg:"#9ca3af",text:"Brak serwer\u00f3w"}
+    var ov=!worst?{icon:"\u2014",bg:"#9ca3af",text:tx("noServers")}
       :{icon:worst.icon,bg:worst.bar,text:worst.overall};
     overall.innerHTML='<div style="width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:'+ov.bg+';color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;box-shadow:0 10px 28px '+ov.bg+'55">'+ov.icon+'</div>'
       +'<h1 style="margin:0;font-size:clamp(26px,5vw,38px);font-weight:900;color:#111827">'+ov.text+'</h1>'
-      +'<p style="margin:.5rem 0 0;color:#6b7280">Stan serwer\u00f3w UNDERGROUND</p>';
+      +'<p style="margin:.5rem 0 0;color:#6b7280">'+tx("stateOf")+'</p>';
     renderNotices(list,noticeList||[]);
-    if(!list.length){box.innerHTML='<p style="text-align:center;color:#6b7280;padding:1.5rem;margin:0">Brak serwer\u00f3w.</p>';return;}
+    if(!list.length){box.innerHTML='<p style="text-align:center;color:#6b7280;padding:1.5rem;margin:0">'+tx("noServersDot")+'</p>';return;}
     box.innerHTML=list.map(function(sv,idx){
       var st=statusOf(sv);
-      var pctMap={dziala:"100.0%",ograniczone:"75.0%",czesciowy:"50.0%",istotny:"0.0%",offline:"0.0%",wylaczone:"0.0%"};
+      var pctMap={dziala:"100.0%",ograniczone:"75.0%",czesciowy:"50.0%",istotny:"0.0%",wylaczone:"0.0%"};
       var pctVal=pctMap[normStatus(sv.status)];
-      var pct=(pctVal?pctVal:"\u2014")+" dost\u0119pno\u015b\u0107";
+      var pct=(pctVal?pctVal:"\u2014")+" "+tx("uptime");
       return '<div style="padding:1.15rem 1.25rem 1.25rem;'+(idx?'border-top:1px solid #e5e7eb;':'')+'">'
         +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap">'
-        +'<div style="font-weight:800;color:#111827;font-size:1.05rem">'+esc(sv.name||"Serwer")+'</div>'
+        +'<div style="font-weight:800;color:#111827;font-size:1.05rem">'+esc(sv.name||tx("server"))+'</div>'
         +'<span style="display:inline-flex;align-items:center;gap:.45rem;color:'+st.color+';font-weight:800;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:'+st.color+'"></span>'+st.label+'</span></div>'
         +uptimeBar(st)
-        +'<div style="display:flex;justify-content:space-between;color:#9ca3af;font-size:.78rem;margin-top:.45rem"><span>90 dni temu</span><span>'+pct+'</span><span>Dzi\u015b</span></div>'
+        +'<div style="display:flex;justify-content:space-between;color:#9ca3af;font-size:.78rem;margin-top:.45rem"><span>'+tx("daysAgo")+'</span><span>'+pct+'</span><span>'+tx("today")+'</span></div>'
         +'</div>';
     }).join("");
   }
-  render(DEFAULT_SERVERS,[]);
+  var lastList=DEFAULT_SERVERS,lastNotices=[];
+  function renderAll(list,noticeList){lastList=list;lastNotices=noticeList||[];render(list,lastNotices);}
+  renderAll(DEFAULT_SERVERS,[]);
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("[data-lang]"))setTimeout(function(){render(lastList,lastNotices);},0);
+  });
+  window.addEventListener("storage",function(e){if(e.key==="cave-lang")render(lastList,lastNotices);});
   fetch("https://panel.mlodywilkuu.workers.dev/api/shop").then(function(r){return r.json();}).then(function(d){
-    if(d&&d.panelData)render(Array.isArray(d.panelData.servers)?d.panelData.servers:DEFAULT_SERVERS,Array.isArray(d.panelData.notices)?d.panelData.notices:[]);
+    if(d&&d.panelData)renderAll(Array.isArray(d.panelData.servers)?d.panelData.servers:DEFAULT_SERVERS,Array.isArray(d.panelData.notices)?d.panelData.notices:[]);
   }).catch(function(){});
 })();
 </script>
