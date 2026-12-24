@@ -307,6 +307,13 @@
           <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#f97316"></span>Częściowy przestój</span>
           <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#ef4444"></span>Istotny przestój</span>
           <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#3b82f6"></span>Przerwa techniczna</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#991b1b"></span>Offline</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#9ca3af"></span>Wyłączone</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#14b8a6"></span>Monitorowanie</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#a855f7"></span>Badamy problem</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#6366f1"></span>Naprawianie</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#06b6d4"></span>Testowanie</span>
+          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#ec4899"></span>Wkrótce</span>
         </div>
       </div>
       <p style="text-align:center;color:#9ca3af;font-size:.82rem;margin:1.4rem 0 0">Status aktualizowany z panelu administracji</p>
@@ -402,6 +409,12 @@
     ograniczone:{label:"Ograniczone dzia\u0142anie",color:"#ca8a04",bar:"#eab308",rank:2,icon:"!",overall:"Ograniczone dzia\u0142anie"},
     czesciowy:{label:"Cz\u0119\u015bciowy przest\u00f3j",color:"#ea580c",bar:"#f97316",rank:3,icon:"!",overall:"Cz\u0119\u015bciowy przest\u00f3j"},
     istotny:{label:"Istotny przest\u00f3j",color:"#dc2626",bar:"#ef4444",rank:4,icon:"!",overall:"Istotny przest\u00f3j"},
+    wkrotce:{label:"Wkr\u00f3tce",color:"#db2777",bar:"#ec4899",rank:0.5,icon:"\u25f7",overall:"Wkr\u00f3tce"},
+    monitorowanie:{label:"Monitorowanie",color:"#0f766e",bar:"#14b8a6",rank:0.6,icon:"\u25ce",overall:"Monitorowanie"},
+    testowanie:{label:"Testowanie",color:"#0891b2",bar:"#06b6d4",rank:0.7,icon:"\u2697",overall:"Testowanie"},
+    badamy:{label:"Badamy problem",color:"#7c3aed",bar:"#a855f7",rank:1.5,icon:"?",overall:"Badamy problem"},
+    naprawianie:{label:"Naprawianie",color:"#4338ca",bar:"#6366f1",rank:1.6,icon:"\u2699",overall:"Naprawianie"},
+    wylaczone:{label:"Wy\u0142\u0105czone",color:"#6b7280",bar:"#9ca3af",rank:3.5,icon:"\u23fb",overall:"Wy\u0142\u0105czone"},
     offline:{label:"Offline",color:"#6b7280",bar:"#991b1b",rank:5,icon:"!",overall:"Istotny przest\u00f3j"}
   };
   function normStatus(v){return v==="online"?"dziala":(STATUS[v]?v:"offline");}

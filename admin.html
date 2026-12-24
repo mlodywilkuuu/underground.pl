@@ -238,6 +238,12 @@
   .badge-istotny { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
   .badge-offline { background: rgba(107, 114, 128, 0.22); color: #d1d5db; border: 1px solid rgba(153, 27, 27, 0.55); }
   .badge-przerwa { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+  .badge-wylaczone { background: rgba(107, 114, 128, 0.22); color: #d1d5db; border: 1px solid rgba(156, 163, 175, 0.5); }
+  .badge-monitorowanie { background: rgba(20, 184, 166, 0.18); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.45); }
+  .badge-badamy { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
+  .badge-naprawianie { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.45); }
+  .badge-testowanie { background: rgba(6, 182, 212, 0.18); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.45); }
+  .badge-wkrotce { background: rgba(236, 72, 153, 0.18); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.45); }
 
   /* Table */
   .table-wrap { overflow-x: auto; }
@@ -731,6 +737,12 @@
           <option value="istotny">🔴 Istotny przestój</option>
           <option value="przerwa">🔵 Przerwa techniczna</option>
           <option value="offline">⚫ Offline</option>
+          <option value="wylaczone">⏻ Wyłączone</option>
+          <option value="monitorowanie">👁 Monitorowanie</option>
+          <option value="badamy">🔍 Badamy problem</option>
+          <option value="naprawianie">🛠 Naprawianie</option>
+          <option value="testowanie">🧪 Testowanie</option>
+          <option value="wkrotce">🔜 Wkrótce</option>
         </select>
       </div>
     </div>
@@ -1165,8 +1177,8 @@ async function deleteAccount(id) {
 }
 
 // SERWERY
-const SERVER_STATUS = { dziala: '🟢 Działa', ograniczone: '🟡 Ograniczone działanie', czesciowy: '🟠 Częściowy przestój', istotny: '🔴 Istotny przestój', przerwa: '🔵 Przerwa techniczna', offline: '⚫ Offline' };
-const SERVER_BADGE = { dziala: 'badge-dziala', ograniczone: 'badge-ograniczone', czesciowy: 'badge-czesciowy', istotny: 'badge-istotny', przerwa: 'badge-przerwa', offline: 'badge-offline' };
+const SERVER_STATUS = { dziala: '🟢 Działa', ograniczone: '🟡 Ograniczone działanie', czesciowy: '🟠 Częściowy przestój', istotny: '🔴 Istotny przestój', przerwa: '🔵 Przerwa techniczna', offline: '⚫ Offline', wylaczone: '⏻ Wyłączone', monitorowanie: '👁 Monitorowanie', badamy: '🔍 Badamy problem', naprawianie: '🛠 Naprawianie', testowanie: '🧪 Testowanie', wkrotce: '🔜 Wkrótce' };
+const SERVER_BADGE = { dziala: 'badge-dziala', ograniczone: 'badge-ograniczone', czesciowy: 'badge-czesciowy', istotny: 'badge-istotny', przerwa: 'badge-przerwa', offline: 'badge-offline', wylaczone: 'badge-wylaczone', monitorowanie: 'badge-monitorowanie', badamy: 'badge-badamy', naprawianie: 'badge-naprawianie', testowanie: 'badge-testowanie', wkrotce: 'badge-wkrotce' };
 const normServerStatus = v => v === 'online' ? 'dziala' : (SERVER_STATUS[v] ? v : 'offline');
 function renderServers() {
   const tb = document.getElementById('serversTable');
