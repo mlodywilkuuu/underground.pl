@@ -732,6 +732,20 @@
       </div>
     </div>
     <div class="field">
+      <label>Tytuł komunikatu (opcjonalnie)</label>
+      <input id="srvNoticeTitle" type="text" placeholder="Np. Planowane prace techniczne – aktualizacje bezpieczeństwa">
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Początek komunikatu / przerwy</label>
+        <input id="srvNoticeStart" type="datetime-local">
+      </div>
+      <div class="field">
+        <label>Koniec komunikatu / przerwy</label>
+        <input id="srvNoticeEnd" type="datetime-local">
+      </div>
+    </div>
+    <div class="field">
       <label>Komunikat (opcjonalnie)</label>
       <textarea id="srvNotice" rows="4" placeholder="Np. Planowane prace techniczne w godzinach 01:00–05:00. Serwer może być chwilowo niedostępny."></textarea>
     </div>
@@ -1142,7 +1156,7 @@ function renderServers() {
   }
   tb.innerHTML = state.servers.map(sv => `
     <tr>
-      <td><strong>${escapeHtml(sv.name)}</strong>${sv.notice ? `<div style="color:var(--muted);font-size:.82rem;margin-top:.25rem">📢 ${escapeHtml(sv.noticeDate || '')} ${escapeHtml(String(sv.notice).slice(0, 60))}${String(sv.notice).length > 60 ? '…' : ''}</div>` : ''}</td>
+      <td><strong>${escapeHtml(sv.name)}</strong>${(sv.notice || sv.noticeTitle) ? `<div style="color:var(--muted);font-size:.82rem;margin-top:.25rem">📢 ${escapeHtml(sv.noticeTitle || String(sv.notice||'').slice(0, 60))}${sv.noticeStart ? ` · ${escapeHtml(String(sv.noticeStart).replace('T',' '))}${sv.noticeEnd ? ' – ' + escapeHtml(String(sv.noticeEnd).replace('T',' ')) : ''}` : (sv.noticeDate ? ' · ' + escapeHtml(sv.noticeDate) : '')}</div>` : ''}</td>
       <td><span class="badge ${SERVER_BADGE[sv.status] || 'badge-rank'}">${escapeHtml(SERVER_STATUS[sv.status] || sv.status || '')}</span></td>
       <td>${escapeHtml(sv.online === '' || sv.online == null ? '—' : sv.online)} / ${escapeHtml(sv.max === '' || sv.max == null ? '—' : sv.max)}</td>
       <td>${escapeHtml(sv.version || '—')}</td>
@@ -1165,6 +1179,9 @@ function openServerModal(id = null) {
   document.getElementById('srvMax').value = item && item.max !== '' && item.max != null ? item.max : '';
   document.getElementById('srvVersion').value = item ? (item.version || '') : '';
   document.getElementById('srvIp').value = item ? (item.ip || '') : 'mcunderground.pl';
+  document.getElementById('srvNoticeTitle').value = item ? (item.noticeTitle || '') : '';
+  document.getElementById('srvNoticeStart').value = item ? (item.noticeStart || '') : '';
+  document.getElementById('srvNoticeEnd').value = item ? (item.noticeEnd || '') : '';
   document.getElementById('srvNotice').value = item ? (item.notice || '') : '';
   document.getElementById('srvNoticeDate').value = item ? (item.noticeDate || '') : '';
   openModal('serverModal');
@@ -1181,10 +1198,14 @@ function saveServer() {
     max: maxRaw === '' ? '' : Number(maxRaw),
     version: document.getElementById('srvVersion').value.trim(),
     ip: document.getElementById('srvIp').value.trim() || 'mcunderground.pl',
+    noticeTitle: document.getElementById('srvNoticeTitle').value.trim(),
+    noticeStart: document.getElementById('srvNoticeStart').value,
+    noticeEnd: document.getElementById('srvNoticeEnd').value,
     notice: document.getElementById('srvNotice').value.trim(),
     noticeDate: document.getElementById('srvNoticeDate').value
   };
   if (!payload.name) return toast('Podaj nazwę serwera.');
+  if (payload.noticeStart && payload.noticeEnd && payload.noticeEnd <= payload.noticeStart) return toast('Koniec komunikatu musi być po początku.');
 
   if (id) {
     const idx = state.servers.findIndex(x => x.id === id);
