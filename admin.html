@@ -344,7 +344,7 @@
         <button class="nav-btn" data-tab="shop">🛒 Sklep i ceny</button>
         <button class="nav-btn" data-tab="staff">🛡️ Administracja</button>
         <button class="nav-btn" data-tab="accounts">🔑 Konta i hasła</button>
-        <button class="nav-btn" data-tab="changelog">📝 Lista zmian</button>
+        <button class="nav-btn" data-tab="servers">🖥️ Serwery</button>
       </nav>
 
       <div class="sidebar-footer">
@@ -463,28 +463,29 @@
         </div>
       </section>
 
-      <!-- LISTA ZMIAN -->
-      <section id="tab-changelog" class="section">
+      <!-- SERWERY -->
+      <section id="tab-servers" class="section">
         <div class="topbar">
           <div>
-            <h1>Lista zmian</h1>
-            <p>Wpisy aktualizacji, poprawek i nowości na mcunderground.pl.</p>
+            <h1>Serwery</h1>
+            <p>Dodawaj, edytuj i usuwaj serwery oraz ustawiaj ich stan na stronie.</p>
           </div>
-          <button class="btn btn-primary" onclick="openChangelogModal()">+ Nowy wpis</button>
+          <button class="btn btn-primary" onclick="openServerModal()">+ Dodaj serwer</button>
         </div>
         <div class="card glass">
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Wersja / Tytuł</th>
-                  <th>Typ</th>
-                  <th>Data</th>
-                  <th>Opis</th>
+                  <th>Nazwa</th>
+                  <th>Status</th>
+                  <th>Gracze</th>
+                  <th>Wersja</th>
+                  <th>IP</th>
                   <th>Akcje</th>
                 </tr>
               </thead>
-              <tbody id="changelogTable"></tbody>
+              <tbody id="serversTable"></tbody>
             </table>
           </div>
         </div>
@@ -685,36 +686,51 @@
   </div>
 </div>
 
-<!-- MODAL LISTY ZMIAN -->
-<div id="changelogModal" class="modal-backdrop">
+<!-- MODAL SERWERA -->
+<div id="serverModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
-      <h2 id="changelogModalTitle">Wpis listy zmian</h2>
-      <button class="btn btn-sm" onclick="closeModal('changelogModal')">✕</button>
+      <h2 id="serverModalTitle">Serwer</h2>
+      <button class="btn btn-sm" onclick="closeModal('serverModal')">✕</button>
     </div>
-    <input type="hidden" id="clId">
+    <input type="hidden" id="srvId">
     <div class="grid-2">
       <div class="field">
-        <label>Wersja / Tytuł</label>
-        <input id="clVersion" type="text" placeholder="Np. v1.4 — Balans ekonomii">
+        <label>Nazwa</label>
+        <input id="srvName" type="text" placeholder="Np. Earth SMP">
       </div>
       <div class="field">
-        <label>Typ zmiany</label>
-        <select id="clType">
-          <option value="Nowość">Nowość</option>
-          <option value="Poprawka">Poprawka</option>
-          <option value="Zmiana">Zmiana</option>
-          <option value="Usunięto">Usunięto</option>
+        <label>Status</label>
+        <select id="srvStatus">
+          <option value="online">Online</option>
+          <option value="offline">Offline</option>
+          <option value="przerwa">Przerwa techniczna</option>
         </select>
       </div>
     </div>
-    <div class="field">
-      <label>Opis zmian</label>
-      <textarea id="clDesc" placeholder="Co zostało zmienione..."></textarea>
+    <div class="grid-2">
+      <div class="field">
+        <label>Gracze online</label>
+        <input id="srvOnline" type="number" min="0" placeholder="Zostaw puste = —">
+      </div>
+      <div class="field">
+        <label>Max graczy</label>
+        <input id="srvMax" type="number" min="0" placeholder="Zostaw puste = —">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Wersja</label>
+        <input id="srvVersion" type="text" placeholder="Np. 1.21.4">
+      </div>
+      <div class="field">
+        <label>IP</label>
+        <input id="srvIp" type="text" placeholder="mcunderground.pl">
+      </div>
     </div>
     <div class="modal-footer">
-      <button class="btn" onclick="closeModal('changelogModal')">Anuluj</button>
-      <button class="btn btn-primary" onclick="saveChangelog()">Zapisz wpis</button>
+      <button class="btn" onclick="closeModal('serverModal')">Anuluj</button>
+      <button class="btn btn-primary" onclick="saveServer()">Zapisz serwer</button>
     </div>
   </div>
 </div>
@@ -745,7 +761,9 @@ let state = {
   accounts: [
     { id: 1, login: 'admin', role: 'Admin', lastLogin: '—' }
   ],
-  changelog: []
+  servers: [
+    { id: 1, name: 'Earth SMP', status: 'online', online: '', max: '', version: '1.21.4', ip: 'mcunderground.pl' }
+  ]
 };
 
 function toast(msg) {
@@ -809,12 +827,12 @@ function showApp() {
   loadAllData();
 }
 
-async function syncPanel(){ try{ await apiFetch('/api/shop',{method:'PUT',body:JSON.stringify({promo:'START',discount:15,panelData:{shop:state.shop,staff:state.staff,accounts:state.accounts,changelog:state.changelog}})}); }catch(e){ toast('Błąd zapisu — wyloguj się i zaloguj ponownie.'); } }
+async function syncPanel(){ try{ await apiFetch('/api/shop',{method:'PUT',body:JSON.stringify({promo:'START',discount:15,panelData:{shop:state.shop,staff:state.staff,accounts:state.accounts,servers:state.servers}})}); }catch(e){ toast('Błąd zapisu — wyloguj się i zaloguj ponownie.'); } }
 async function loadAllData() {
   try {
     const [a, sh] = await Promise.allSettled([apiFetch('/api/articles'), apiFetch('/api/shop')]);
     if (a.status === 'fulfilled' && Array.isArray(a.value)) state.articles = a.value;
-    if (sh.status === 'fulfilled' && sh.value && sh.value.panelData) { const d=sh.value.panelData; if(Array.isArray(d.shop))state.shop=d.shop; if(Array.isArray(d.staff))state.staff=d.staff; if(Array.isArray(d.accounts))state.accounts=d.accounts; if(Array.isArray(d.changelog))state.changelog=d.changelog; }
+    if (sh.status === 'fulfilled' && sh.value && sh.value.panelData) { const d=sh.value.panelData; if(Array.isArray(d.shop))state.shop=d.shop; if(Array.isArray(d.staff))state.staff=d.staff; if(Array.isArray(d.accounts))state.accounts=d.accounts; if(Array.isArray(d.servers))state.servers=d.servers; }
   } catch {}
   renderAll();
 }
@@ -824,7 +842,7 @@ function renderAll() {
   renderShop();
   renderStaff();
   renderAccounts();
-  renderChangelog();
+  renderServers();
 }
 
 // Nawigacja boczna
@@ -1102,69 +1120,72 @@ async function deleteAccount(id) {
   toast('Konto usunięte.');
 }
 
-// LISTA ZMIAN
-function renderChangelog() {
-  const tb = document.getElementById('changelogTable');
-  if (!state.changelog.length) {
-    tb.innerHTML = '<tr><td colspan="5" class="empty">Brak wpisów listy zmian.</td></tr>';
+// SERWERY
+const SERVER_STATUS = { online: '🟢 Online', offline: '🔴 Offline', przerwa: '🟠 Przerwa techniczna' };
+function renderServers() {
+  const tb = document.getElementById('serversTable');
+  if (!state.servers.length) {
+    tb.innerHTML = '<tr><td colspan="6" class="empty">Brak serwerów.</td></tr>';
     return;
   }
-  tb.innerHTML = state.changelog.map(c => `
+  tb.innerHTML = state.servers.map(sv => `
     <tr>
-      <td><strong>${escapeHtml(c.version)}</strong></td>
-      <td><span class="badge badge-rank">${escapeHtml(c.type)}</span></td>
-      <td>${escapeHtml(c.date || '')}</td>
-      <td>${escapeHtml(c.desc || '')}</td>
+      <td><strong>${escapeHtml(sv.name)}</strong></td>
+      <td><span class="badge badge-rank">${escapeHtml(SERVER_STATUS[sv.status] || sv.status || '')}</span></td>
+      <td>${escapeHtml(sv.online === '' || sv.online == null ? '—' : sv.online)} / ${escapeHtml(sv.max === '' || sv.max == null ? '—' : sv.max)}</td>
+      <td>${escapeHtml(sv.version || '—')}</td>
+      <td>${escapeHtml(sv.ip || '')}</td>
       <td class="actions">
-        <button class="btn btn-sm" onclick="openChangelogModal(${c.id})">Edytuj</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteChangelog(${c.id})">Usuń</button>
+        <button class="btn btn-sm" onclick="openServerModal(${sv.id})">Edytuj</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteServer(${sv.id})">Usuń</button>
       </td>
     </tr>
   `).join('');
 }
 
-function openChangelogModal(id = null) {
-  const item = state.changelog.find(x => x.id === id);
-  document.getElementById('changelogModalTitle').textContent = item ? 'Edycja wpisu' : 'Nowy wpis listy zmian';
-  document.getElementById('clId').value = item ? item.id : '';
-  document.getElementById('clVersion').value = item ? item.version : '';
-  document.getElementById('clType').value = item ? item.type : 'Nowość';
-  document.getElementById('clDesc').value = item ? item.desc : '';
-  openModal('changelogModal');
+function openServerModal(id = null) {
+  const item = state.servers.find(x => x.id === id);
+  document.getElementById('serverModalTitle').textContent = item ? 'Edycja serwera' : 'Nowy serwer';
+  document.getElementById('srvId').value = item ? item.id : '';
+  document.getElementById('srvName').value = item ? item.name : '';
+  document.getElementById('srvStatus').value = item ? item.status : 'online';
+  document.getElementById('srvOnline').value = item && item.online !== '' && item.online != null ? item.online : '';
+  document.getElementById('srvMax').value = item && item.max !== '' && item.max != null ? item.max : '';
+  document.getElementById('srvVersion').value = item ? (item.version || '') : '';
+  document.getElementById('srvIp').value = item ? (item.ip || '') : 'mcunderground.pl';
+  openModal('serverModal');
 }
 
-async function saveChangelog() {
-  const id = Number(document.getElementById('clId').value) || null;
+function saveServer() {
+  const id = Number(document.getElementById('srvId').value) || null;
+  const onlineRaw = document.getElementById('srvOnline').value.trim();
+  const maxRaw = document.getElementById('srvMax').value.trim();
   const payload = {
-    version: document.getElementById('clVersion').value.trim(),
-    type: document.getElementById('clType').value,
-    desc: document.getElementById('clDesc').value.trim(),
-    date: new Date().toISOString().slice(0, 10)
+    name: document.getElementById('srvName').value.trim(),
+    status: document.getElementById('srvStatus').value,
+    online: onlineRaw === '' ? '' : Number(onlineRaw),
+    max: maxRaw === '' ? '' : Number(maxRaw),
+    version: document.getElementById('srvVersion').value.trim(),
+    ip: document.getElementById('srvIp').value.trim() || 'mcunderground.pl'
   };
-  if (!payload.version) return toast('Podaj wersję lub tytuł.');
-
-  try {
-    if (id) await apiFetch(`/api/changelog/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
-    else await apiFetch('/api/changelog', { method: 'POST', body: JSON.stringify(payload) });
-  } catch {}
+  if (!payload.name) return toast('Podaj nazwę serwera.');
 
   if (id) {
-    const idx = state.changelog.findIndex(x => x.id === id);
-    if (idx > -1) state.changelog[idx] = { ...state.changelog[idx], ...payload };
+    const idx = state.servers.findIndex(x => x.id === id);
+    if (idx > -1) state.servers[idx] = { ...state.servers[idx], ...payload };
   } else {
-    state.changelog.unshift({ id: Date.now(), ...payload });
+    state.servers.push({ id: Date.now(), ...payload });
   }
-  closeModal('changelogModal');
-  renderChangelog(); syncPanel();
-  toast('Wpis listy zmian zapisany.');
+  closeModal('serverModal');
+  renderServers(); syncPanel();
+  toast('Serwer zapisany.');
 }
 
-async function deleteChangelog(id) {
-  if (!confirm('Usunąć ten wpis?')) return;
-  try { await apiFetch(`/api/changelog/${id}`, { method: 'DELETE' }); } catch {}
-  state.changelog = state.changelog.filter(x => x.id !== id);
-  renderChangelog(); syncPanel();
-  toast('Wpis usunięty.');
+function deleteServer(id) {
+  if (!confirm('Usunąć ten serwer?')) return;
+  state.servers = state.servers.filter(x => x.id !== id);
+  renderServers(); syncPanel();
+  toast('Serwer usunięty.');
 }
 
 function escapeHtml(str) {
