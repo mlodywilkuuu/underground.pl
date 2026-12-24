@@ -232,6 +232,9 @@
   .badge-pub { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
   .badge-draft { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
   .badge-rank { background: var(--accent-soft); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.35); }
+  .badge-online { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+  .badge-offline { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+  .badge-przerwa { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
 
   /* Table */
   .table-wrap { overflow-x: auto; }
@@ -728,6 +731,14 @@
         <input id="srvIp" type="text" placeholder="mcunderground.pl">
       </div>
     </div>
+    <div class="field">
+      <label>Komunikat (opcjonalnie)</label>
+      <textarea id="srvNotice" rows="4" placeholder="Np. Planowane prace techniczne w godzinach 01:00–05:00. Serwer może być chwilowo niedostępny."></textarea>
+    </div>
+    <div class="field">
+      <label>Data komunikatu (opcjonalnie)</label>
+      <input id="srvNoticeDate" type="date">
+    </div>
     <div class="modal-footer">
       <button class="btn" onclick="closeModal('serverModal')">Anuluj</button>
       <button class="btn btn-primary" onclick="saveServer()">Zapisz serwer</button>
@@ -1121,7 +1132,8 @@ async function deleteAccount(id) {
 }
 
 // SERWERY
-const SERVER_STATUS = { online: '🟢 Online', offline: '🔴 Offline', przerwa: '🟠 Przerwa techniczna' };
+const SERVER_STATUS = { online: '🟢 Online', offline: '🔴 Offline', przerwa: '🔵 Przerwa techniczna' };
+const SERVER_BADGE = { online: 'badge-online', offline: 'badge-offline', przerwa: 'badge-przerwa' };
 function renderServers() {
   const tb = document.getElementById('serversTable');
   if (!state.servers.length) {
@@ -1130,8 +1142,8 @@ function renderServers() {
   }
   tb.innerHTML = state.servers.map(sv => `
     <tr>
-      <td><strong>${escapeHtml(sv.name)}</strong></td>
-      <td><span class="badge badge-rank">${escapeHtml(SERVER_STATUS[sv.status] || sv.status || '')}</span></td>
+      <td><strong>${escapeHtml(sv.name)}</strong>${sv.notice ? `<div style="color:var(--muted);font-size:.82rem;margin-top:.25rem">📢 ${escapeHtml(sv.noticeDate || '')} ${escapeHtml(String(sv.notice).slice(0, 60))}${String(sv.notice).length > 60 ? '…' : ''}</div>` : ''}</td>
+      <td><span class="badge ${SERVER_BADGE[sv.status] || 'badge-rank'}">${escapeHtml(SERVER_STATUS[sv.status] || sv.status || '')}</span></td>
       <td>${escapeHtml(sv.online === '' || sv.online == null ? '—' : sv.online)} / ${escapeHtml(sv.max === '' || sv.max == null ? '—' : sv.max)}</td>
       <td>${escapeHtml(sv.version || '—')}</td>
       <td>${escapeHtml(sv.ip || '')}</td>
@@ -1153,6 +1165,8 @@ function openServerModal(id = null) {
   document.getElementById('srvMax').value = item && item.max !== '' && item.max != null ? item.max : '';
   document.getElementById('srvVersion').value = item ? (item.version || '') : '';
   document.getElementById('srvIp').value = item ? (item.ip || '') : 'mcunderground.pl';
+  document.getElementById('srvNotice').value = item ? (item.notice || '') : '';
+  document.getElementById('srvNoticeDate').value = item ? (item.noticeDate || '') : '';
   openModal('serverModal');
 }
 
@@ -1166,7 +1180,9 @@ function saveServer() {
     online: onlineRaw === '' ? '' : Number(onlineRaw),
     max: maxRaw === '' ? '' : Number(maxRaw),
     version: document.getElementById('srvVersion').value.trim(),
-    ip: document.getElementById('srvIp').value.trim() || 'mcunderground.pl'
+    ip: document.getElementById('srvIp').value.trim() || 'mcunderground.pl',
+    notice: document.getElementById('srvNotice').value.trim(),
+    noticeDate: document.getElementById('srvNoticeDate').value
   };
   if (!payload.name) return toast('Podaj nazwę serwera.');
 
