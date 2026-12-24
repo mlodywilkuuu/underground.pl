@@ -299,23 +299,6 @@
         </div>
         <div id="serversList"></div>
       </div>
-      <div style="margin-top:1.4rem;border-top:1px solid #e5e7eb;padding-top:1.1rem">
-        <div style="font-weight:900;color:#111827;margin-bottom:.7rem">Klucz stanu</div>
-        <div style="display:flex;flex-wrap:wrap;gap:.55rem 1.2rem;color:#4b5563;font-size:.88rem">
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#22c55e"></span>Działa</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#eab308"></span>Ograniczone działanie</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#f97316"></span>Częściowy przestój</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#ef4444"></span>Istotny przestój</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#3b82f6"></span>Przerwa techniczna</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#991b1b"></span>Offline</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#9ca3af"></span>Wyłączone</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#14b8a6"></span>Monitorowanie</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#a855f7"></span>Badamy problem</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#6366f1"></span>Naprawianie</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#06b6d4"></span>Testowanie</span>
-          <span style="display:inline-flex;align-items:center;gap:.45rem"><span style="width:10px;height:10px;border-radius:50%;background:#ec4899"></span>Wkrótce</span>
-        </div>
-      </div>
       <p style="text-align:center;color:#9ca3af;font-size:.82rem;margin:1.4rem 0 0">Status aktualizowany z panelu administracji</p>
     </div>
   </main>
@@ -423,7 +406,7 @@
   function uptimeBar(st){
     var seg="";
     for(var i=0;i<90;i++){
-      var c=(i===89)?st.bar:"#22c55e";
+      var c=st.bar;
       seg+='<span style="flex:1 1 0;min-width:2px;height:26px;border-radius:2px;background:'+c+'"></span>';
     }
     return '<div style="display:flex;gap:2px;margin-top:.7rem" aria-hidden="true">'+seg+'</div>';
@@ -527,7 +510,9 @@
     if(!list.length){box.innerHTML='<p style="text-align:center;color:#6b7280;padding:1.5rem;margin:0">Brak serwer\u00f3w.</p>';return;}
     box.innerHTML=list.map(function(sv,idx){
       var st=statusOf(sv);
-      var pct=(normStatus(sv.status)==="dziala")?"100.0% dost\u0119pno\u015b\u0107":"\u2014 dost\u0119pno\u015b\u0107";
+      var pctMap={dziala:"100.0%",ograniczone:"75.0%",czesciowy:"50.0%",istotny:"0.0%",offline:"0.0%",wylaczone:"0.0%"};
+      var pctVal=pctMap[normStatus(sv.status)];
+      var pct=(pctVal?pctVal:"\u2014")+" dost\u0119pno\u015b\u0107";
       return '<div style="padding:1.15rem 1.25rem 1.25rem;'+(idx?'border-top:1px solid #e5e7eb;':'')+'">'
         +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap">'
         +'<div style="font-weight:800;color:#111827;font-size:1.05rem">'+esc(sv.name||"Serwer")+'</div>'
