@@ -17,3 +17,7 @@ footer{padding:34px;text-align:center;background:#05030f;color:#c4b5fd}
 .scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-weight:800;animation:bob 2s infinite}
 @keyframes bob{50%{transform:translate(-50%,8px)}}
 @media(max-width:760px){nav a:not(.shop){display:none}header{padding:16px 20px}}
+
+.btns{justify-content:center}.btn{display:inline-flex;justify-content:center;text-align:center}
+main .btn{margin-left:auto;margin-right:auto}
+.card{text-align:center}.card .btn{margin-top:14px}
