@@ -1,0 +1,13 @@
+*{box-sizing:border-box}body{margin:0;font-family:Outfit,system-ui,sans-serif;color:#fff;background:#07122e url('hero.webp') center top/cover fixed}
+a{color:#c5f32b}header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:18px 34px;background:linear-gradient(#001529cc,transparent)}
+.logo{font-family:Bungee;font-size:24px;color:#fff;text-decoration:none}.logo b{color:#c5f32b}
+nav{display:flex;gap:22px;margin-left:auto}nav a{color:#fff;text-decoration:none;font-weight:750}nav a:hover{color:#c5f32b}
+main{max-width:1180px;margin:auto;padding:140px 22px 80px}.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center}
+h1{font-family:Bungee;font-size:clamp(44px,9vw,110px);line-height:.95;margin:0}h1 span{color:#c5f32b;display:block}
+.sub{font-size:22px;max-width:620px;color:#e6f2ff}.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:15px 26px;border-radius:14px;background:linear-gradient(#defe4b,#abe507);color:#102900;font-weight:850;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:rgba(7,18,46,.45);color:#fff;border:2px solid #fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.card{background:rgba(7,25,50,.62);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:26px;backdrop-filter:blur(14px)}
+footer{padding:34px;text-align:center;background:#031321;color:#c0d8e6}
+@media(max-width:760px){nav{display:none}header{padding:16px 20px}}
