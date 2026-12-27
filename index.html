@@ -350,33 +350,29 @@ input,select,textarea{background:rgba(7,18,46,.45)!important;color:#fff!importan
 <div class="pist-scroll">🖱<br><span data-i18n="scrollDiscover">Przewiń, by odkryć</span></div>
 </main>
 
-<section id="portalSec" style="position:relative;z-index:1;min-height:110vh;display:grid;place-items:center;padding:80px 20px;overflow:hidden">
+<div id="portalOverlay">
 <style>
-#portal{width:min(520px,86vw);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;transform:scale(.25) rotate(-25deg);opacity:.25;transition:transform 1.4s cubic-bezier(.2,1.5,.3,1),opacity 1s}
-#portal::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#22d3ee,#a78bfa,#8ee81e,#22d3ee);filter:blur(2px);animation:portalSpin 7s linear infinite;box-shadow:0 0 90px #22d3ee88,inset 0 0 90px #000}
-#portal::after{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle,#0b1e4b 0,#07122e 58%,#020617 100%);box-shadow:inset 0 0 80px #22d3ee66}
-@keyframes portalSpin{to{transform:rotate(360deg)}}
-#portalInner{position:relative;z-index:2;text-align:center;transform:scale(.2) translateY(80px);opacity:0;transition:all 1s cubic-bezier(.2,1.7,.3,1) .45s;padding:30px}
-#portalSec.open #portal{transform:scale(1) rotate(0);opacity:1}
-#portalSec.open #portalInner{transform:scale(1) translateY(0);opacity:1}
-#portalInner h2{font-size:clamp(34px,6vw,58px);margin:0 0 12px;color:#fff;text-shadow:0 6px 24px #000}
-#portalInner p{color:#dbeafe;font-size:19px}
+#portalOverlay{position:fixed;inset:0;z-index:15;display:grid;place-items:center;pointer-events:none;opacity:0}
+#portalRing{width:min(78vh,86vw);aspect-ratio:1;border-radius:50%;position:relative;transform:scale(.15) rotate(-30deg);transition:transform .25s linear}
+#portalRing::before{content:"";position:absolute;inset:-3%;border-radius:50%;background:conic-gradient(from 0deg,transparent,#5ffbe1,#8ee81e,transparent,#5ffbe1,transparent);filter:blur(1px);box-shadow:0 0 90px #5ffbe1aa;animation:portalSpin 8s linear infinite}
+#portalRing img{position:absolute;inset:2.5%;width:95%;height:95%;object-fit:cover;border-radius:50%;box-shadow:inset 0 0 80px #000}
+#portalModes{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:92vw}
+#portalModes span{background:rgba(4,15,35,.55);border:1.5px solid #5ffbe1;border-radius:999px;padding:10px 18px;color:#fff;font-weight:850;backdrop-filter:blur(8px)}
+@keyframes portalSpin{to{rotate:360deg}}
 </style>
-<div id="portal"><div id="portalInner">
-<div style="font-size:76px">🏝️</div>
-<h2 data-i18n="portalTitle">Portal otwarty!</h2>
-<p data-i18n="portalSub">Wybierz tryb i wskakuj do gry.</p>
-<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
-<span style="border:1.5px solid #8ee81e;border-radius:999px;padding:9px 16px;color:#fff;font-weight:800" data-i18n="mode1">Survival + Działki</span>
-<span style="border:1.5px solid #22d3ee;border-radius:999px;padding:9px 16px;color:#fff;font-weight:800" data-i18n="mode2">Ekonomia i prace</span>
-<span style="border:1.5px solid #a78bfa;border-radius:999px;padding:9px 16px;color:#fff;font-weight:800" data-i18n="mode3">Karnet i zadania</span>
-</div>
-<a class="pist-play" href="tryb" style="display:inline-block;margin-top:14px">▶ <span data-i18n="playNow">Zagraj teraz</span></a>
-</div></div>
+<div id="portalRing"><img src="portal.webp" alt="">
+<div id="portalModes">
+<span data-i18n="mode1">Survival + Działki</span><span data-i18n="mode2">Ekonomia i prace</span><span data-i18n="mode3">Karnet i zadania</span>
+</div></div></div>
 <script>
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){document.getElementById('portalSec').classList.add('open');o.disconnect()}},{threshold:.35}).observe(document.getElementById('portalSec'));
+(function(){const o=document.getElementById('portalOverlay'),r=document.getElementById('portalRing');
+function upd(){const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.85)));
+o.style.opacity=p<.05?0:Math.min(1,p*1.6);
+r.style.transform=`scale(${.15+p*.95}) rotate(${-30+p*30}deg)`;
+document.querySelector('.pist-box').style.opacity=1-p*.85;
+document.querySelector('.pist-box').style.transform=`translateX(${-p*90}px)`;}
+addEventListener('scroll',upd,{passive:true});upd();})();
 </script>
-</section>
 <footer style="position:relative;z-index:1;text-align:center;padding:2rem 1rem;color:#c4b5fd;font-size:.9rem;text-shadow:0 2px 10px rgba(0,0,0,.85)">
   <div style="font-weight:900;color:#fff;letter-spacing:.15em">UNDERGROUND</div>
   <div style="margin:.5rem 0"><span data-i18n="footIp">IP serwera</span>: <b style="color:#a3e635">mcunderground.pl</b></div>
