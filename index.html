@@ -1,14 +1,14 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Start — UNDERGROUND</title><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;700;850&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="logo" href="/">UNDER<b>GROUND</b></a><nav><a href="/">Start</a><a href="sklep">Sklep</a><a href="ekipa">Ekipa</a><a href="serwery">Serwery</a><a href="statystyki">Statystyki</a></nav></header>
-<main><section class="hero"><h1>UNDER<span>GROUND</span></h1><p class="sub">Survival + Działki — zbieraj surowce, buduj bazę i zabezpiecz ją na własnej działce.</p>
-<div class="btns"><a class="btn" href="tryb">Zagraj teraz</a><button class="btn ghost" onclick="copyIp()">mcunderground.pl</button></div>
-<p>Minecraft Java Edition · Survival + Działki · Start 1 stycznia 2027</p></section></main><footer>UNDERGROUND · mcunderground.pl<br><a href="regulamin">Regulamin</a> · <a href="polityka">Polityka</a> · <a href="sklep">Sklep</a><br>Nie jesteśmy powiązani z Mojang ani Microsoft.</footer>
-<div id="techBoard" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#07122e,#123a6b 45%,#1d7a4f);color:#fff;text-align:center;transition:transform .8s,opacity .8s">
-<div><div style="font-size:64px">🛠️</div><h1 style="font-size:clamp(40px,8vw,84px)">Prace techniczne</h1><p>Wkrótce wracamy.</p></div>
-<button id="techSecret" style="position:absolute;right:0;bottom:0;width:90px;height:90px;background:transparent;border:0;opacity:0"></button></div>
-<script>(function(){var b=document.getElementById('techBoard');if(localStorage.getItem('techSeen')==='1'){b.remove();return;}
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prace techniczne — UNDERGROUND</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif}
+#techBoard{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#07122e,#123a6b 45%,#1d7a4f);color:#fff;text-align:center;transition:transform .8s,opacity .8s,background .3s}
+h1{font-size:clamp(40px,8vw,84px);margin:10px 0}p{font-size:20px;color:#dbeafe}
+#techSecret{position:absolute;right:0;bottom:0;width:90px;height:90px;background:transparent;border:0;opacity:0;cursor:default}
+</style></head><body>
+<div id="techBoard"><div><div style="font-size:64px">🛠️</div><h1>Prace techniczne</h1><p>Wkrótce wracamy.</p></div>
+<button id="techSecret" aria-label="."></button></div>
+<script>(function(){var b=document.getElementById('techBoard');
+if(localStorage.getItem('techSeen')==='1'){b.remove();return;}
 document.getElementById('techSecret').onclick=function(){localStorage.setItem('techSeen','1');b.style.background='#fff';b.style.color='#111';
-setTimeout(function(){b.style.transform='translateY(110vh) rotate(4deg)';b.style.opacity='0';},450);setTimeout(function(){b.remove()},1350);};})();
-function copyIp(){navigator.clipboard&&navigator.clipboard.writeText('mcunderground.pl');}</script>
+setTimeout(function(){b.style.transform='translateY(110vh) rotate(4deg)';b.style.opacity='0';},450);
+setTimeout(function(){b.remove()},1350);};})();</script>
 </body></html>
