@@ -470,5 +470,21 @@ input,select,textarea{background:rgba(7,18,46,.45)!important;color:#fff!importan
 })();
 </script>
 <script id="hideOnScroll">var _y=0;addEventListener('scroll',function(){var h=document.querySelector('header');if(!h)return;h.style.transition='transform .3s,opacity .3s';if(scrollY>_y&&scrollY>120){h.style.transform='translateY(-120%)';h.style.opacity='0';}else{h.style.transform='';h.style.opacity='1';}_y=scrollY;});</script>
+<style id="pist-anim">
+@keyframes pistIn{from{opacity:0;transform:translateY(46px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pistFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pistAurora{0%{filter:hue-rotate(0)}50%{filter:hue-rotate(28deg) brightness(1.12)}100%{filter:hue-rotate(0)}}
+.pist-box>*{animation:pistIn .9s cubic-bezier(.2,1.4,.3,1) both}
+.pist-box>*:nth-child(2){animation-delay:.15s}.pist-box>*:nth-child(3){animation-delay:.3s}.pist-box>*:nth-child(4){animation-delay:.45s}
+.pist-title{animation:pistFloat 6s ease-in-out infinite}
+.pist-scroll{animation:pistFloat 2.4s ease-in-out infinite}
+body{animation:pistAurora 14s ease-in-out infinite}
+.pist-hero{transition:background-position .3s ease-out}
+</style>
+<script>
+addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*18,y=(e.clientY/innerHeight-.5)*12;
+document.body.style.backgroundPosition=`calc(50% + ${-x}px) calc(0% + ${-y}px)`;
+const t=document.querySelector('.pist-title');if(t)t.style.translate=`${x*.4}px ${y*.4}px`;});
+</script>
 </body>
 </html>
