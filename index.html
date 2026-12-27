@@ -284,7 +284,32 @@ button,.btn,a.btn{background:transparent!important;border:2px solid #9be815!impo
 button:hover,.btn:hover{background:rgba(155,232,21,.16)!important;transform:translateY(-2px)}
 input,select,textarea{background:rgba(7,18,46,.45)!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:12px!important}
 </style>
-</head>
+<link rel="stylesheet" href="bevan.css"><style id="snav-css">
+.snav{display:none}
+@media screen and (max-width:1023px){
+ header{position:relative;z-index:30}
+ header nav{display:none!important}
+ .snav{display:block;margin-left:auto;position:relative}
+ .snav summary{display:flex;align-items:center;gap:9px;min-height:42px;padding:7px 13px;font:700 15px system-ui;cursor:pointer;list-style:none;color:#fcf8e9;background:rgba(7,18,46,.55);border:1px solid #8ee81e;border-radius:10px}
+ .snav summary::-webkit-details-marker{display:none}
+ .snav-icon{width:17px;height:12px;border-block:2px solid currentColor;position:relative}
+ .snav-icon::after{content:"";position:absolute;inset:3px 0 auto;height:2px;background:currentColor}
+ .snav[open] summary{background:#9be815;color:#10240a}
+ .snav-pop{position:absolute;z-index:40;top:calc(100% + 8px);right:0;width:min(340px,92vw);padding:12px;color:#fff;background:rgba(7,18,46,.92);border:1px solid rgba(255,255,255,.3);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);backdrop-filter:blur(16px)}
+ .snav-links{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .snav-links a{display:flex;align-items:center;min-height:44px;padding:8px 10px;text-decoration:none;color:#fff;font-weight:700;border-radius:10px}
+ .snav-links a:hover{background:rgba(155,232,21,.2)}
+}
+</style><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@100..900&display=swap" rel="stylesheet"><style>body{font-family:Outfit,system-ui,sans-serif!important}h1,h2,.pist-title{font-family:Bungee,Outfit,sans-serif!important}</style><style id="realm-theme">
+:root{--cream:#fff6e3;--green:#c5f32b;--ink:#f2f7fc;--muted:#c0d8e6;--edge:#37536c;--deep:#061c31;--lit:#a6f1dc}
+body{color:var(--ink)!important;line-height:1.55}
+header{background:linear-gradient(#001529ac,transparent)!important}
+nav a{color:var(--cream)!important}nav a:hover{color:var(--green)!important}
+.card,.tile,.product,.rank{background:linear-gradient(127deg,rgba(18,56,81,.93),rgba(8,33,57,.97))!important;border:1px solid rgba(145,223,227,.22)!important}
+footer{background:#031321!important;color:var(--cream)!important;border-top:1px solid #345069}
+.pist-title .l1{color:var(--cream)!important}
+.pist-title .l2{color:var(--green)!important}
+</style></head>
 <body>
   <header class="topbar">
     <div class="left">
@@ -315,7 +340,10 @@ input,select,textarea{background:rgba(7,18,46,.45)!important;color:#fff!importan
       <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="langFlag"></span><span id="langName">Polski</span><span class="chev">▾</span></button>
       <div class="lang-menu" id="langMenu" role="listbox" aria-label="Język / Language"></div>
     </div>
-  </header>
+  <details class="snav"><summary><span class="snav-icon"></span>Menu</summary><div class="snav-pop"><div class="snav-links">
+<a href="/">Start</a><a href="sklep">Sklep</a><a href="ekipa">Ekipa</a><a href="serwery">Serwery</a>
+<a href="statystyki">Statystyki</a><a href="regulamin">Regulamin</a><a href="polityka">Polityka</a><a href="aktualizacje">Aktualizacje</a>
+</div></div></details></header>
 
   <div class="socials">
     <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a>
@@ -327,12 +355,12 @@ input,select,textarea{background:rgba(7,18,46,.45)!important;color:#fff!importan
 <style>
 .pist-hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:120px 6vw 90px;background:linear-gradient(90deg,rgba(5,10,35,.72),rgba(5,10,35,.15) 55%,transparent),url('hero.webp') center/cover no-repeat;margin-top:-90px}
 .pist-box{max-width:760px}
-.pist-title{margin:0;line-height:.88;font-weight:950;letter-spacing:.01em;text-transform:uppercase;transform:perspective(700px) rotateY(-7deg);transform-origin:left center}
+.pist-title{font-family:Bevan,serif;margin:0;line-height:.88;font-weight:950;letter-spacing:.01em;text-transform:uppercase;transform:perspective(700px) rotateY(-7deg);transform-origin:left center}
 .pist-title .l1{display:block;font-size:clamp(58px,9vw,132px);color:#f3e2c7;text-shadow:0 4px 0 #b89b72,0 8px 0 #7c6248,0 14px 28px rgba(0,0,0,.65)}
 .pist-title .l2{display:block;font-size:clamp(58px,9vw,132px);color:#8ee81e;text-shadow:0 4px 0 #4d9b0d,0 8px 0 #2f6508,0 14px 28px rgba(0,0,0,.65)}
 .pist-sub{margin:28px 0 30px;max-width:560px;font-size:clamp(20px,2.4vw,30px);font-weight:750;line-height:1.25;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.8)}
 .pist-btns{display:flex;gap:16px;flex-wrap:wrap}
-.pist-play{background:transparent;border:2px solid #9be815;color:#c6ff6b;transition:.18s;color:#10240a;font-weight:900;font-size:19px;padding:18px 34px;border-radius:14px;text-decoration:none;box-shadow:none;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.pist-play{background:linear-gradient(#defe4b,#bdf10e 62%,#abe507);border:0;color:#102900;box-shadow:0 6px 0 #397b02,0 12px 24px rgba(0,0,0,.35);transition:.18s;color:#10240a;font-weight:900;font-size:19px;padding:18px 34px;border-radius:14px;text-decoration:none;box-shadow:none;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .pist-ip{cursor:pointer;background:transparent;transition:.18s;color:#fff;font-weight:800;font-size:18px;padding:17px 28px;border-radius:14px;border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(8px)}
 .pist-meta{margin-top:22px;color:#fff;font-weight:650;text-shadow:0 2px 10px rgba(0,0,0,.9)}
 .pist-scroll{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);color:#fff;text-align:center;font-size:14px;text-shadow:0 2px 10px #000}
@@ -503,6 +531,17 @@ body{animation:pistAurora 14s ease-in-out infinite}
 addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*18,y=(e.clientY/innerHeight-.5)*12;
 document.body.style.backgroundPosition=`calc(50% + ${-x}px) calc(0% + ${-y}px)`;
 const t=document.querySelector('.pist-title');if(t)t.style.translate=`${x*.4}px ${y*.4}px`;});
+</script>
+<div id="stops" style="position:fixed;right:26px;bottom:24px;z-index:25;display:flex;align-items:center;gap:10px;color:#fff6e3;font-weight:800;text-shadow:0 2px 8px #000">
+<span>✦</span><span id="stopName">Start</span>
+<span class="stopDot" data-n="Start" style="width:13px;height:13px;transform:rotate(45deg);border:2px solid #fff6e3;background:#c5f32b;display:block"></span>
+<span class="stopDot" data-n="Portal" style="width:13px;height:13px;transform:rotate(45deg);border:2px solid #fff6e3;display:block"></span>
+<span class="stopDot" data-n="Tryby" style="width:13px;height:13px;transform:rotate(45deg);border:2px solid #fff6e3;display:block"></span>
+</div>
+<script>
+addEventListener('scroll',()=>{const p=scrollY/(innerHeight*.85);const i=p<.35?0:p<.8?1:2;
+document.querySelectorAll('.stopDot').forEach((d,j)=>d.style.background=j===i?'#c5f32b':'transparent');
+document.getElementById('stopName').textContent=['Start','Portal','Tryby'][i];},{passive:true});
 </script>
 </body>
 </html>
