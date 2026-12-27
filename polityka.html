@@ -258,32 +258,7 @@ button,.btn,a.btn{background:transparent!important;border:2px solid #9be815!impo
 button:hover,.btn:hover{background:rgba(155,232,21,.16)!important;transform:translateY(-2px)}
 input,select,textarea{background:rgba(7,18,46,.45)!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:12px!important}
 </style>
-<style id="snav-css">
-.snav{display:none}
-@media screen and (max-width:1023px){
- header{position:relative;z-index:30}
- header nav{display:none!important}
- .snav{display:block;margin-left:auto;position:relative}
- .snav summary{display:flex;align-items:center;gap:9px;min-height:42px;padding:7px 13px;font:700 15px system-ui;cursor:pointer;list-style:none;color:#fcf8e9;background:rgba(7,18,46,.55);border:1px solid #8ee81e;border-radius:10px}
- .snav summary::-webkit-details-marker{display:none}
- .snav-icon{width:17px;height:12px;border-block:2px solid currentColor;position:relative}
- .snav-icon::after{content:"";position:absolute;inset:3px 0 auto;height:2px;background:currentColor}
- .snav[open] summary{background:#9be815;color:#10240a}
- .snav-pop{position:absolute;z-index:40;top:calc(100% + 8px);right:0;width:min(340px,92vw);padding:12px;color:#fff;background:rgba(7,18,46,.92);border:1px solid rgba(255,255,255,.3);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);backdrop-filter:blur(16px)}
- .snav-links{display:grid;grid-template-columns:1fr 1fr;gap:6px}
- .snav-links a{display:flex;align-items:center;min-height:44px;padding:8px 10px;text-decoration:none;color:#fff;font-weight:700;border-radius:10px}
- .snav-links a:hover{background:rgba(155,232,21,.2)}
-}
-</style><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@100..900&display=swap" rel="stylesheet"><style>body{font-family:Outfit,system-ui,sans-serif!important}h1,h2,.pist-title{font-family:Bungee,Outfit,sans-serif!important}</style><style id="realm-theme">
-:root{--cream:#fff6e3;--green:#c5f32b;--ink:#f2f7fc;--muted:#c0d8e6;--edge:#37536c;--deep:#061c31;--lit:#a6f1dc}
-body{color:var(--ink)!important;line-height:1.55}
-header{background:linear-gradient(#001529ac,transparent)!important}
-nav a{color:var(--cream)!important}nav a:hover{color:var(--green)!important}
-.card,.tile,.product,.rank{background:linear-gradient(127deg,rgba(18,56,81,.93),rgba(8,33,57,.97))!important;border:1px solid rgba(145,223,227,.22)!important}
-footer{background:#031321!important;color:var(--cream)!important;border-top:1px solid #345069}
-.pist-title .l1{color:var(--cream)!important}
-.pist-title .l2{color:var(--green)!important}
-</style></head>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@100..900&display=swap" rel="stylesheet"><style>body{font-family:Outfit,system-ui,sans-serif!important}h1,h2,.pist-title{font-family:Bungee,Outfit,sans-serif!important}</style></head>
 <body>
   <header class="topbar">
     <div class="left">
@@ -314,10 +289,7 @@ footer{background:#031321!important;color:var(--cream)!important;border-top:1px 
       <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="langFlag"></span><span id="langName">Polski</span><span class="chev">▾</span></button>
       <div class="lang-menu" id="langMenu" role="listbox" aria-label="Język / Language"></div>
     </div>
-  <details class="snav"><summary><span class="snav-icon"></span>Menu</summary><div class="snav-pop"><div class="snav-links">
-<a href="/">Start</a><a href="sklep">Sklep</a><a href="ekipa">Ekipa</a><a href="serwery">Serwery</a>
-<a href="statystyki">Statystyki</a><a href="regulamin">Regulamin</a><a href="polityka">Polityka</a><a href="aktualizacje">Aktualizacje</a>
-</div></div></details></header>
+  </header>
 
   <div class="socials">
     <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a>
@@ -429,5 +401,14 @@ footer{background:#031321!important;color:var(--cream)!important;border-top:1px 
 })();
 </script>
 <script id="hideOnScroll">var _y=0;addEventListener('scroll',function(){var h=document.querySelector('header');if(!h)return;h.style.transition='transform .3s,opacity .3s';if(scrollY>_y&&scrollY>120){h.style.transform='translateY(-120%)';h.style.opacity='0';}else{h.style.transform='';h.style.opacity='1';}_y=scrollY;});</script>
+<div id="techBoard" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#07122e,#123a6b 45%,#1d7a4f);color:#fff;text-align:center;transition:transform .8s cubic-bezier(.6,-.2,.3,1.2),opacity .8s">
+<div><div style="font-size:64px">🛠️</div><h1 style="font-size:clamp(40px,8vw,84px);margin:10px 0">Prace techniczne</h1><p style="font-size:20px;color:#dbeafe">Wkrótce wracamy.</p></div>
+<button id="techSecret" aria-label="." style="position:absolute;right:0;bottom:0;width:90px;height:90px;background:transparent;border:0;opacity:0;cursor:default"></button>
+</div>
+<script>
+(function(){var b=document.getElementById('techBoard');
+if(localStorage.getItem('techSeen')==='1'){b.remove();return;}
+document.getElementById('techSecret').onclick=function(){localStorage.setItem('techSeen','1');b.style.transform='translateY(110vh) rotate(4deg)';b.style.opacity='0';setTimeout(function(){b.remove()},850);};})();
+</script>
 </body>
 </html>
