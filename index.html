@@ -1,19 +1,39 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Start — UNDERGROUND</title><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;700;850&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="logo" href="/">UNDER<b>GROUND</b></a><nav><a href="/">Start</a><a href="tryb">Tryb</a><a href="ekipa">Ekipa</a><a href="serwery">Serwery</a><a href="statystyki">Statystyki</a><a class="shop" href="sklep">Sklep</a></nav></header>
-<main><section class="hero"><h1>UNDER<span>GROUND</span></h1>
+<title>UNDERGROUND — Survival + Działki</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;700;850&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+#journey{height:340vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.hero{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:120px 6vw;min-height:auto}
+#portal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0}
+.ring{width:40vmin;height:40vmin;border-radius:50%;background:url('cave.webp') center/cover;border:6px solid #c084fc;box-shadow:0 0 90px #a855f7,inset 0 0 90px #7e22ce;transition:none}
+#page2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 22px;opacity:0;pointer-events:none}
+#page2 h2{font-family:Bungee;font-size:clamp(38px,7vw,84px);margin:0;text-shadow:0 7px 0 #2e1065}
+#page2 .grid{width:min(1080px,100%)}
+main{max-width:none;padding:0}
+</style></head><body>
+<header><a class="logo" href="/">UNDER<b>GROUND</b></a><nav><a href="/">Start</a><a href="tryb">Tryb</a><a href="ekipa">Ekipa</a><a href="serwery">Serwery</a><a href="statystyki">Statystyki</a><a class="shop" href="sklep">Sklep</a></nav></header>
+<main><div id="journey"><div class="stage">
+<section class="hero" id="hero"><h1>UNDER<span>GROUND</span></h1>
 <p class="sub">Survival + Działki — zbieraj surowce, buduj bazę i zabezpiecz ją na własnej działce.</p>
 <div class="btns"><a class="btn" href="tryb">Zagraj teraz</a><button class="btn ghost" onclick="copyIp()">mcunderground.pl</button></div>
 <p>Minecraft Java Edition · Survival + Działki · ● Start 1 stycznia 2027</p><div class="scroll">Przewiń, by odkryć ↓</div></section>
-<h2 class="sec">Świat serwera</h2><div class="grid">
+<div id="portal"><div class="ring" id="ring"></div></div>
+<section id="page2"><h2>Tryby</h2><div class="grid">
 <div class="card"><h3>💎 Survival + Działki</h3><p>Zbieraj surowce, buduj bazę i zabezpiecz ją na własnej działce.</p></div>
 <div class="card"><h3>💰 Ekonomia i prace</h3><p>Zarobiaj, handluj z graczami i rozwijaj bazę.</p></div>
-<div class="card"><h3>🎫 Karnet i zadania</h3><p>Wykonuj zadania, zdobywaj poziomy i nagrody.</p></div></div>
-<h2 class="sec">Rangi</h2><div class="grid">
-<div class="card"><h3>VIP</h3><p>9,99 zł / 30 dni</p></div><div class="card"><h3>SVIP</h3><p>14,99 zł / 30 dni</p></div>
-<div class="card"><h3>UNDER</h3><p>19,99 zł / 30 dni</p></div><div class="card"><h3>GROUND</h3><p>24,99 zł / 30 dni</p></div></div>
-<p style="margin-top:24px"><a class="btn" href="sklep">Zobacz sklep</a></p></main><footer>UNDERGROUND · mcunderground.pl<br><a href="regulamin">Regulamin</a> · <a href="polityka">Polityka</a> · <a href="sklep">Sklep</a><br>Nie jesteśmy powiązani z Mojang ani Microsoft.</footer><div id="portal"><div class="ring"><div class="modes"><span>💎 Survival + Działki</span><span>💰 Ekonomia i prace</span><span>🎫 Karnet i zadania</span></div></div></div>
-<script>addEventListener('scroll',()=>{const p=Math.min(1,scrollY/(innerHeight*.85));const el=document.getElementById('portal');
-el.style.opacity=p;el.style.transform='scale('+(.55+.45*p)+') rotate('+(p*8)+'deg)';
-document.querySelector('.hero').style.opacity=1-p*.85;},{passive:true});</script>
-<script>function copyIp(){navigator.clipboard&&navigator.clipboard.writeText('mcunderground.pl');}</script></body></html>
+<div class="card"><h3>🎫 Karnet i zadania</h3><p>Wykonuj zadania, zdobywaj poziomy i nagrody.</p></div>
+</div><p style="margin-top:26px"><a class="btn" href="sklep">Zobacz sklep</a></p></section>
+</div></div></main>
+<footer>UNDERGROUND · mcunderground.pl<br><a href="regulamin">Regulamin</a> · <a href="polityka">Polityka</a> · <a href="sklep">Sklep</a><br>Nie jesteśmy powiązani z Mojang ani Microsoft.</footer>
+<script>
+function copyIp(){navigator.clipboard&&navigator.clipboard.writeText('mcunderground.pl');}
+const hero=document.getElementById('hero'),portal=document.getElementById('portal'),ring=document.getElementById('ring'),page2=document.getElementById('page2');
+function upd(){const max=document.getElementById('journey').offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,scrollY/max));
+hero.style.opacity=p<.45?1-p/.45:0;hero.style.transform='translateX('+(-p*120)+'px)';
+const pp=Math.min(1,p/.65);portal.style.opacity=p<.75?pp:1-(p-.75)/.25;
+const size=40+pp*160;ring.style.width=size+'vmin';ring.style.height=size+'vmin';ring.style.transform='rotate('+(pp*35)+'deg)';
+const q=p<.65?0:(p-.65)/.35;page2.style.opacity=q;page2.style.transform='scale('+(.85+.15*q)+')';page2.style.pointerEvents=q>.7?'auto':'none';}
+addEventListener('scroll',upd,{passive:true});upd();
+</script></body></html>
