@@ -1,7 +1,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:Outfit,system-ui,sans-serif;color:#fff;background:#0a0618 url('cave.webp') center top/cover fixed}
 a{color:#c084fc}header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:26px;padding:18px 34px;background:linear-gradient(#05030fcc,transparent)}
 .logo{font-family:Bungee;font-size:24px;color:#fff;text-decoration:none}.logo b{color:#a855f7}nav{display:flex;gap:22px;margin-left:auto}nav a{color:#fff;text-decoration:none;font-weight:750}nav a:hover{color:#c084fc}
-.shop{background:linear-gradient(#d8b4fe,#9333ea);color:#fff!important;padding:10px 18px;border-radius:12px}
+.shop{background:none;color:#fff!important;padding:0;border:0}
 main{max-width:1180px;margin:auto;padding:130px 22px 80px}.hero{min-height:86vh;display:flex;flex-direction:column;justify-content:center;position:relative}
 h1{font-family:Bungee;font-size:clamp(46px,9vw,112px);line-height:.95;margin:0;text-shadow:0 8px 0 #2e1065,0 16px 34px #000}h1 span{color:#c084fc;display:block}
 .sub{font-size:22px;max-width:620px;color:#ede9fe;text-shadow:0 2px 10px #000}.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
@@ -21,3 +21,10 @@ footer{padding:34px;text-align:center;background:#05030f;color:#c4b5fd}
 .btns{justify-content:center}.btn{display:inline-flex;justify-content:center;text-align:center}
 main .btn{margin-left:auto;margin-right:auto}
 .card{text-align:center}.card .btn{margin-top:14px}
+
+.logo img{height:52px;width:auto;display:block}
+.lang{position:relative}.lang summary{cursor:pointer;font-weight:800;list-style:none}
+.lang .pop{position:absolute;right:0;top:calc(100% + 10px);background:rgba(10,6,24,.92);border:1px solid rgba(192,132,252,.5);border-radius:14px;padding:10px;display:grid;gap:6px;min-width:150px}
+.lang .pop button{background:none;border:0;color:#fff;text-align:left;font:inherit;cursor:pointer;padding:7px 9px;border-radius:8px}
+.lang .pop button:hover{background:rgba(168,85,247,.3)}
+h1{font-family:Bungee,monospace;letter-spacing:.02em;text-shadow:0 .06em #7e22ce,0 .12em #2e1065,0 .18em .22em #000}
