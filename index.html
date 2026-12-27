@@ -1,13 +1,19 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prace techniczne — UNDERGROUND</title>
-<style>body{margin:0;background:#fff;color:#111;font-family:system-ui,sans-serif;text-align:center}
-#board{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .8s,opacity .8s}
-#secret{position:absolute;right:0;top:0;width:90px;height:90px;background:transparent;border:0;opacity:0;cursor:default}
-h1{font-size:clamp(40px,8vw,84px);margin:10px 0}p{font-size:20px;color:#555}</style></head><body>
-<div id="board"><div style="font-size:64px">🛠️</div><h1>Prace techniczne</h1><p>Wkrótce wracamy.</p>
-<button id="secret" aria-label="."></button></div>
-<script>(function(){var b=document.getElementById('board');
-if(localStorage.getItem('techSeen')==='1'){b.remove();return;}
-document.getElementById('secret').onclick=function(){localStorage.setItem('techSeen','1');
-b.style.transform='translateY(110vh) rotate(4deg)';b.style.opacity='0';
-setTimeout(function(){b.remove()},850);};})();</script>
-</body></html>
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start — UNDERGROUND</title><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;700;850&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="logo" href="/">UNDER<b>GROUND</b></a><nav><a href="/">Start</a><a href="tryb">Tryb</a><a href="ekipa">Ekipa</a><a href="serwery">Serwery</a><a href="statystyki">Statystyki</a><a class="shop" href="sklep">Sklep</a></nav></header>
+<main><section class="hero"><h1>UNDER<span>GROUND</span></h1>
+<p class="sub">Survival + Działki — zbieraj surowce, buduj bazę i zabezpiecz ją na własnej działce.</p>
+<div class="btns"><a class="btn" href="tryb">Zagraj teraz</a><button class="btn ghost" onclick="copyIp()">mcunderground.pl</button></div>
+<p>Minecraft Java Edition · Survival + Działki · ● Start 1 stycznia 2027</p><div class="scroll">Przewiń, by odkryć ↓</div></section>
+<h2 class="sec">Świat serwera</h2><div class="grid">
+<div class="card"><h3>💎 Survival + Działki</h3><p>Zbieraj surowce, buduj bazę i zabezpiecz ją na własnej działce.</p></div>
+<div class="card"><h3>💰 Ekonomia i prace</h3><p>Zarobiaj, handluj z graczami i rozwijaj bazę.</p></div>
+<div class="card"><h3>🎫 Karnet i zadania</h3><p>Wykonuj zadania, zdobywaj poziomy i nagrody.</p></div></div>
+<h2 class="sec">Rangi</h2><div class="grid">
+<div class="card"><h3>VIP</h3><p>9,99 zł / 30 dni</p></div><div class="card"><h3>SVIP</h3><p>14,99 zł / 30 dni</p></div>
+<div class="card"><h3>UNDER</h3><p>19,99 zł / 30 dni</p></div><div class="card"><h3>GROUND</h3><p>24,99 zł / 30 dni</p></div></div>
+<p style="margin-top:24px"><a class="btn" href="sklep">Zobacz sklep</a></p></main><footer>UNDERGROUND · mcunderground.pl<br><a href="regulamin">Regulamin</a> · <a href="polityka">Polityka</a> · <a href="sklep">Sklep</a><br>Nie jesteśmy powiązani z Mojang ani Microsoft.</footer><div id="portal"><div class="ring"><div class="modes"><span>💎 Survival + Działki</span><span>💰 Ekonomia i prace</span><span>🎫 Karnet i zadania</span></div></div></div>
+<script>addEventListener('scroll',()=>{const p=Math.min(1,scrollY/(innerHeight*.85));const el=document.getElementById('portal');
+el.style.opacity=p;el.style.transform='scale('+(.55+.45*p)+') rotate('+(p*8)+'deg)';
+document.querySelector('.hero').style.opacity=1-p*.85;},{passive:true});</script>
+<script>function copyIp(){navigator.clipboard&&navigator.clipboard.writeText('mcunderground.pl');}</script></body></html>
