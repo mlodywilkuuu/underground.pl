@@ -1,61 +1,13 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UNDERGROUND — Survival + Działki</title>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;700;850&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<style>
-#journey{height:460vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden}
-.hero{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:120px 6vw;min-height:auto}
-#portal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0}
-.ring{width:40vmin;height:40vmin;border-radius:50%;background:url('cave.webp') center/cover;border:6px solid #c084fc;box-shadow:0 0 90px #a855f7,inset 0 0 90px #7e22ce;transition:none}
-#page2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 22px;opacity:0;pointer-events:none}
-#page2 h2{font-family:Bungee;font-size:clamp(38px,7vw,84px);margin:0;text-shadow:0 7px 0 #2e1065}
-#page2 .grid{width:min(1080px,100%)}
-main{max-width:none;padding:0}
-</style></head><body>
-<header><a class="logo" href="/"><img src="Logo_Minecraft_w_Fioletowej_Otchani_1.webp" alt="UNDERGROUND"></a><nav><a href="/">Start</a><a href="tryb">Tryb</a><a href="ekipa">Ekipa</a><a href="serwery">Serwery</a><a href="statystyki">Statystyki</a><a class="shop" href="sklep">Sklep</a><a href="statystyki">Panel</a><details class="lang"><summary>PL ▾</summary><div class="pop">
-<button onclick="setLang('pl')">Polski</button><button onclick="setLang('en')">English</button>
-<button onclick="setLang('de')">Deutsch</button><button onclick="setLang('es')">Español</button>
-<button onclick="setLang('it')">Italiano</button><button onclick="setLang('ru')">Русский</button></div></details>
-<script>function setLang(l){localStorage.setItem('cave-lang',l);document.documentElement.lang=l;}</script></nav></header>
-<main><div id="journey"><div class="stage">
-<section class="hero" id="hero"><h1>UNDER<span>GROUND</span></h1>
-<p class="sub">Survival + Działki — zbieraj surowce, buduj bazę i zabezpiecz ją na własnej działce.</p>
-<div class="btns"><a class="btn" href="tryb">Zagraj teraz</a><button class="btn ghost" onclick="copyIp()">mcunderground.pl</button></div>
-<p>Minecraft Java Edition · Survival + Działki · ● Start 1 stycznia 2027</p><div class="scroll">Przewiń, by odkryć ↓</div></section>
-
-<section id="page2"><h2>TRYBY</h2><p class="sub">Survival + Działki, ekonomia i karnet.</p><div class="grid">
-<div class="card"><h3>💎 Survival + Działki</h3><p>Zbieraj surowce, buduj bazę i zabezpiecz ją na własnej działce.</p></div>
-<div class="card"><h3>💰 Ekonomia i prace</h3><p>Zarobiaj, handluj z graczami i rozwijaj bazę.</p></div>
-<div class="card"><h3>🎫 Karnet i zadania</h3><p>Wykonuj zadania, zdobywaj poziomy i nagrody.</p></div>
-</div><p style="margin-top:26px"><a class="btn" href="sklep">Zobacz sklep</a></p></section>
-<div id="stops" style="position:absolute;right:34px;bottom:28px;z-index:5;display:flex;gap:10px;align-items:center;font-weight:800"><span>✦</span><span id="stopName">Start</span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-<style>.dot{width:13px;height:13px;transform:rotate(45deg);border:2px solid #fff;display:block}.dot.on{background:#c084fc;border-color:#c084fc}</style>
-</div></div></main>
-<section style="max-width:1180px;margin:auto;padding:70px 22px">
-<h2 class="sec">Świat serwera</h2><div class="grid">
-<div class="card"><h3>💎 Survival + Działki</h3><p>Zbieraj surowce, buduj bazę i zabezpiecz ją na własnej działce.</p></div>
-<div class="card"><h3>💰 Ekonomia i prace</h3><p>Zarobiaj, handluj z graczami i rozwijaj bazę.</p></div>
-<div class="card"><h3>🎫 Karnet i zadania</h3><p>Wykonuj zadania, zdobywaj poziomy i nagrody.</p></div></div>
-<h2 class="sec">Rangi</h2><div class="grid">
-<div class="card"><h3>VIP</h3><p>9,99 zł / 30 dni</p></div><div class="card"><h3>SVIP</h3><p>14,99 zł / 30 dni</p></div>
-<div class="card"><h3>UNDER</h3><p>19,99 zł / 30 dni</p></div><div class="card"><h3>GROUND</h3><p>24,99 zł / 30 dni</p></div></div>
-</section><footer>UNDERGROUND · mcunderground.pl<br><a href="regulamin">Regulamin</a> · <a href="polityka">Polityka</a> · <a href="sklep">Sklep</a><br>Nie jesteśmy powiązani z Mojang ani Microsoft.</footer>
-<script>
-function copyIp(){navigator.clipboard&&navigator.clipboard.writeText('mcunderground.pl');}
-const hero=document.getElementById('hero'),page2=document.getElementById('page2'),page3=document.getElementById('page3');
-function clamp(v){return Math.min(1,Math.max(0,v))}
-function upd(){const max=document.getElementById('journey').offsetHeight-innerHeight;const p=clamp(scrollY/max);
-// tunnel flight: background zooms, scenes fly past camera
-document.body.style.backgroundSize=(100+p*160)+'% auto';
-document.body.style.backgroundPosition=(50+p*20)+'% '+(40+p*30)+'%';
-const a=clamp(p/.3);hero.style.opacity=1-a;hero.style.transform='scale('+(1+a*1.6)+') translateY('+(-a*80)+'px)';hero.style.filter='blur('+(a*8)+'px)';
-const q=clamp((p-.25)/.25)*(1-clamp((p-.58)/.17));page2.style.opacity=q;
-page2.style.transform='scale('+(.6+q*.4)+') translateX('+((1-q)*140)+'px)';
-page2.querySelectorAll('.card').forEach((c,i)=>{c.style.transform='translateY('+Math.sin(p*20+i)*8+'px)';});
-const r=clamp((p-.72)/.28);page3.style.opacity=r;page3.style.transform='scale('+(.6+r*.4)+') translateX('+((1-r)*-140)+'px)';
-page3.querySelectorAll('.card').forEach((c,i)=>{c.style.transform='translateY('+Math.cos(p*20+i)*8+'px)';});
-const idx=p<.3?0:p<.65?1:2;document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===idx));
-document.getElementById('stopName').textContent=['Start','Tryby','Rangi'][idx];}
-addEventListener('scroll',upd,{passive:true});upd();
-</script></body></html>
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prace techniczne — UNDERGROUND</title>
+<style>body{margin:0;background:#fff;color:#111;font-family:system-ui,sans-serif;text-align:center}
+#board{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .8s,opacity .8s}
+#secret{position:absolute;right:0;top:0;width:90px;height:90px;background:transparent;border:0;opacity:0;cursor:default}
+h1{font-size:clamp(40px,8vw,84px);margin:10px 0}p{font-size:20px;color:#555}</style></head><body>
+<div id="board"><div style="font-size:64px">🛠️</div><h1>Prace techniczne</h1><p>Wkrótce wracamy.</p>
+<button id="secret" aria-label="."></button></div>
+<script>(function(){var b=document.getElementById('board');
+if(localStorage.getItem('techSeen')==='1'){b.remove();return;}
+document.getElementById('secret').onclick=function(){localStorage.setItem('techSeen','1');
+b.style.transform='translateY(110vh) rotate(4deg)';b.style.opacity='0';
+setTimeout(function(){b.remove()},850);};})();</script>
+</body></html>
