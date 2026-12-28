@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNDERGROUND</title>
-<style>html,body{margin:0;height:100%;background:linear-gradient(rgba(5,20,10,.45),rgba(20,5,40,.55)),url(survival.webp) center/cover fixed no-repeat;font-family:system-ui,sans-serif}
-.island{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:22px;padding:10px 26px;background:rgba(10,15,25,.55);backdrop-filter:blur(14px);border:1px solid #ffffff33;border-radius:999px;box-shadow:0 10px 30px #0008}
-.island img{height:42px}.island a{color:#fff;text-decoration:none;font-weight:800}.island a:hover{color:#a3e635}
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-.hero img{width:min(620px,88vw);filter:drop-shadow(0 14px 30px #000a)}
-.hero p{color:#fff;font-weight:700;text-shadow:0 2px 10px #000}</style></head>
-<body><header class="island"><a href="./"><img src="Logo_Minecraft_w_Fioletowej_Otchani_1.webp" alt=""></a><a href="./">Start</a><a href="sklep">Sklep</a><a href="tryb">Tryb</a><a href="ekipa">Ekipa</a><a href="serwery">Serwery</a><a href="statystyki">Panel</a></header>
-<main class="hero"><img src="underground-logo.png" alt="UNDERGROUND"><p>Survival + Działki · Start 1 stycznia 2027</p></main></body></html>
+<style>html,body{margin:0;height:100%;background:#fff;font-family:system-ui,sans-serif}
+#board{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .8s,opacity .8s}
+#board.fall{transform:translateY(110vh) rotate(4deg);opacity:0}
+h1{margin:0;font-size:42px}p{color:#555}
+#secret{position:fixed;right:0;top:0;width:90px;height:90px;background:transparent;border:0;z-index:5;cursor:pointer}</style></head>
+<body><div id="board"><div style="font-size:64px">🛠️</div><h1>Prace techniczne</h1><p>Wkrótce wracamy.</p></div>
+<button id="secret" aria-label=""></button>
+<script>if(localStorage.techSeen)board.style.display='none';secret.onclick=()=>{localStorage.techSeen=1;board.classList.add('fall')}</script></body></html>
