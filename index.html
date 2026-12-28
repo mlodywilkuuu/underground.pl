@@ -1,9 +1,14 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNDERGROUND</title>
-<style>html,body{margin:0;height:100%;background:#fff;font-family:system-ui,sans-serif}
-#board{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .8s,opacity .8s}
-#board.fall{transform:translateY(110vh) rotate(4deg);opacity:0}
-h1{margin:0;font-size:42px}p{color:#555}
-#secret{position:fixed;right:0;top:0;width:90px;height:90px;background:transparent;border:0;z-index:5;cursor:pointer}</style></head>
-<body><div id="board"><div style="font-size:64px">🛠️</div><h1>Prace techniczne</h1><p>Wkrótce wracamy.</p></div>
-<button id="secret" aria-label=""></button>
-<script>if(localStorage.techSeen)board.style.display='none';secret.onclick=()=>{localStorage.techSeen=1;board.classList.add('fall')}</script></body></html>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+<style>html,body{margin:0;min-height:100%;font-family:Outfit,sans-serif;color:#fff;background:radial-gradient(circle at 20% 10%,#3b0764,transparent 40%),radial-gradient(circle at 85% 20%,#14532d,transparent 35%),linear-gradient(180deg,#05030d,#120826 45%,#03140a)}
+.island{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:20px;padding:10px 24px;background:#fff;color:#111;border:4px solid #000;border-radius:999px;box-shadow:6px 6px 0 #000}
+.island img{height:40px}.island a{color:#111;text-decoration:none;font-weight:900}.island a:hover{color:#65a30d}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 40px}
+.hero img{width:min(640px,90vw);filter:drop-shadow(8px 8px 0 #000)}
+.bubble{background:#fff;color:#111;border:4px solid #000;border-radius:22px;padding:14px 22px;font-weight:900;box-shadow:6px 6px 0 #000;transform:rotate(-2deg)}
+.btns{display:flex;gap:16px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.btn{background:#a3e635;color:#111;border:4px solid #000;border-radius:14px;padding:14px 26px;font-family:Bangers,cursive;font-size:26px;letter-spacing:1px;box-shadow:5px 5px 0 #000;cursor:pointer}
+.btn.alt{background:#facc15}</style></head>
+<body><header class="island"><a href="./"><img src="Logo_Minecraft_w_Fioletowej_Otchani_1.webp" alt=""></a><a href="./">Start</a><a href="sklep">Sklep</a><a href="tryb">Tryb</a><a href="ekipa">Ekipa</a><a href="serwery">Serwery</a><a href="statystyki">Panel</a></header>
+<main class="hero"><img src="underground-logo.png" alt="UNDERGROUND"><div class="bubble">Survival + Działki · Start 1 stycznia 2027!</div>
+<div class="btns"><button class="btn" onclick="navigator.clipboard.writeText('mcunderground.pl');this.textContent='SKOPIOWANO!'">mcunderground.pl</button><a class="btn alt" href="tryb" style="text-decoration:none">ZAGRAJ TERAZ</a></div></main></body></html>
