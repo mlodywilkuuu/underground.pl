@@ -136,10 +136,12 @@ footer a:hover{color:#a3e635}
 <footer><span>UNDERGROUND · mcunderground.pl</span><span><a href="bany">Bany</a><a href="regulamin">Regulamin</a><a href="polityka">Polityka prywatności</a></span><span>Nie jesteśmy powiązani z Mojang ani Microsoft.</span></footer>
 
 <script>
-/* bany-serwer-api-v2: lista banów sczytywana z serwera.
-   Łańcuch: ta strona pobiera listę BEZPOŚREDNIO z serwera gry
-   (GET http://pl27.icsv.pl:44015/api/bans, plugin UndergroundStats czyta
-   prawdziwą listę banów z gry, CORS *). Zapas: Cloudflare Worker panelu
+/* bany-proxy-https-v3: lista banów sczytywana z serwera.
+   Łańcuch: ta strona pobiera listę przez proxy HTTPS (Cloudflare Worker
+   underground-stats, GET https://underground-stats.mlodywilkuu.workers.dev/api/bans),
+   który pobiera ją z serwera gry (http://pl27.icsv.pl:44015/api/bans, plugin
+   UndergroundStats czyta prawdziwą listę banów z gry). Bezpośrednio z HTTP
+   strona HTTPS pobrać nie może (mixed content). Zapas: Worker panelu
    (GET https://panel.mlodywilkuu.workers.dev/api/bans), potem panelData.bans
    z /api/shop i ostatnia znana lista z cache.
    Worker zwraca: { bans:[{nick, uuid, reason, source, created, expires, permanent}],
@@ -250,9 +252,9 @@ function localBans(){
 }
 async function fetchBans(){
   if(applyBans(localBans()))return;
-  /* 1) bezpośrednio z serwera gry */
+  /* 1) proxy HTTPS (Worker underground-stats -> serwer gry) */
   try{
-    const r=await fetch('http://pl27.icsv.pl:44015/api/bans',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+    const r=await fetch('https://underground-stats.mlodywilkuu.workers.dev/api/bans',{cache:'no-store',signal:AbortSignal.timeout(8000)});
     if(!r.ok)throw new Error(r.status);
     const d=await r.json();
     if(applyBans(d)){
