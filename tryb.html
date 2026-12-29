@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Survival + Działki — UNDERGROUND</title>
-<meta name="description" content="Survival + Działki na serwerze UNDERGROUND. Kop, buduj i zabezpiecz swoją działkę.">
+<meta name="description" content="Survival + Działki na serwerze UNDERGROUND. Kop, buduj i rozwijaj własną działkę.">
 <style>@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;500;600;700;800&display=swap");
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}html{scroll-behavior:smooth}
 body{font-family:Outfit,system-ui,sans-serif;color:#f4f2fa;background:#07060c;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -157,6 +157,13 @@ footer a:hover{color:#a3e635}
 .row-item:hover{background:linear-gradient(120deg,rgba(124,58,237,.16),rgba(132,204,22,.10));padding-left:44px;border-color:rgba(163,230,53,.32)}
 .tile,.step{border-radius:24px 38px 24px 38px}
 .cta{border-radius:44px 24px 44px 24px}
+/* ===== tryb-filary-v4: nowe filary, odliczanie z panelu, stan po starcie ===== */
+.cta p{margin-bottom:0}
+#countdown-wrap{transition:opacity .45s ease,transform .45s ease}
+#countdown-wrap.leaving{opacity:0;transform:translateY(-10px) scale(.98)}
+.countdown-done{animation:doneIn .7s cubic-bezier(.2,.9,.3,1.2) both}
+.countdown-done .done-big{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.05;background:linear-gradient(92deg,#bef264,#a3e635 45%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes doneIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:520px){.countdown{grid-template-columns:repeat(2,1fr)}.countdown b{font-size:36px}}
 @media(max-width:900px){.hero{padding-top:150px}.hero-row,.bento{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.sec-head{flex-direction:column;align-items:start}.row-item{grid-template-columns:52px 1fr;gap:18px}.row-item p{grid-column:2}.row-item .arrow{display:none}section{padding-top:80px}}
 @media(max-width:820px){.island{padding:12px 10px 8px}.island .left,.island .right{gap:2px}.island a{font-size:8px;padding:5px 6px}.island .logo img{height:30px}main{padding:0 18px}.join .row{flex-direction:column;align-items:stretch;text-align:center}}
@@ -170,9 +177,10 @@ footer a:hover{color:#a3e635}
 <p class="eyebrow reveal">Tryb serwera · UNDERGROUND</p>
 <h1><span class="reveal d1" style="display:block">Survival</span><span class="thin reveal d2">+ <span class="grad">Działki</span></span></h1>
 <div class="hero-row">
-<p class="lead reveal d2">Klasyczne przetrwanie, <b>po Twojemu</b>. Kop surowce, buduj bazę i zabezpiecz ją na własnej działce — rozwijaj się w swoim tempie, razem ze znajomymi.</p>
-<div class="join glass reveal d3">
-<small>Do startu trybu zostało</small>
+<p class="lead reveal d2">Klasyczne przetrwanie, <b>po Twojemu</b>. Kop surowce, buduj bazę i rozwijaj własną działkę — w swoim tempie, razem ze znajomymi.</p>
+<div class="join glass reveal d3" id="countdown-card">
+<div id="countdown-wrap">
+<small id="countdown-title">Do startu trybu zostało</small>
 <div class="countdown" id="countdown" role="timer" aria-label="Odliczanie do startu trybu">
 <div class="unit"><b id="cd-days">--</b><span>dni</span></div>
 <div class="unit"><b id="cd-hours">--</b><span>godz.</span></div>
@@ -180,8 +188,14 @@ footer a:hover{color:#a3e635}
 <div class="unit"><b id="cd-seconds">--</b><span>sek</span></div>
 </div>
 <p class="countdown-note" id="countdown-note">Przygotuj kilof — <b>start już niedługo</b>.</p>
-<div class="chips"><span>Survival</span><span>Działki</span><span>Ekonomia</span></div>
-<div class="meta"><span><i></i>Przygotowania trwają</span><span>Adres znajdziesz na stronie głównej</span></div>
+</div>
+<div class="countdown-done" id="countdown-done" hidden>
+<small>Status trybu</small>
+<div class="done-big" id="countdown-done-title">Tryb wystartował</div>
+<p class="countdown-note" id="countdown-done-text">Świat jest już otwarty — <b>do zobaczenia w grze!</b></p>
+</div>
+<div class="chips"><span>Eksploracja</span><span>Budowanie</span><span>Znajomi</span></div>
+<div class="meta"><span><i></i><span id="countdown-status">Przygotowania trwają</span></span><span>Adres znajdziesz na stronie głównej</span></div>
 </div>
 </div>
 </header>
@@ -190,19 +204,19 @@ footer a:hover{color:#a3e635}
 
 <section>
 <div class="sec-head reveal"><div><p class="eyebrow">Co tu znajdziesz</p><h2>Trzy filary<br>rozgrywki</h2></div>
-<p>Bez zbędnych komplikacji. Czysty survival, bezpieczne działki i ekonomia, która napędza handel między graczami.</p></div>
+<p>Bez zbędnych komplikacji. Duży świat do odkrycia, miejsce na własne pomysły i ludzie, z którymi gra się najlepiej.</p></div>
 <div class="rows">
-<article class="row-item reveal"><span class="num">/ 01</span><h3>Survival</h3><p>Zbieraj surowce, craftuj ekwipunek i przetrwaj noce. Każda wyprawa po diamenty to ryzyko — i nagroda.</p><span class="arrow">→</span></article>
-<article class="row-item reveal"><span class="num">/ 02</span><h3>Działki</h3><p>Załóż działkę pod swoją bazę i miej pewność, że nikt nie zniszczy Twojej pracy. Dom, farma albo cała wioska.</p><span class="arrow">→</span></article>
-<article class="row-item reveal"><span class="num">/ 03</span><h3>Ekonomia</h3><p>Zarabiaj na pracach i handlu z innymi graczami. Wydawaj kasę na ulepszenia i rozwijaj swoją działkę.</p><span class="arrow">→</span></article>
+<article class="row-item reveal"><span class="num">/ 01</span><h3>Eksploracja</h3><p>Wyruszaj poza spawn: góry, jaskinie i ukryte miejsca czekają na odkrycie. Każda wyprawa może skończyć się skarbem.</p><span class="arrow">→</span></article>
+<article class="row-item reveal"><span class="num">/ 02</span><h3>Budowanie</h3><p>Od małej chatki po wielkie miasto. Wybierz teren na działkę i postaw dokładnie to, co masz w głowie.</p><span class="arrow">→</span></article>
+<article class="row-item reveal"><span class="num">/ 03</span><h3>Gra ze znajomymi</h3><p>Zakładaj wspólne projekty, pomagajcie sobie przy budowie i spotykajcie się na spawnie. Samemu też da się grać, ale razem jest lepiej.</p><span class="arrow">→</span></article>
 </div>
 </section>
 
 <section>
 <div class="bento">
 <div class="tile img reveal"><img src="cave.webp" alt="Jaskinia z ametystami"><div class="cap"><h3>Głębiej znaczy<br>lepiej</h3></div></div>
-<div class="tile glass reveal d1"><div class="big">100%</div><h3 style="margin-top:18px">Twoja baza, bezpieczna</h3><p>Działka chroni to, co zbudujesz. Grieferzy nie mają tu wstępu — budujesz spokojnie, od pierwszej nocy.</p>
-<ul><li>Ochrona terenu i skrzyń</li><li>Dodawanie znajomych do działki</li><li>Rozbudowa w miarę rozwoju</li></ul></div>
+<div class="tile glass reveal d1"><div class="big">∞</div><h3 style="margin-top:18px">Miejsca na Twoje pomysły</h3><p>Świat jest duży, a pomysłów nigdy za dużo. Domek nad jeziorem, farma albo zamek na wzgórzu — wybierz klimat i buduj po swojemu.</p>
+<ul><li>Własny teren na działkę</li><li>Wspólne budowanie ze znajomymi</li><li>Rozbudowa krok po kroku</li></ul></div>
 </div>
 </section>
 
@@ -211,34 +225,88 @@ footer a:hover{color:#a3e635}
 <div class="steps">
 <article class="step glass reveal"><span class="n">KROK 01</span><h3>Wejdź do gry</h3><p>Adres serwera znajdziesz na stronie głównej. Dodaj go w grze wieloosobowej i dołącz do świata.</p></article>
 <article class="step glass reveal d1"><span class="n">KROK 02</span><h3>Znajdź miejsce</h3><p>Rozejrzyj się za spawnem, wybierz ładny teren i zbierz pierwsze surowce.</p></article>
-<article class="step glass reveal d2"><span class="n">KROK 03</span><h3>Załóż działkę</h3><p>Zabezpiecz teren pod bazę i buduj bez obaw o grieferów.</p></article>
+<article class="step glass reveal d2"><span class="n">KROK 03</span><h3>Załóż działkę</h3><p>Wybierz teren pod bazę i zacznij budować — od pierwszego schronienia po wielki projekt.</p></article>
 </div>
 </section>
 
 <section class="cta glass reveal">
 <h2>Gotowy na<br>przygodę?</h2>
 <p>Wejdź na serwer, znajdź swoje miejsce i zacznij budować. Twoja działka już na Ciebie czeka.</p>
-<a class="btn" href="./">Przejdź na stronę główną <span aria-hidden="true">→</span></a>
 </section>
 </main>
 <footer><span>UNDERGROUND · mcunderground.pl</span><span><a href="bany">Bany</a><a href="regulamin">Regulamin</a><a href="polityka">Polityka prywatności</a></span><span>Nie jesteśmy powiązani z Mojang ani Microsoft.</span></footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
 document.querySelectorAll('.reveal,.shot').forEach(el=>io.observe(el));
-const startAt=new Date('2027-01-01T00:00:00+01:00').getTime();
-const cd={days:document.getElementById('cd-days'),hours:document.getElementById('cd-hours'),minutes:document.getElementById('cd-minutes'),seconds:document.getElementById('cd-seconds'),note:document.getElementById('countdown-note')};
+/* Odliczanie konfigurowalne z panelu (panel ustawimy później).
+   Panel zapisuje w panelData (GET https://panel.mlodywilkuu.workers.dev/api/shop):
+     panelData.countdown = {enabled:true, target:"2027-01-01T00:00:00+01:00",
+       title:"Do startu trybu zostało", note:"Przygotuj kilof — <b>start już niedługo</b>.",
+       doneTitle:"Tryb wystartował", doneText:"Świat jest już otwarty — <b>do zobaczenia w grze!</b>"}
+   Ten sam kształt (albo sam string z datą ISO) działa też w localStorage
+   pod kluczem "underground-countdown" — ma pierwszeństwo przed panelem.
+   enabled:false chowa całą kartę odliczania. Po minięciu targetu licznik
+   znika i pojawia się blok doneTitle/doneText. */
+const CD_DEFAULT={enabled:true,target:'2027-01-01T00:00:00+01:00',title:'Do startu trybu zostało',note:'Przygotuj kilof — <b>start już niedługo</b>.',doneTitle:'Tryb wystartował',doneText:'Świat jest już otwarty — <b>do zobaczenia w grze!</b>'};
+const cdEls={card:document.getElementById('countdown-card'),wrap:document.getElementById('countdown-wrap'),done:document.getElementById('countdown-done'),title:document.getElementById('countdown-title'),days:document.getElementById('cd-days'),hours:document.getElementById('cd-hours'),minutes:document.getElementById('cd-minutes'),seconds:document.getElementById('cd-seconds'),note:document.getElementById('countdown-note'),doneTitle:document.getElementById('countdown-done-title'),doneText:document.getElementById('countdown-done-text'),status:document.getElementById('countdown-status')};
 const pad=n=>String(n).padStart(2,'0');
-function tickCountdown(){
-  const left=Math.max(0,startAt-Date.now());
-  const totalSeconds=Math.floor(left/1000);
-  cd.days.textContent=Math.floor(totalSeconds/86400);
-  cd.hours.textContent=pad(Math.floor(totalSeconds%86400/3600));
-  cd.minutes.textContent=pad(Math.floor(totalSeconds%3600/60));
-  cd.seconds.textContent=pad(totalSeconds%60);
-  if(left<=0){cd.note.innerHTML='<b>Tryb już wystartował</b> — do zobaczenia w grze!';clearInterval(cdTimer)}
+let cdCfg={...CD_DEFAULT},cdTimer=null,cdFinished=false;
+function cdNormalize(raw){
+  if(!raw)return null;
+  if(typeof raw==='string')raw={target:raw};
+  if(typeof raw!=='object')return null;
+  const cfg={...CD_DEFAULT,...raw};
+  if(raw.target===undefined&&raw.date!==undefined)cfg.target=raw.date;
+  if(raw.target===undefined&&raw.startAt!==undefined)cfg.target=raw.startAt;
+  if(!isFinite(new Date(cfg.target).getTime()))return null;
+  return cfg;
 }
-tickCountdown();
-const cdTimer=setInterval(tickCountdown,1000);
+function cdLocal(){
+  try{const v=localStorage.getItem('underground-countdown');return v?cdNormalize(JSON.parse(v)):null}catch(e){
+    try{return cdNormalize(localStorage.getItem('underground-countdown'))}catch(_){return null}}
+}
+function cdCached(){
+  try{const v=localStorage.getItem('underground-countdown-panel-cache');return v?cdNormalize(JSON.parse(v)):null}catch(e){return null}
+}
+function cdApply(cfg){
+  if(!cfg)return;
+  cdCfg=cfg;cdFinished=false;
+  cdEls.card.hidden=cfg.enabled===false;
+  cdEls.title.textContent=cfg.title||CD_DEFAULT.title;
+  cdEls.note.innerHTML=cfg.note||CD_DEFAULT.note;
+  cdEls.doneTitle.textContent=cfg.doneTitle||CD_DEFAULT.doneTitle;
+  cdEls.doneText.innerHTML=cfg.doneText||CD_DEFAULT.doneText;
+  cdEls.done.hidden=true;cdEls.wrap.hidden=false;cdEls.wrap.classList.remove('leaving');
+  cdEls.status.textContent='Przygotowania trwają';
+  clearInterval(cdTimer);
+  if(new Date(cfg.target).getTime()<=Date.now()){cdFinished=true;cdEls.wrap.hidden=true;cdEls.done.hidden=false;cdEls.status.textContent='Tryb jest już otwarty';return}
+  tickCountdown();
+  cdTimer=setInterval(tickCountdown,1000);
+}
+function cdFinish(){
+  if(cdFinished)return;cdFinished=true;clearInterval(cdTimer);
+  cdEls.status.textContent='Tryb jest już otwarty';
+  cdEls.wrap.classList.add('leaving');
+  setTimeout(()=>{cdEls.wrap.hidden=true;cdEls.done.hidden=false},460);
+}
+function tickCountdown(){
+  const left=new Date(cdCfg.target).getTime()-Date.now();
+  if(left<=0){cdFinish();return}
+  const totalSeconds=Math.floor(left/1000);
+  cdEls.days.textContent=Math.floor(totalSeconds/86400);
+  cdEls.hours.textContent=pad(Math.floor(totalSeconds%86400/3600));
+  cdEls.minutes.textContent=pad(Math.floor(totalSeconds%3600/60));
+  cdEls.seconds.textContent=pad(totalSeconds%60);
+}
+cdApply(cdLocal()||cdCached()||CD_DEFAULT);
+if(!cdLocal()){
+  fetch('https://panel.mlodywilkuu.workers.dev/api/shop').then(r=>r.json()).then(d=>{
+    const raw=d&&d.panelData&&(d.panelData.countdown||d.panelData.trybCountdown);
+    const cfg=cdNormalize(raw);
+    if(cfg){try{localStorage.setItem('underground-countdown-panel-cache',JSON.stringify(raw))}catch(e){}cdApply(cfg)}
+  }).catch(()=>{});
+}
+window.addEventListener('storage',e=>{if(e.key==='underground-countdown')cdApply(cdLocal()||cdCached()||CD_DEFAULT)});
 
 </script>
 </body></html>
