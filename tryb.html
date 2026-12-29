@@ -1,11 +1,68 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tryb — UNDERGROUND</title><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;700;850&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><style>/*nav-center*/header{justify-content:center}nav{margin:auto;justify-content:center}.btns{justify-content:center}</style><style>/*btn-style*/body{background-image:linear-gradient(rgba(5,20,10,.55),rgba(20,5,40,.65)),url(survival.webp)!important;background-size:cover!important;background-attachment:fixed!important}
-nav a,.btn,button{background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important;font-weight:800!important;text-shadow:0 2px 8px #000!important}
-nav a:hover,.btn:hover,button:hover{color:#a3e635!important}</style></head>
-<body><header><a class="logo" href="/"><img src="Logo_Minecraft_w_Fioletowej_Otchani_1.webp" alt="UNDERGROUND"></a><nav><a href="/">Start</a><a href="tryb">Tryb</a><a href="ekipa">Ekipa</a><a href="serwery">Serwery</a><a href="statystyki">Statystyki</a><a class="shop" href="sklep">Sklep</a><details class="lang"><summary>PL ▾</summary><div class="pop">
-<button onclick="setLang('pl')">Polski</button><button onclick="setLang('en')">English</button>
-<button onclick="setLang('de')">Deutsch</button><button onclick="setLang('es')">Español</button>
-<button onclick="setLang('it')">Italiano</button><button onclick="setLang('ru')">Русский</button></div></details>
-<script>function setLang(l){localStorage.setItem('cave-lang',l);document.documentElement.lang=l;}</script></nav></header>
-<main><h1>Survival <span>+ Działki</span></h1><div class="grid"><div class="card"><h3>Survival</h3><p>Zbieraj surowce i buduj bazę.</p></div><div class="card"><h3>Działki</h3><p>Zabezpiecz swoją bazę.</p></div><div class="card"><h3>Ekonomia</h3><p>Prace, handel i nagrody.</p></div></div></main><footer>UNDERGROUND · mcunderground.pl<br><a href="regulamin">Regulamin</a> · <a href="polityka">Polityka</a> · <a href="sklep">Sklep</a><br>Nie jesteśmy powiązani z Mojang ani Microsoft.</footer>
-<script>function copyIp(){navigator.clipboard&&navigator.clipboard.writeText('mcunderground.pl');}</script></body></html>
+<title>Survival + Działki — UNDERGROUND</title>
+<meta name="description" content="Survival + Działki na serwerze UNDERGROUND. Kop, buduj i zabezpiecz swoją działkę. IP: mcunderground.pl">
+<style>@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@500;700;800;900&display=swap");
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:Outfit,system-ui,sans-serif;color:#f5f3ff;background:radial-gradient(circle at 20% 10%,#3b0764,transparent 40%),radial-gradient(circle at 85% 20%,#14532d,transparent 35%),linear-gradient(180deg,#05030d,#120826 45%,#03140a);background-attachment:fixed;overflow-x:hidden}
+canvas#c{position:fixed;inset:0;z-index:0;pointer-events:none}
+/* menu jak na stronie głównej: czarne, jedna linia, logo dokładnie w środku */
+.island{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 24px 10px;background:linear-gradient(180deg,#000e,#0000)}
+.island .left{display:flex;gap:8px;justify-content:flex-end;align-items:center}.island .right{display:flex;gap:8px;justify-content:flex-start;align-items:center}
+.island a{color:#e9e4ff;text-decoration:none;font-weight:700;font-family:"Press Start 2P","DejaVu Sans",monospace;font-size:11px;letter-spacing:.02em;padding:6px 12px;line-height:1;border-radius:999px;transition:.25s;position:relative;overflow:hidden;white-space:nowrap}
+.island a:hover{color:#a3e635;transform:translateY(-2px)}
+.island a:not(:has(img))::after{content:'';position:absolute;left:15px;right:15px;bottom:2px;height:2px;background:linear-gradient(90deg,#a855f7,#84cc16);border-radius:99px;transform:scaleX(0);transition:.3s}
+.island a:hover::after,.island a.active::after{transform:scaleX(1)}
+.island a.active{color:#a3e635}.island a:active{transform:scale(.96)}
+.island .logo{padding:2px}.island .logo:hover{transform:none}.island .logo img{height:38px;display:block}
+/* dropdown-menu-v2: ciemny gradient, wyśrodkowane, animacja, opóźnione zamykanie */
+.dd{position:relative;display:inline-block;z-index:50}.dd .caret{display:inline-block;margin-left:2px;transition:transform .3s ease}
+.dd:hover .caret,.dd:focus-within .caret{transform:rotate(180deg)}
+.ddm{position:absolute;top:calc(100% + 12px);left:50%;min-width:216px;padding:10px;text-align:center;background:linear-gradient(160deg,rgba(43,16,84,.97) 0%,rgba(10,12,28,.97) 52%,rgba(7,38,22,.97) 100%);border:1px solid rgba(168,85,247,.38);border-radius:16px;box-shadow:0 22px 48px rgba(0,0,0,.65),0 0 28px rgba(124,58,237,.22);backdrop-filter:blur(16px);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,10px) scale(.96);transform-origin:top center;transition:opacity .28s ease .38s,transform .28s cubic-bezier(.2,.9,.3,1.15) .38s,visibility 0s linear .66s}
+.ddm::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
+.ddm::after{content:'';position:absolute;left:50%;top:-6px;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,rgba(43,16,84,.97),rgba(24,14,52,.97));border-left:1px solid rgba(168,85,247,.38);border-top:1px solid rgba(168,85,247,.38);border-top-left-radius:3px}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) scale(1);transition:opacity .24s ease 0s,transform .3s cubic-bezier(.2,.9,.3,1.15) 0s,visibility 0s linear 0s}
+.island .ddm a{display:block;padding:12px 16px;text-align:center;line-height:1.5;border-radius:11px;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease,background .22s ease,color .22s ease}
+.island .dd:hover .ddm a,.island .dd:focus-within .ddm a{opacity:1;transform:translateY(0)}
+.island .dd:hover .ddm a:nth-child(1){transition-delay:.04s,.04s,0s,0s}.island .dd:hover .ddm a:nth-child(2){transition-delay:.1s,.1s,0s,0s}
+.island .ddm a:hover{background:linear-gradient(90deg,rgba(124,58,237,.38),rgba(101,163,13,.34));color:#fff;transform:translateY(0)}
+.island .ddm a::after{left:28%;right:28%;bottom:5px}.island .ddm a+a{margin-top:4px}
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:130px 22px 70px;text-align:center}
+.eyebrow{font-family:"Press Start 2P","DejaVu Sans",monospace;font-size:11px;letter-spacing:.08em;color:#a3e635;margin:0 0 18px}
+h1{font-family:"Press Start 2P","DejaVu Sans",monospace;font-size:clamp(26px,5.2vw,52px);line-height:1.35;margin:0;text-shadow:0 6px 34px rgba(168,85,247,.45)}
+h1 .plus{color:#a855f7}h1 .green{color:#a3e635}
+.lead{max-width:720px;margin:24px auto 0;font-size:clamp(17px,2.4vw,21px);line-height:1.6;color:#ddd6fe}
+.ip{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:14px 16px 14px 24px;border:1px solid rgba(168,85,247,.45);border-radius:999px;background:linear-gradient(160deg,rgba(43,16,84,.82),rgba(7,38,22,.82));box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 26px rgba(124,58,237,.25);backdrop-filter:blur(12px)}
+.ip b{font-size:20px;letter-spacing:.03em}.ip button{border:0;cursor:pointer;border-radius:999px;padding:11px 20px;font:800 15px Outfit,sans-serif;color:#0b0618;background:linear-gradient(90deg,#a855f7,#84cc16);transition:.25s}.ip button:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(132,204,22,.35)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;text-align:left}
+.card{padding:26px 24px;border-radius:20px;border:1px solid rgba(168,85,247,.32);background:linear-gradient(160deg,rgba(43,16,84,.72),rgba(10,12,28,.78) 55%,rgba(7,38,22,.72));box-shadow:0 20px 46px rgba(0,0,0,.45);backdrop-filter:blur(12px);transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(163,230,53,.55)}
+.card .num{font-family:"Press Start 2P",monospace;font-size:12px;color:#a3e635}.card h2{margin:14px 0 10px;font-size:25px}.card p{margin:0;line-height:1.65;color:#ddd6fe}
+.steps{margin-top:56px;padding:34px 28px;border-radius:24px;border:1px solid rgba(163,230,53,.3);background:rgba(5,10,18,.62);backdrop-filter:blur(12px)}
+.steps h2{font-family:"Press Start 2P","DejaVu Sans",monospace;font-size:clamp(16px,3vw,24px);line-height:1.5;margin:0 0 26px}
+.step-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}.step{padding:20px;border-radius:16px;background:rgba(255,255,255,.045)}.step b{display:block;color:#a3e635;margin-bottom:8px}.step span{line-height:1.6;color:#e9e4ff}
+footer{position:relative;z-index:1;text-align:center;padding:34px 20px 42px;color:#c4b5fd;line-height:1.9;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72))}
+footer a{color:#e9e4ff;text-decoration:none}footer a:hover{color:#a3e635}
+@media(max-width:820px){.island{padding:12px 10px 8px}.island .left,.island .right{gap:2px}.island a{font-size:8px;padding:5px 6px}.island .logo img{height:30px}.grid,.step-row{grid-template-columns:1fr}main{padding-top:104px}.ip{flex-direction:column;border-radius:24px;padding:20px}}
+</style></head>
+<body>
+<nav class="island"><div class="left"><a href="./">Strona główna</a><span class="dd"><a href="tryb" class="active">Tryby <span class="caret">▾</span></a><span class="ddm"><a href="tryb">Survival + Działki</a></span></span><a href="bany">Bany</a></div><a class="logo" href="./"><img src="Logo_Minecraft_w_Fioletowej_Otchani_1.webp" alt="UNDERGROUND"></a><div class="right"><a href="aktualizacje">Aktualizacje</a><span class="dd"><a href="#">Więcej <span class="caret">▾</span></a><span class="ddm"><a href="regulamin">Regulamin</a><a href="polityka">Polityka prywatności</a></span></span><a href="statystyki">Panel gracza</a></div></nav>
+<canvas id="c"></canvas>
+<main>
+<p class="eyebrow">TRYB SERWERA</p>
+<h1>SURVIVAL <span class="plus">+</span> <span class="green">DZIAŁKI</span></h1>
+<p class="lead">Klasyczne przetrwanie po swojemu: kop surowce, buduj bazę i zabezpiecz ją na własnej działce. Rozwijaj się w swoim tempie i graj razem ze znajomymi.</p>
+<div class="ip"><b>mcunderground.pl</b><button type="button" id="copyIp">Kopiuj IP</button></div>
+<section class="grid">
+<article class="card"><div class="num">01</div><h2>Survival</h2><p>Zbieraj surowce, craftuj ekwipunek i przetrwaj noce. Każda wyprawa po diamenty to ryzyko i nagroda.</p></article>
+<article class="card"><div class="num">02</div><h2>Działki</h2><p>Załóż działkę pod swoją bazę i miej pewność, że nikt nie zniszczy Twojej pracy. Buduj dom, farmę albo całą wioskę.</p></article>
+<article class="card"><div class="num">03</div><h2>Ekonomia</h2><p>Zarabiaj na pracach i handlu z innymi graczami. Wydawaj kasę na ulepszenia i rozwijaj swoją działkę.</p></article>
+</section>
+<section class="steps"><h2>JAK ZACZĄĆ?</h2><div class="step-row">
+<div class="step"><b>1. Dodaj serwer</b><span>W Minecraft wybierz grę wieloosobową i wpisz adres mcunderground.pl.</span></div>
+<div class="step"><b>2. Znajdź miejsce</b><span>Rozejrzyj się za spawnem, wybierz ładny teren i zbierz pierwsze surowce.</span></div>
+<div class="step"><b>3. Załóż działkę</b><span>Zabezpiecz teren pod bazę i buduj bez obaw o grieferów.</span></div>
+</div></section>
+</main>
+<footer>UNDERGROUND · mcunderground.pl<br><a href="regulamin">Regulamin</a> · <a href="polityka">Polityka prywatności</a><br>Nie jesteśmy powiązani z Mojang ani Microsoft.</footer>
+<script>const x=c.getContext('2d');let w,h,p=[];function r(){w=c.width=innerWidth;h=c.height=innerHeight}p=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),s:Math.random()*2+1,v:Math.random()*.0006+.0002,c:Math.random()>.5?'168,85,247':'163,230,53'}));addEventListener('resize',r);r();(function t(){x.clearRect(0,0,w,h);for(const a of p){a.y-=a.v;if(a.y<0)a.y=1;x.fillStyle=`rgba(${a.c},.8)`;x.shadowColor=`rgb(${a.c})`;x.shadowBlur=12;x.fillRect(a.x*w,a.y*h,a.s,a.s)}requestAnimationFrame(t)})();
+document.getElementById('copyIp').addEventListener('click',function(){var b=this;navigator.clipboard&&navigator.clipboard.writeText('mcunderground.pl');b.textContent='Skopiowano';setTimeout(function(){b.textContent='Kopiuj IP'},1800)});</script>
+</body></html>
