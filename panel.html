@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel gracza — UNDERGROUND</title>
+<meta name="description" content="Panel gracza UNDERGROUND: zaloguj się nickiem i kodem z komendy /panel w grze, aby zobaczyć rangę, saldo, czas gry, poziom i statystyki Survival + Działki.">
+<style>@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;500;600;700;800&display=swap");
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;color:#f4f2fa;background:#07060c;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}::selection{background:#84cc16;color:#0a0f05}
+/* menu jak na pozostałych podstronach: czarne, jedna linia, logo dokładnie w środku */
+.island{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 24px 10px;background:linear-gradient(180deg,#000e,#0000)}
+.island .left{display:flex;gap:8px;justify-content:flex-end;align-items:center}.island .right{display:flex;gap:8px;justify-content:flex-start;align-items:center}
+.island a{color:#e9e4ff;text-decoration:none;font-weight:700;font-family:"Press Start 2P","DejaVu Sans",monospace;font-size:11px;letter-spacing:.02em;padding:6px 12px;line-height:1;border-radius:999px;transition:.25s;position:relative;overflow:hidden;white-space:nowrap}
+.island a:hover{color:#a3e635;transform:translateY(-2px)}
+.island a:not(:has(img))::after{content:'';position:absolute;left:15px;right:15px;bottom:2px;height:2px;background:linear-gradient(90deg,#a855f7,#84cc16);border-radius:99px;transform:scaleX(0);transition:.3s}
+.island a:hover::after,.island a.active::after{transform:scaleX(1)}
+.island a.active{color:#a3e635}.island a:active{transform:scale(.96)}
+.island .logo{padding:2px}.island .logo:hover{transform:none}.island .logo img{height:38px;display:block}
+.dd{position:relative;display:inline-block;z-index:50}.dd .caret{display:inline-block;margin-left:2px;transition:transform .3s ease}
+.dd:hover .caret,.dd:focus-within .caret{transform:rotate(180deg)}
+.ddm{position:absolute;top:calc(100% + 12px);left:50%;min-width:216px;padding:10px;text-align:center;background:linear-gradient(160deg,rgba(43,16,84,.97) 0%,rgba(10,12,28,.97) 52%,rgba(7,38,22,.97) 100%);border:1px solid rgba(168,85,247,.38);border-radius:16px;box-shadow:0 22px 48px rgba(0,0,0,.65),0 0 28px rgba(124,58,237,.22);backdrop-filter:blur(16px);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,10px) scale(.96);transform-origin:top center;transition:opacity .28s ease .38s,transform .28s cubic-bezier(.2,.9,.3,1.15) .38s,visibility 0s linear .66s}
+.ddm::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
+.ddm::after{content:'';position:absolute;left:50%;top:-6px;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,rgba(43,16,84,.97),rgba(24,14,52,.97));border-left:1px solid rgba(168,85,247,.38);border-top:1px solid rgba(168,85,247,.38);border-top-left-radius:3px}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) scale(1);transition:opacity .24s ease 0s,transform .3s cubic-bezier(.2,.9,.3,1.15) 0s,visibility 0s linear 0s}
+.island .ddm a{display:block;padding:12px 16px;text-align:center;line-height:1.5;border-radius:11px;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease,background .22s ease,color .22s ease}
+.island .dd:hover .ddm a,.island .dd:focus-within .ddm a{opacity:1;transform:translateY(0)}
+.island .dd:hover .ddm a:nth-child(1){transition-delay:.04s,.04s,0s,0s}.island .dd:hover .ddm a:nth-child(2){transition-delay:.1s,.1s,0s,0s}.island .dd:hover .ddm a:nth-child(3){transition-delay:.16s,.16s,0s,0s}
+.island .ddm a:hover{background:linear-gradient(90deg,rgba(124,58,237,.38),rgba(101,163,13,.34));color:#fff;transform:translateY(0)}
+.island .ddm a::after{left:28%;right:28%;bottom:5px}.island .ddm a+a{margin-top:4px}
+
+/* ===== panel-gracza-v1: nowoczesny panel jak tryb/sklep/bany ===== */
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(980px 600px at 88% -10%,rgba(132,204,22,.17),transparent 62%),radial-gradient(900px 620px at 2% 8%,rgba(124,58,237,.40),transparent 64%),radial-gradient(760px 520px at 50% 112%,rgba(88,28,135,.42),transparent 66%),linear-gradient(165deg,#06050d,#0d0a1d 48%,#041007)}
+.bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#a3e635}
+.eyebrow::before{content:'';width:38px;height:1px;background:linear-gradient(90deg,#a855f7,#84cc16)}
+.hero{padding:184px 0 64px}
+.hero h1{margin:34px 0 0;font-weight:800;letter-spacing:-.045em;line-height:.98;font-size:clamp(58px,10.5vw,138px);text-shadow:0 24px 70px rgba(124,58,237,.28)}
+.hero h1 .thin{display:block;font-weight:300;color:transparent;-webkit-text-stroke:1.5px rgba(244,242,250,.48)}
+.hero h1 .grad{background:linear-gradient(92deg,#a3e635,#d9f99d 42%,#c084fc 92%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
+.hero-row{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:end;margin-top:52px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.7;font-weight:300;color:rgba(244,242,250,.72);margin:0;max-width:580px}
+.lead b{font-weight:600;color:#fff}
+.glass{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09)}
+.online-card{border-radius:32px;padding:28px;background:linear-gradient(150deg,rgba(132,204,22,.15),rgba(255,255,255,.045) 42%,rgba(124,58,237,.18));border-color:rgba(163,230,53,.30)}
+.online-card small{display:block;font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:rgba(244,242,250,.5);margin-bottom:10px}
+.online-card .n{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.online-card .d{margin-top:12px;font-size:14px;font-weight:300;color:rgba(244,242,250,.62);line-height:1.6}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a3e635;margin-right:8px;box-shadow:0 0 12px #a3e635;animation:pulse 2s infinite}
+.live-dot.off{background:#f87171;box-shadow:0 0 12px #f87171;animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+section{padding:82px 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:38px}
+.sec-head h2{margin:22px 0 0;font-size:clamp(38px,5.5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.sec-head p{margin:0;max-width:390px;font-weight:300;line-height:1.7;color:rgba(244,242,250,.65)}
+.search-panel{border-radius:32px;padding:30px;background:linear-gradient(150deg,rgba(124,58,237,.20),rgba(255,255,255,.045) 46%,rgba(132,204,22,.12))}
+.search-field{display:flex;align-items:center;gap:14px;border:1px solid rgba(255,255,255,.14);background:rgba(5,4,12,.42);border-radius:999px;padding:8px 24px;transition:.25s}
+.search-field:focus-within{border-color:rgba(163,230,53,.65);box-shadow:0 0 0 4px rgba(132,204,22,.10)}
+.search-field img{width:34px;height:34px;border-radius:9px;image-rendering:pixelated;background:rgba(255,255,255,.08)}
+.search-field input{width:100%;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:18px;font-weight:600;padding:12px 0}
+.search-field input::placeholder{color:rgba(244,242,250,.38);font-weight:300}
+.search-btn{border:0;border-radius:999px;padding:0 34px;background:linear-gradient(92deg,#84cc16,#a3e635);color:#0a0f05;font-weight:800;cursor:pointer;transition:.25s;box-shadow:0 16px 38px rgba(132,204,22,.22)}
+.search-btn:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(132,204,22,.30)}
+.search-btn:disabled{opacity:.55;cursor:wait;transform:none}
+.search-help{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:18px;color:rgba(244,242,250,.55);font-size:14px;font-weight:300;line-height:1.6}
+.message{display:none;margin-top:20px;border-radius:20px;padding:18px 22px;line-height:1.65;font-weight:300}
+.message.show{display:block}.message.error{background:rgba(220,38,38,.13);border:1px solid rgba(248,113,113,.38);color:#fecaca}
+.message.info{background:rgba(124,58,237,.15);border:1px solid rgba(192,132,252,.36);color:#e9d5ff}
+.message b{color:#fff}
+.result{display:none;margin-top:34px;scroll-margin-top:96px}.result.show{display:block;animation:rise .65s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.profile-grid{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.profile-card{position:sticky;top:104px;overflow:hidden;border-radius:34px;padding:30px;text-align:center;background:linear-gradient(165deg,rgba(124,58,237,.24),rgba(255,255,255,.045) 48%,rgba(132,204,22,.13))}
+.profile-card::before{content:'';position:absolute;inset:-40% -20% auto;height:280px;background:radial-gradient(circle,rgba(163,230,53,.20),transparent 68%);pointer-events:none}
+.skin{position:relative;width:190px;height:260px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 28px 34px rgba(0,0,0,.55));animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.rank{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:rgba(0,0,0,.24);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.player-nick{margin:16px 0 0;font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.05;word-break:break-word}
+.status-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.badge.online{background:rgba(132,204,22,.15);border:1px solid rgba(163,230,53,.48);color:#bef264}
+.badge.offline{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:rgba(244,242,250,.68)}
+.badge.banned{background:rgba(220,38,38,.16);border:1px solid rgba(248,113,113,.52);color:#fca5a5}
+.updated{margin-top:18px;color:rgba(244,242,250,.48);font-size:13px;font-weight:300;line-height:1.6}
+.profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.profile-actions button,.profile-actions a{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;text-decoration:none;border-radius:999px;padding:12px 14px;font-weight:700;cursor:pointer;transition:.22s;text-align:center}
+.profile-actions button:hover,.profile-actions a:hover{color:#a3e635;border-color:rgba(163,230,53,.52);transform:translateY(-2px)}
+.stats-wrap{display:grid;gap:22px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{position:relative;overflow:hidden;border-radius:26px;padding:24px;min-height:150px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(163,230,53,.42)}
+.stat::after{content:'';position:absolute;right:-34px;top:-34px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.30),transparent 70%)}
+.stat small{position:relative;z-index:1;display:block;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,242,250,.48)}
+.stat .value{position:relative;z-index:1;margin-top:18px;font-size:clamp(28px,3.2vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.05;word-break:break-word}
+.stat .note{position:relative;z-index:1;margin-top:10px;color:rgba(244,242,250,.52);font-size:13px;font-weight:300;line-height:1.5}
+.stat.featured{background:linear-gradient(150deg,rgba(132,204,22,.18),rgba(255,255,255,.045) 48%,rgba(124,58,237,.18));border-color:rgba(163,230,53,.32)}
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.insight{border-radius:28px;padding:26px}
+.insight h3{margin:0;font-size:24px;letter-spacing:-.02em}.insight p{margin:10px 0 0;color:rgba(244,242,250,.62);font-weight:300;line-height:1.65}
+.bar{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;display:flex;margin-top:22px}
+.bar i{display:block;height:100%;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar .a{background:linear-gradient(90deg,#84cc16,#a3e635)}.bar .b{background:linear-gradient(90deg,#7c3aed,#c084fc)}
+.legend{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:13px;color:rgba(244,242,250,.58)}
+.legend b{color:#fff}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}.dot.green{background:#a3e635}.dot.purple{background:#c084fc}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.quick a{border-radius:26px;padding:24px;color:#fff;text-decoration:none;transition:.3s}
+.quick a:hover{transform:translateY(-4px);border-color:rgba(163,230,53,.45)}
+.quick small{display:block;color:#a3e635;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.quick strong{display:block;margin-top:12px;font-size:24px;letter-spacing:-.02em}
+.quick span{display:block;margin-top:8px;color:rgba(244,242,250,.58);font-weight:300;line-height:1.55}
+.loading .value{color:transparent;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.22),rgba(255,255,255,.08));background-size:200% 100%;border-radius:10px;animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+footer{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:80px 28px 46px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;color:rgba(244,242,250,.45);font-size:14px;line-height:1.9}
+footer a{color:rgba(244,242,250,.75);text-decoration:none;margin-right:20px;transition:color .25s}footer a:hover{color:#a3e635}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media(max-width:980px){.hero{padding-top:150px}.hero-row{grid-template-columns:1fr}.sec-head{flex-direction:column;align-items:start}section{padding-top:74px}.profile-grid{grid-template-columns:1fr}.profile-card{position:relative;top:auto}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.insights,.quick{grid-template-columns:1fr}.search-panel{padding:22px}}
+@media(max-width:520px){.stats-grid{grid-template-columns:1fr}.stat{min-height:128px}.profile-actions{grid-template-columns:1fr}.skin{height:230px}}
+@media(max-width:820px){.island{padding:12px 10px 8px}.island .left,.island .right{gap:2px}.island a{font-size:8px;padding:5px 6px}.island .logo img{height:30px}main{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* ===== panel-gracza-login-v1: logowanie nick + kod z gry ===== */
+.login-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
+.steps{display:grid;gap:14px}
+.step{display:flex;gap:18px;align-items:flex-start;border-radius:28px;padding:26px}
+.step-n{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;color:#0a0f05;background:linear-gradient(135deg,#a3e635,#84cc16);box-shadow:0 12px 30px rgba(132,204,22,.28)}
+.step strong{display:block;font-size:22px;letter-spacing:-.02em}
+.step span{display:block;margin-top:7px;color:rgba(244,242,250,.62);font-weight:300;line-height:1.65}
+.step span b{color:#a3e635}
+.field-label{display:block;margin:0 0 10px 8px;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,242,250,.52)}
+.field-label:not(:first-child){margin-top:22px}
+.code-field input{text-align:center;font-size:30px;font-weight:800;letter-spacing:.45em;padding:10px 0 10px .45em}
+.code-field input::placeholder{color:rgba(244,242,250,.25)}
+.login-btn{width:100%;margin-top:26px;padding:18px 28px;font-size:17px}
+#panel-section .message{margin:0 0 24px}
+[hidden]{display:none!important}
+@media(max-width:980px){.login-grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="bg"></div><div class="grain"></div>
+<nav class="island"><div class="left"><a href="./">Strona główna</a><span class="dd"><a href="tryb">Tryby <span class="caret">▾</span></a><span class="ddm"><a href="tryb">Survival + Działki</a></span></span><a href="sklep">Sklep</a></div><a class="logo" href="./"><img src="Logo_Minecraft_w_Fioletowej_Otchani_1.webp" alt="UNDERGROUND"></a><div class="right"><a href="aktualizacje">Aktualizacje</a><span class="dd"><a href="#">Więcej <span class="caret">▾</span></a><span class="ddm"><a href="bany">Bany</a><a href="regulamin">Regulamin</a><a href="polityka">Polityka prywatności</a></span></span><a href="panel" class="active">Panel gracza</a></div></nav>
+<main>
+<header class="hero">
+<p class="eyebrow reveal">Panel gracza · UNDERGROUND</p>
+<h1><span class="reveal d1" style="display:block">Panel</span><span class="thin reveal d2"><span class="grad">gracza</span></span></h1>
+<div class="hero-row">
+<p class="lead reveal d2">Zaloguj się <b>kodem z gry</b> i zobacz swoje statystyki z <b>Survival + Działki</b>: rangę, saldo, czas gry, poziom, walkę i bloki. Bez hasła — kod dostajesz komendą <b>/panel</b> na serwerze.</p>
+<div class="online-card glass reveal d3">
+<small>Gracze online</small>
+<div class="n" id="online-count">—</div>
+<div class="d" id="online-status"><span class="live-dot"></span>Łączę się z serwerem…</div>
+</div>
+</div>
+</header>
+
+<section id="login-section">
+<div class="sec-head reveal"><div><p class="eyebrow">Logowanie</p><h2>Nick + kod<br>z gry</h2></div>
+<p>Kod jest jednorazowy i działa 5 minut. Nikt poza Tobą go nie widzi, więc nie podawaj go innym graczom.</p></div>
+
+<div class="login-grid">
+<div class="steps reveal">
+<div class="step glass"><span class="step-n">1</span><div><strong>Wejdź na serwer</strong><span>Dołącz do gry na trybie Survival + Działki swoim kontem.</span></div></div>
+<div class="step glass"><span class="step-n">2</span><div><strong>Wpisz /panel</strong><span>Na czacie w grze wpisz komendę <b>/panel</b>. Dostaniesz 6-cyfrowy kod.</span></div></div>
+<div class="step glass"><span class="step-n">3</span><div><strong>Przepisz kod tutaj</strong><span>Wpisz swój nick i kod z gry. Masz na to 5 minut, kod działa tylko raz.</span></div></div>
+</div>
+
+<div class="search-panel glass reveal d1">
+<form id="login-form" novalidate>
+<label class="field-label" for="nick-input">Nick z gry</label>
+<label class="search-field">
+<img id="login-avatar" src="https://mc-heads.net/avatar/MHF_Steve/64" alt="">
+<input id="nick-input" type="text" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Twój nick…">
+</label>
+<label class="field-label" for="code-input">Kod z komendy /panel</label>
+<label class="search-field code-field">
+<input id="code-input" type="text" maxlength="6" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="000000" aria-label="6-cyfrowy kod z gry">
+</label>
+<button class="search-btn login-btn" id="login-btn" type="submit">Zaloguj do panelu</button>
+</form>
+<div class="search-help"><span>Po zalogowaniu przeglądarka zapamięta Cię na 7 dni na tym urządzeniu.</span></div>
+<div class="message" id="login-message" role="status" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section id="panel-section" hidden>
+<div class="sec-head"><div><p class="eyebrow">Zalogowano</p><h2>Twoje<br>statystyki</h2></div>
+<p>Dane pobieramy prosto z serwera i odświeżamy co 15 sekund. Wyloguj się, jeśli korzystasz z cudzego urządzenia.</p></div>
+
+<div class="message" id="panel-message" role="status" aria-live="polite"></div>
+
+<div class="result show" id="result" aria-live="polite">
+<div class="profile-grid">
+<aside class="profile-card glass">
+<img class="skin" id="player-skin" src="https://mc-heads.net/body/MHF_Steve/300" alt="Skin gracza">
+<div><span class="rank" id="player-rank">Gracz</span></div>
+<h2 class="player-nick" id="player-nick">—</h2>
+<div class="status-row">
+<span class="badge offline" id="player-status">Offline</span>
+<span class="badge banned" id="player-ban" hidden>Aktywny ban</span>
+</div>
+<div class="updated" id="player-updated">Pobieranie danych z serwera…</div>
+<div class="profile-actions">
+<button type="button" id="refresh-btn">Odśwież teraz</button>
+<button type="button" id="logout-btn">Wyloguj</button>
+<a href="statystyki">Statystyki</a>
+<a href="bany">Lista banów</a>
+</div>
+</aside>
+
+<div class="stats-wrap">
+<div class="stats-grid" id="stats-grid">
+<article class="stat glass featured"><small>Saldo</small><div class="value" id="st-balance">—</div><div class="note">Środki zapisane na koncie gracza</div></article>
+<article class="stat glass featured"><small>Czas gry</small><div class="value" id="st-playtime">—</div><div class="note">Łączny czas spędzony na serwerze</div></article>
+<article class="stat glass"><small>Poziom</small><div class="value" id="st-level">—</div><div class="note">Aktualny poziom doświadczenia</div></article>
+<article class="stat glass"><small>K/D</small><div class="value" id="st-kd">—</div><div class="note">Zabójstwa podzielone przez śmierci</div></article>
+<article class="stat glass"><small>Zabójstwa</small><div class="value" id="st-kills">—</div><div class="note">Pokonani gracze</div></article>
+<article class="stat glass"><small>Śmierci</small><div class="value" id="st-deaths">—</div><div class="note">Wszystkie zgony na serwerze</div></article>
+<article class="stat glass"><small>Wykopane bloki</small><div class="value" id="st-mined">—</div><div class="note">Bloki wydobyte przez gracza</div></article>
+<article class="stat glass"><small>Postawione bloki</small><div class="value" id="st-placed">—</div><div class="note">Bloki użyte do budowania</div></article>
+</div>
+
+<div class="insights">
+<article class="insight glass">
+<h3>Walka</h3>
+<p id="fight-summary">Porównanie zabójstw i śmierci.</p>
+<div class="bar" aria-hidden="true"><i class="a" id="kills-bar" style="width:50%"></i><i class="b" id="deaths-bar" style="width:50%"></i></div>
+<div class="legend"><span><i class="dot green"></i>Zabójstwa <b id="legend-kills">—</b></span><span><i class="dot purple"></i>Śmierci <b id="legend-deaths">—</b></span></div>
+</article>
+<article class="insight glass">
+<h3>Aktywność</h3>
+<p id="activity-summary">Porównanie kopania i budowania.</p>
+<div class="bar" aria-hidden="true"><i class="a" id="mined-bar" style="width:50%"></i><i class="b" id="placed-bar" style="width:50%"></i></div>
+<div class="legend"><span><i class="dot green"></i>Wykopane <b id="legend-mined">—</b></span><span><i class="dot purple"></i>Postawione <b id="legend-placed">—</b></span></div>
+</article>
+</div>
+</div>
+</div>
+
+<div class="quick">
+<a class="glass" href="sklep"><small>Rozwój konta</small><strong>Sklep</strong><span>Zobacz dostępne rangi i produkty.</span></a>
+<a class="glass" href="bany"><small>Status konta</small><strong>Lista banów</strong><span>Sprawdź aktywne kary prosto z serwera.</span></a>
+<a class="glass" href="regulamin"><small>Fair play</small><strong>Regulamin</strong><span>Zasady gry, czatu, ekonomii i kar.</span></a>
+</div>
+</div>
+</section>
+</main>
+<footer><span>UNDERGROUND · mcunderground.pl</span><span><a href="panel">Panel gracza</a><a href="statystyki">Statystyki</a><a href="bany">Bany</a><a href="regulamin">Regulamin</a><a href="polityka">Polityka prywatności</a></span><span>Nie jesteśmy powiązani z Mojang ani Microsoft.</span></footer>
+
+<script>
+/* panel-gracza-login-v1
+   Panel gracza z logowaniem: nick + jednorazowy kod z gry (/panel).
+   POST /api/panel/login {nick,code} -> token sesji (7 dni, localStorage),
+   GET  /api/panel/stats (Authorization: Bearer token) -> statystyki,
+   POST /api/panel/logout -> wylogowanie.
+   Osobna strona panel.html; publiczne statystyki sa na statystyki.html
+   (/api/stats?nick=...), a tu staty zalogowanego gracza. */
+const API='https://underground-stats.mlodywilkuu.workers.dev';
+const SESSION_KEY='underground-panel-session-v1';
+const $=id=>document.getElementById(id);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const RANK_INFO={
+  wlasciciel:['Właściciel','#fbbf24'],owner:['Właściciel','#fbbf24'],
+  technik:['Technik','#38bdf8'],tech:['Technik','#38bdf8'],
+  sradmin:['Senior Administrator','#f87171'],sadmin:['Senior Administrator','#f87171'],
+  'senior administrator':['Senior Administrator','#f87171'],
+  admin:['Administrator','#fb7185'],administrator:['Administrator','#fb7185'],
+  jradmin:['Junior Administrator','#fda4af'],'jr admin':['Junior Administrator','#fda4af'],'junior administrator':['Junior Administrator','#fda4af'],
+  srmoderator:['Senior Moderator','#4ade80'],'sr moderator':['Senior Moderator','#4ade80'],'senior moderator':['Senior Moderator','#4ade80'],
+  moderator:['Moderator','#4ade80'],mod:['Moderator','#4ade80'],
+  jrmoderator:['Junior Moderator','#86efac'],'jr moderator':['Junior Moderator','#86efac'],'junior moderator':['Junior Moderator','#86efac'],
+  srhelper:['Senior Helper','#facc15'],'sr helper':['Senior Helper','#facc15'],'senior helper':['Senior Helper','#facc15'],
+  helper:['Helper','#fde047'],
+  jrhelper:['Junior Helper','#fef08a'],'jr helper':['Junior Helper','#fef08a'],'junior helper':['Junior Helper','#fef08a'],
+  ground:['GROUND','#a3e635'],under:['UNDER','#c084fc'],
+  svip:['SVIP','#e879f9'],vip:['VIP','#c084fc'],
+  default:['Gracz','#c4b5fd'],gracz:['Gracz','#c4b5fd'],player:['Gracz','#c4b5fd']
+};
+let session=null,currentData=null,refreshTimer=null,loading=false,banNicks=null;
+
+function num(v){const n=Number(v);return Number.isFinite(n)?n:0}
+function fmtInt(v){return Math.round(num(v)).toLocaleString('pl-PL')}
+function fmtMoney(v){return num(v).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' $'}
+function fmtPlaytime(seconds){
+  const s=Math.max(0,Math.floor(num(seconds)));
+  const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+  if(d)return d+' d '+h+' godz.';
+  if(h)return h+' godz. '+m+' min';
+  if(m)return m+' min';
+  return s+' sek.';
+}
+function rankInfo(raw){
+  const key=String(raw||'Gracz').trim().toLowerCase().replace(/_/g,' ');
+  return RANK_INFO[key]||RANK_INFO[key.replace(/\s+/g,'')]||[String(raw||'Gracz'),'#c4b5fd'];
+}
+function setMessage(id,text,type){
+  const box=$(id);
+  box.className='message'+(text?' show '+(type||'info'):'');
+  box.innerHTML=text||'';
+}
+async function fetchJson(path,options){
+  options=options||{};
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),options.timeoutMs||12000);
+  const headers={'Accept':'application/json'};
+  if(options.body)headers['Content-Type']='application/json';
+  if(options.token)headers['Authorization']='Bearer '+options.token;
+  try{
+    const r=await fetch(API+path,{
+      method:options.method||'GET',
+      headers,
+      body:options.body?JSON.stringify(options.body):undefined,
+      cache:'no-store',
+      signal:controller.signal
+    });
+    const data=await r.json().catch(()=>null);
+    return {ok:r.ok,status:r.status,data};
+  }finally{clearTimeout(timer)}
+}
+async function refreshOnline(){
+  try{
+    const {ok,data}=await fetchJson('/api/online',{timeoutMs:8000});
+    if(!ok||!data||typeof data.online!=='number')throw new Error('bad_online');
+    $('online-count').textContent=data.online.toLocaleString('pl-PL');
+    $('online-status').innerHTML='<span class="live-dot"></span>'+(data.online===1?'1 gracz jest teraz na serwerze':'Gracze są teraz na serwerze');
+  }catch(e){
+    $('online-count').textContent='—';
+    $('online-status').innerHTML='<span class="live-dot off"></span>Nie udało się pobrać liczby graczy';
+  }
+}
+async function refreshBans(){
+  try{
+    const {ok,data}=await fetchJson('/api/bans',{timeoutMs:8000});
+    if(ok&&data&&Array.isArray(data.bans)){
+      banNicks=new Set(data.bans.filter(b=>{
+        const exp=b&&b.expires?new Date(b.expires):null;
+        return b&&b.nick&&(!exp||exp>new Date());
+      }).map(b=>String(b.nick).toLowerCase()));
+    }
+  }catch(e){/* status bana jest dodatkiem; panel działa bez niego */}
+  updateBanBadge();
+}
+function updateBanBadge(){
+  const nick=session&&session.nick;
+  $('player-ban').hidden=!(nick&&banNicks&&banNicks.has(String(nick).toLowerCase()));
+}
+function setBars(a,b,aEl,bEl){
+  const total=Math.max(0,a)+Math.max(0,b);
+  const ap=total?Math.max(0,a)/total*100:50;
+  $(aEl).style.width=ap+'%';$(bEl).style.width=(100-ap)+'%';
+}
+function applyStats(d){
+  currentData=d;
+  const nick=String(d.nick||(session&&session.nick)||'—');
+  $('player-nick').textContent=nick;
+  const [rank,color]=rankInfo(d.rank);
+  $('player-rank').textContent=rank;$('player-rank').style.color=color;
+  const status=$('player-status');
+  status.textContent=d.online?'Online teraz':'Offline';
+  status.className='badge '+(d.online?'online':'offline');
+  updateBanBadge();
+  const kills=num(d.kills),deaths=num(d.deaths),mined=num(d.blocksMined),placed=num(d.blocksPlaced);
+  const kd=Number.isFinite(Number(d.kd))?Number(d.kd):(deaths?kills/deaths:kills);
+  $('st-balance').textContent=fmtMoney(d.balance);
+  $('st-playtime').textContent=fmtPlaytime(d.playtimeSeconds);
+  $('st-level').textContent=fmtInt(d.level||0);
+  $('st-kd').textContent=kd.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('st-kills').textContent=fmtInt(kills);
+  $('st-deaths').textContent=fmtInt(deaths);
+  $('st-mined').textContent=fmtInt(mined);
+  $('st-placed').textContent=fmtInt(placed);
+  $('legend-kills').textContent=fmtInt(kills);$('legend-deaths').textContent=fmtInt(deaths);
+  $('legend-mined').textContent=fmtInt(mined);$('legend-placed').textContent=fmtInt(placed);
+  setBars(kills,deaths,'kills-bar','deaths-bar');
+  setBars(mined,placed,'mined-bar','placed-bar');
+  $('fight-summary').textContent=kills||deaths
+    ?'Bilans walki: '+(kills-deaths>=0?'+':'')+fmtInt(kills-deaths)+' · K/D '+kd.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+'.'
+    :'Brak zapisanych zabójstw i śmierci.';
+  $('activity-summary').textContent=mined||placed
+    ?'Łącznie '+fmtInt(mined+placed)+' bloków wykopanych i postawionych.'
+    :'Brak zapisanych wykopanych i postawionych bloków.';
+  $('player-updated').textContent='Ostatnia aktualizacja: '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · odświeżanie co 15 s';
+}
+function showProfileShell(nick){
+  $('player-nick').textContent=nick;
+  $('player-rank').textContent='Pobieranie…';$('player-rank').style.color='#c4b5fd';
+  $('player-status').textContent='Sprawdzanie…';$('player-status').className='badge offline';
+  $('player-updated').textContent='Pobieranie danych z serwera…';
+  const skin=$('player-skin');
+  skin.onerror=()=>{skin.onerror=null;skin.src='https://mc-heads.net/body/MHF_Steve/300'};
+  skin.src='https://mc-heads.net/body/'+encodeURIComponent(nick)+'/300';
+  updateBanBadge();
+}
+function saveSession(s){
+  session=s;
+  try{localStorage.setItem(SESSION_KEY,JSON.stringify(s))}catch(e){}
+  try{localStorage.setItem('underground-panel-nick',s.nick)}catch(e){}
+}
+function clearSession(){
+  session=null;currentData=null;
+  clearTimeout(refreshTimer);
+  try{localStorage.removeItem(SESSION_KEY)}catch(e){}
+}
+function loadSession(){
+  try{
+    const s=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+    if(s&&s.token&&s.nick&&(!s.expiresAt||new Date(s.expiresAt)>new Date()))return s;
+  }catch(e){}
+  return null;
+}
+function showLogin(message,type){
+  $('panel-section').hidden=true;
+  $('login-section').hidden=false;
+  if(message)setMessage('login-message',message,type||'info');
+}
+function showPanel(){
+  $('login-section').hidden=true;
+  $('panel-section').hidden=false;
+  setMessage('login-message','');
+  if(session)showProfileShell(session.nick);
+}
+function scheduleRefresh(){
+  clearTimeout(refreshTimer);
+  if(!session)return;
+  refreshTimer=setTimeout(()=>{
+    if(document.hidden){scheduleRefresh();return}
+    fetchStats(true);
+  },15000);
+}
+async function fetchStats(quiet){
+  if(!session||loading)return;
+  loading=true;
+  try{
+    const {ok,status,data}=await fetchJson('/api/panel/stats',{token:session.token});
+    if(status===401||(data&&data.error==='login_required')){
+      clearSession();
+      showLogin('<b>Sesja wygasła.</b> Wpisz w grze <b>/panel</b> i zaloguj się nowym kodem.','error');
+      return;
+    }
+    if(!ok||!data||!data.stats)throw new Error('stats_'+status);
+    if(data.expiresAt&&session){session.expiresAt=data.expiresAt;saveSession(session)}
+    applyStats(data.stats);
+    setMessage('panel-message','');
+  }catch(e){
+    if(!quiet||!currentData){
+      setMessage('panel-message','<b>Nie udało się pobrać statystyk.</b> Serwer chwilowo nie odpowiada. Poczekaj chwilę i kliknij „Odśwież teraz”.','error');
+    }
+  }finally{
+    loading=false;
+    scheduleRefresh();
+  }
+}
+const LOGIN_ERRORS={
+  invalid_code:'<b>Zły nick albo kod.</b> Sprawdź nick i kod z gry. Kod działa tylko raz — jeśli już go użyłeś, wpisz w grze <b>/panel</b> po nowy.',
+  code_expired:'<b>Kod wygasł.</b> Wpisz w grze <b>/panel</b> i przepisz nowy kod w ciągu 5 minut.',
+  too_many_attempts:'<b>Za dużo błędnych prób.</b> Ten kod już nie działa. Wpisz w grze <b>/panel</b> po nowy kod.',
+  missing_data:'<b>Uzupełnij nick i kod.</b> Nick ma 3–16 znaków, a kod to 6 cyfr z komendy <b>/panel</b>.'
+};
+async function login(nick,code){
+  const btn=$('login-btn');
+  btn.disabled=true;btn.textContent='Logowanie…';
+  setMessage('login-message','');
+  try{
+    const {ok,status,data}=await fetchJson('/api/panel/login',{
+      method:'POST',body:{nick,code},timeoutMs:15000
+    });
+    if(!ok||!data||!data.token){
+      const err=data&&data.error;
+      if(status===404||err==='not_found'||err==='method_not_allowed'){
+        setMessage('login-message','<b>Logowanie chwilowo niedostępne.</b> Serwer wymaga aktualizacji pluginu panelu. Spróbuj ponownie za chwilę.','error');
+      }else{
+        setMessage('login-message',LOGIN_ERRORS[err]||'<b>Nie udało się zalogować.</b> Spróbuj ponownie za chwilę.','error');
+      }
+      return;
+    }
+    saveSession({token:data.token,nick:data.nick||nick,expiresAt:data.expiresAt||null});
+    $('code-input').value='';
+    showPanel();
+    if(data.stats)applyStats(data.stats);
+    $('panel-section').scrollIntoView({behavior:'smooth',block:'start'});
+    fetchStats(!!data.stats);
+  }catch(e){
+    setMessage('login-message','<b>Brak połączenia z serwerem.</b> Sprawdź internet i spróbuj ponownie. Kod nadal może działać, jeśli nie minęło 5 minut.','error');
+  }finally{
+    btn.disabled=false;btn.textContent='Zaloguj do panelu';
+  }
+}
+async function logout(){
+  const token=session&&session.token;
+  clearSession();
+  showLogin('<b>Wylogowano.</b> Aby wrócić do panelu, wpisz w grze <b>/panel</b> i zaloguj się nowym kodem.','info');
+  if(token){
+    try{await fetchJson('/api/panel/logout',{method:'POST',token,timeoutMs:8000})}catch(e){}
+  }
+}
+$('login-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nick=$('nick-input').value.trim();
+  const code=$('code-input').value.replace(/\D/g,'');
+  if(!/^[A-Za-z0-9_]{3,16}$/.test(nick)){
+    setMessage('login-message','<b>Wpisz poprawny nick.</b> Nick w Minecraft ma od 3 do 16 znaków: litery, cyfry i podkreślenie.','error');
+    $('nick-input').focus();return;
+  }
+  if(!/^\d{6}$/.test(code)){
+    setMessage('login-message','<b>Wpisz 6-cyfrowy kod.</b> Dostaniesz go w grze po wpisaniu komendy <b>/panel</b>.','error');
+    $('code-input').focus();return;
+  }
+  login(nick,code);
+});
+$('nick-input').addEventListener('input',e=>{
+  const nick=e.target.value.trim();
+  $('login-avatar').src='https://mc-heads.net/avatar/'+encodeURIComponent(/^[A-Za-z0-9_]{3,16}$/.test(nick)?nick:'MHF_Steve')+'/64';
+});
+$('code-input').addEventListener('input',e=>{
+  e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);
+});
+$('refresh-btn').addEventListener('click',()=>fetchStats(false));
+$('logout-btn').addEventListener('click',logout);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session)scheduleRefresh()});
+
+refreshOnline();setInterval(refreshOnline,30000);
+refreshBans();setInterval(refreshBans,60000);
+const startNick=new URLSearchParams(location.search).get('nick')
+  ||(()=>{try{return localStorage.getItem('underground-panel-nick')}catch(e){return null}})();
+if(startNick&&/^[A-Za-z0-9_]{3,16}$/.test(startNick)){
+  $('nick-input').value=startNick;
+  $('login-avatar').src='https://mc-heads.net/avatar/'+encodeURIComponent(startNick)+'/64';
+}
+session=loadSession();
+if(session){
+  showPanel();
+  fetchStats(false);
+}else{
+  showLogin();
+}
+</script>
+</body></html>
