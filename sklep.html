@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sklep — UNDERGROUND</title>
-<meta name="description" content="Sklep serwera UNDERGROUND: rangi VIP, SVIP, UNDER, GROUND i KARNET.">
+<meta name="description" content="Sklep serwera UNDERGROUND: rangi VIP, SVIP, UNDER i GROUND.">
 <style>@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;500;600;700;800&display=swap");
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}html{scroll-behavior:smooth}
 body{font-family:Outfit,system-ui,sans-serif;color:#f4f2fa;background:#07060c;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -54,7 +54,8 @@ section{padding:90px 0 0}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
 .sec-head h2{margin:22px 0 0;font-size:clamp(38px,5.5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .sec-head p{margin:0;max-width:380px;font-weight:300;line-height:1.7;color:rgba(244,242,250,.65)}
-.ranks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.empty-products{grid-column:1/-1;border-radius:24px;padding:44px 34px;text-align:center;font-weight:300;color:rgba(244,242,250,.68)}
 .rank{border-radius:24px 38px 24px 38px;padding:34px 28px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s}
 .rank:hover{transform:translateY(-8px);border-color:rgba(163,230,53,.45)}
 .rank::before{content:'';position:absolute;inset:0 0 auto;height:5px;background:var(--c)}
@@ -67,13 +68,6 @@ section{padding:90px 0 0}
 .buy:hover{transform:translateY(-2px);background:#bef264;box-shadow:0 14px 34px rgba(132,204,22,.35)}
 .rank.hot{border-color:rgba(192,132,252,.55);background:linear-gradient(160deg,rgba(124,58,237,.24),rgba(255,255,255,.04) 55%,rgba(132,204,22,.12))}
 .hot-badge{position:absolute;top:22px;right:22px;padding:7px 11px;border-radius:999px;background:#c084fc;color:#1d0733;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.karnet{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;border-radius:44px 24px 44px 24px;padding:clamp(38px,6vw,64px);position:relative;overflow:hidden}
-.karnet::before{content:'';position:absolute;inset:0;background:radial-gradient(560px 300px at 8% -10%,rgba(168,85,247,.38),transparent 65%),radial-gradient(520px 280px at 100% 115%,rgba(101,163,13,.30),transparent 65%)}
-.karnet>*{position:relative}
-.karnet h2{margin:20px 0 14px;font-size:clamp(42px,6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1}
-.karnet p{margin:0;font-weight:300;line-height:1.72;color:rgba(244,242,250,.72);max-width:560px}
-.karnet .buy-box{text-align:left}
-.karnet .price{font-size:clamp(48px,6vw,72px)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .step{border-radius:24px 38px 24px 38px;padding:36px 32px;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s}
 .step:hover{transform:translateY(-6px);border-color:rgba(168,85,247,.5)}
@@ -88,8 +82,7 @@ footer a:hover{color:#a3e635}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-@media(max-width:1000px){.ranks{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){.hero{padding-top:150px}.hero-row,.karnet{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.sec-head{flex-direction:column;align-items:start}section{padding-top:76px}}
+@media(max-width:900px){.hero{padding-top:150px}.hero-row{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.sec-head{flex-direction:column;align-items:start}section{padding-top:76px}}
 @media(max-width:560px){.ranks{grid-template-columns:1fr}.rank p{min-height:0}}
 @media(max-width:820px){.island{padding:12px 10px 8px}.island .left,.island .right{gap:2px}.island a{font-size:8px;padding:5px 6px}.island .logo img{height:30px}main{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
@@ -102,7 +95,7 @@ footer a:hover{color:#a3e635}
 <p class="eyebrow reveal">Sklep · UNDERGROUND</p>
 <h1><span class="reveal d1" style="display:block">Wybierz</span><span class="thin reveal d2">swoją <span class="grad">rangę</span></span></h1>
 <div class="hero-row">
-<p class="lead reveal d2">Rangi i karnet dla graczy Survival + Działki. Wybierz pakiet dla siebie i <b>wesprzyj rozwój serwera</b>.</p>
+<p class="lead reveal d2">Rangi dla graczy Survival + Działki. Wybierz pakiet dla siebie i <b>wesprzyj rozwój serwera</b>.</p>
 <div class="toggle-card glass reveal d3">
 <small>Czas trwania rangi</small>
 <div class="toggle" role="group" aria-label="Czas trwania rangi">
@@ -115,9 +108,9 @@ footer a:hover{color:#a3e635}
 </header>
 
 <section>
-<div class="sec-head reveal"><div><p class="eyebrow">Rangi</p><h2>Cztery poziomy,<br>jeden wybór</h2></div>
+<div class="sec-head reveal"><div><p class="eyebrow">Produkty</p><h2>Wybierz pakiet<br>dla siebie</h2></div>
 <p>Od lekkiego startu po najwyższy pakiet. Szczegóły każdego pakietu zobaczysz przy zakupie.</p></div>
-<div class="ranks">
+<div class="ranks" id="products">
 <article class="rank glass reveal" style="--c:#a3e635"><span class="tag">Start</span><h3>VIP</h3><p>Dobry początek: wyróżnij się na serwerze i graj wygodniej.</p><div class="price"><span data-price data-30="9,99" data-edition="19,99">9,99</span> zł <small data-per>/ 30 dni</small></div><a class="buy" href="https://yshop.pl/under" target="_blank" rel="noopener">Kup VIP</a></article>
 <article class="rank glass reveal d1" style="--c:#38bdf8"><span class="tag">Więcej</span><h3>SVIP</h3><p>Poziom wyżej niż VIP — dla graczy, którzy zostają na dłużej.</p><div class="price"><span data-price data-30="14,99" data-edition="29,99">14,99</span> zł <small data-per>/ 30 dni</small></div><a class="buy" href="https://yshop.pl/under" target="_blank" rel="noopener">Kup SVIP</a></article>
 <article class="rank glass hot reveal d2" style="--c:#c084fc"><span class="hot-badge">Polecane</span><span class="tag">Mocny pakiet</span><h3>UNDER</h3><p>Pierwsza połowa nazwy serwera i pakiet dla stałych graczy.</p><div class="price"><span data-price data-30="19,99" data-edition="39,99">19,99</span> zł <small data-per>/ 30 dni</small></div><a class="buy" href="https://yshop.pl/under" target="_blank" rel="noopener">Kup UNDER</a></article>
@@ -125,17 +118,11 @@ footer a:hover{color:#a3e635}
 </div>
 </section>
 
-<section>
-<div class="karnet glass reveal">
-<div><p class="eyebrow">Osobny pakiet</p><h2>KARNET</h2><p>Karnet na edycję dla graczy, którzy lubią mieć cel: poziomy, zadania i nagrody do odebrania w grze.</p></div>
-<div class="buy-box"><div class="price">5,00 zł <small>/ edycja</small></div><a class="buy" href="https://yshop.pl/under" target="_blank" rel="noopener">Kup KARNET</a></div>
-</div>
-</section>
 
 <section>
 <div class="sec-head reveal"><div><p class="eyebrow">Jak kupić</p><h2>Trzy kroki<br>i gotowe</h2></div></div>
 <div class="steps">
-<article class="step glass reveal"><span class="n">KROK 01</span><h3>Wybierz pakiet</h3><p>Zdecyduj, czy chcesz rangę na 30 dni, czy na całą edycję — albo sam KARNET.</p></article>
+<article class="step glass reveal"><span class="n">KROK 01</span><h3>Wybierz pakiet</h3><p>Zdecyduj, czy chcesz rangę na 30 dni, czy na całą edycję.</p></article>
 <article class="step glass reveal d1"><span class="n">KROK 02</span><h3>Zapłać w sklepie</h3><p>Kliknij Kup przy wybranym pakiecie i dokończ zakup. Sprawdź nick, zanim zapłacisz.</p></article>
 <article class="step glass reveal d2"><span class="n">KROK 03</span><h3>Graj z rangą</h3><p>Po zakupie wróć do gry i korzystaj z pakietu na Survival + Działki.</p></article>
 </div>
@@ -144,15 +131,93 @@ footer a:hover{color:#a3e635}
 </main>
 <footer><span>UNDERGROUND · mcunderground.pl</span><span><a href="bany">Bany</a><a href="regulamin">Regulamin</a><a href="polityka">Polityka prywatności</a></span><span>Nie jesteśmy powiązani z Mojang ani Microsoft.</span></footer>
 <script>
+/* sklep-produkty-panel-v2: produkty z panelu.
+   Panel (ustawimy później) zapisuje w panelData — GET https://panel.mlodywilkuu.workers.dev/api/shop:
+     panelData.products = [
+       {name:"VIP", tag:"Start", description:"...", price30:9.99, priceEdition:19.99,
+        color:"#a3e635", featured:false, badge:"Polecane", buyUrl:"https://yshop.pl/under",
+        buttonText:"Kup VIP", enabled:true, order:1}
+     ]
+   Dodawanie = nowy wpis, usuwanie = skasowanie wpisu (pusta lista = brak produktów),
+   edycja = zmiana pól; enabled:false chowa produkt bez kasowania.
+   Akceptowane też aliasy: desc, price (jedna cena), priceMonthly, url, hot, visible, sort.
+   Ten sam kształt działa w localStorage pod kluczem "underground-products"
+   i ma pierwszeństwo przed panelem (zmiana w innej karcie odświeża sklep na żywo).
+   Bez konfiguracji z panelu działają obecne rangi (FALLBACK_PRODUCTS). */
+const FALLBACK_PRODUCTS=[
+ {name:'VIP',tag:'Start',description:'Dobry początek: wyróżnij się na serwerze i graj wygodniej.',price30:9.99,priceEdition:19.99,color:'#a3e635'},
+ {name:'SVIP',tag:'Więcej',description:'Poziom wyżej niż VIP — dla graczy, którzy zostają na dłużej.',price30:14.99,priceEdition:29.99,color:'#38bdf8'},
+ {name:'UNDER',tag:'Mocny pakiet',description:'Pierwsza połowa nazwy serwera i pakiet dla stałych graczy.',price30:19.99,priceEdition:39.99,color:'#c084fc',featured:true,badge:'Polecane'},
+ {name:'GROUND',tag:'Najwyższa',description:'Najwyższa ranga w sklepie. Dla tych, którzy chcą maksimum.',price30:24.99,priceEdition:49.99,color:'#facc15'}
+];
+const DEFAULT_BUY_URL='https://yshop.pl/under';
+const box=document.getElementById('products');
+const note=document.getElementById('toggle-note');
+let period='30';
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const note=document.getElementById('toggle-note');
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmtPrice(v){
+  if(v==null||v==='')return null;
+  if(typeof v==='string'&&/[a-ząćęłńóśźż]/i.test(v))return v.trim();
+  const n=typeof v==='number'?v:parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
+  return isNaN(n)?String(v).trim():n.toFixed(2).replace('.',',');
+}
+function safeUrl(v){
+  try{const u=new URL(String(v||DEFAULT_BUY_URL),location.href);return(u.protocol==='https:'||u.protocol==='http:')?u.href:DEFAULT_BUY_URL}catch(e){return DEFAULT_BUY_URL}
+}
+function safeColor(v){return /^#[0-9a-f]{3,8}$/i.test(String(v||'').trim())?String(v).trim():'#a3e635'}
+function normalize(list){
+  if(!Array.isArray(list))return null;
+  return list.filter(p=>p&&typeof p==='object'&&p.enabled!==false&&p.visible!==false&&String(p.name||'').trim())
+    .slice().sort((a,b)=>((a.order??a.sort??0)-(b.order??b.sort??0)));
+}
+function renderProducts(list){
+  const products=normalize(list);
+  if(products===null)return false;
+  if(!products.length){
+    box.innerHTML='<div class="empty-products glass reveal in">Aktualnie brak produktów w sklepie. Zajrzyj później.</div>';
+    return true;
+  }
+  box.innerHTML=products.map((p,i)=>{
+    const edition=period==='edition';
+    const price=fmtPrice(edition?(p.priceEdition??p.priceEdycja??p.price):(p.price30??p.priceMonthly??p.price));
+    const per=p.periodLabel||(edition?'/ edycja':'/ 30 dni');
+    const hot=!!(p.featured||p.hot);
+    const badge=p.badge||(hot?'Polecane':'');
+    return '<article class="rank glass reveal'+(hot?' hot':'')+(i%4?' d'+(i%4):'')+'" style="--c:'+safeColor(p.color)+'">'
+      +(badge?'<span class="hot-badge">'+esc(badge)+'</span>':'')
+      +(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')
+      +'<h3>'+esc(p.name)+'</h3><p>'+esc(p.description||p.desc||'')+'</p>'
+      +(price?'<div class="price">'+esc(price)+' zł <small>'+esc(per)+'</small></div>':'')
+      +'<a class="buy" href="'+esc(safeUrl(p.buyUrl||p.url))+'" target="_blank" rel="noopener">'+esc(p.buttonText||('Kup '+p.name))+'</a></article>';
+  }).join('');
+  box.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  return true;
+}
+let currentProducts=FALLBACK_PRODUCTS;
+renderProducts(currentProducts);
 document.querySelectorAll('.toggle button').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('.toggle button').forEach(b=>b.classList.toggle('on',b===btn));
-  const edition=btn.dataset.period==='edition';
-  document.querySelectorAll('[data-price]').forEach(el=>{el.textContent=edition?el.dataset.edition:el.dataset['30']});
-  document.querySelectorAll('[data-per]').forEach(el=>{el.textContent=edition?'/ edycja':'/ 30 dni'});
-  note.textContent=edition?'Ceny na całą edycję. KARNET zawsze kosztuje 5,00 zł za edycję.':'Ceny za 30 dni. Przełącz, żeby zobaczyć ceny na całą edycję.';
+  period=btn.dataset.period;
+  renderProducts(currentProducts);
+  box.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  note.textContent=period==='edition'?'Ceny na całą edycję.':'Ceny za 30 dni. Przełącz, żeby zobaczyć ceny na całą edycję.';
 }));
+function applyProducts(list){if(normalize(list)!==null){currentProducts=list;renderProducts(list);return true}return false}
+function localProducts(){
+  try{const v=localStorage.getItem('underground-products');return v?JSON.parse(v):null}catch(e){return null}
+}
+if(!applyProducts(localProducts())){
+  try{applyProducts(JSON.parse(localStorage.getItem('underground-products-panel-cache')||'null'))}catch(e){}
+  fetch('https://panel.mlodywilkuu.workers.dev/api/shop').then(r=>r.json()).then(d=>{
+    const list=d&&d.panelData&&d.panelData.products;
+    if(applyProducts(list)){try{localStorage.setItem('underground-products-panel-cache',JSON.stringify(list))}catch(e){}}
+    else{try{localStorage.removeItem('underground-products-panel-cache')}catch(e){}applyProducts(FALLBACK_PRODUCTS)}
+  }).catch(()=>{});
+}
+addEventListener('storage',e=>{
+  if(e.key==='underground-products')applyProducts(localProducts()||FALLBACK_PRODUCTS);
+});
 </script>
 </body></html>
